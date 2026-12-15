@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17433f">
+  <title>ChatGPT Skills for TESOL</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      --header: #17433f;
+      --accent: #287265;
+      --page: #f3f7f5;
+      --ink: #19302d;
+      --muted: #49635e;
+      --border: #d5e3de;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--page); color: var(--ink); line-height: 1.5; }
+    a { color: var(--header); text-underline-offset: .2em; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #a74815; outline-offset: 4px; }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: clamp(1.25rem, 2vw, 1.55rem); line-height: 1.25; }
+    h2 { font-size: 1.35rem; line-height: 1.25; }
+    .wrap { width: min(100%, 1340px); margin-inline: auto; padding-inline: 24px; }
+    .brand { background: var(--header); color: white; }
+    .brand .wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; padding-block: 18px; }
+    .brand a { color: inherit; text-decoration: none; }
+    .brand a:focus-visible { outline-color: white; }
+    .brand img { display: block; width: 184px; height: 31px; }
+    main { padding-block: 28px 36px; }
+    .panel { background: white; border: 1px solid var(--border); border-radius: 14px; }
+    .launch { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .card { padding: 20px; min-height: 112px; text-decoration: none; display: grid; gap: 6px; align-content: center; }
+    .card strong { font-size: 1.12rem; line-height: 1.35; }
+    .card small { color: var(--muted); font-size: .88rem; }
+    .card:hover { border-color: var(--accent); background: #f9fcfa; }
+    .control {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+      font: inherit; font-weight: 600; text-align: center; text-decoration: none;
+      padding: 8px 14px; border: 1px solid var(--border); border-radius: 10px;
+      background: white; color: var(--header); cursor: pointer;
+    }
+    .control:hover { background: var(--page); }
+    .primary { background: var(--accent); border-color: var(--accent); color: white; }
+    .primary:hover { background: var(--header); }
+    .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    .slide { min-height: clamp(260px, 49vh, 650px); padding: clamp(22px, 4vw, 54px); }
+    .slide h2 { font-size: clamp(1.6rem, 4vw, 3rem); max-width: 26ch; }
+    .slide p { margin-top: 10px; color: var(--muted); }
+    .share { margin-top: 26px; padding: 20px; }
+    .share-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .share-card { padding: 14px; background: var(--page); border-radius: 10px; min-width: 0; }
+    .share-card a { display: grid; justify-items: start; gap: 6px; font-weight: 650; overflow-wrap: anywhere; }
+    .share-card img { display: block; width: 160px; max-width: 100%; height: auto; border-radius: 6px; }
+    .share-card small { font-weight: 400; }
+    footer { border-top: 1px solid var(--border); color: var(--muted); font-size: .89rem; padding-block: 16px 24px; }
+    .presenting .brand, .presenting footer, .presenting #home, .presenting #share { display: none; }
+    .presenting main { padding-block: 12px; }
+    .presenting .slide { min-height: calc(100dvh - 82px); }
+    @media (max-width: 670px) {
+      .wrap { padding-inline: 16px; }
+      main { padding-top: 18px; }
+      .grid { grid-template-columns: 1fr; gap: 8px; }
+      .card { min-height: 76px; padding: 14px; }
+      .share { padding: 12px; }
+      .share-card { padding: 8px; }
+    }
+    @media (max-width: 360px) {
+      .share-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="brand">
+    <div class="wrap">
+      <a href="#home" aria-label="ChatGPT Skills for TESOL home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxODQiIGhlaWdodD0iMzEiIHZpZXdCb3g9IjAgMCAxODQgMzEiIGZpbGw9Im5vbmUiPjxkZWZzPjxtYXNrIGlkPSJsb2dvLWN1dG91dCIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeD0iMCIgeT0iMCIgd2lkdGg9IjE4NCIgaGVpZ2h0PSIzMSI+PHBhdGggZD0iTTI2LjgwMDYgNy42NjIxNEwyMC45ODY4IDEuNDMxOTNDMjAuMjIwOSAwLjYxNjM3NyAxOS4xODUzIDAuMTU2OTgyIDE4LjEwNjMgMC4xNTY5ODJIOS44ODQwNUM4LjgwNTA5IDAuMTU2OTgyIDcuNzY5NDggMC42MTYzNzcgNy4wMDM2MSAxLjQzNzA5TDEuMTk0NTYgNy42NjIxNEMwLjQyODY5NCA4LjQ4Mjg2IDAgOS41OTI2MyAwIDEwLjc0ODlWMTkuNTU5OUMwIDIwLjcxNjIgMC40Mjg2OTQgMjEuODI1OSAxLjE5NDU2IDIyLjY0NjdMNy4wMDg0MyAyOC44NzY5QzcuNzc0MyAyOS42OTc2IDguODA5OTEgMzAuMTU3IDkuODg4ODcgMzAuMTU3SDE4LjExMTFDMTkuMTkwMSAzMC4xNTcgMjAuMjI1NyAyOS42OTc2IDIwLjk5MTYgMjguODc2OUwyNi44MDU0IDIyLjY0NjdDMjcuNTcxMyAyMS44MjU5IDI4IDIwLjcxNjIgMjggMTkuNTU5OVYxMC43NDg5QzI4IDkuNTkyNjMgMjcuNTcxMyA4LjQ4Mjg2IDI2LjgwNTQgNy42NjIxNE03LjM2MDA1IDguODkwNjRMOS4yMjQxNSA3LjY2MjE0TDkuOTk5NjYgMTMuNjc1Nkw4LjU0NDk4IDE0LjUyMjFMNy4zNjAwNSA4Ljg5MDY0Wk04LjcwODc2IDE1LjQyMDJMMTAuMTA1NiAxNC42NzE4TDEwLjUwNTQgMTkuNDYxOUw5LjMyMDQ5IDE5Ljg5MDNMOC43MDg3NiAxNS40MTUxVjE1LjQyMDJaTTkuNDE2ODIgMjAuNzUyM0wxMC41NTg0IDIwLjQxMTZMMTAuNzU1OSAyNC41NTY1TDkuNzczMjcgMjQuNzAxTDkuNDE2ODIgMjAuNzUyM1pNOS44MzEwNyAyOC44MTQ5TDkuODE2NjIgMjUuNDk1OUwxMC43ODQ4IDI1LjQxMzNMMTAuODIzMyAyOC44MTQ5SDkuODMxMDdaTTEwLjI3NDIgNy4xOTc1OUwxMy4zNTcgNi42NTU2MUwxMy40MjkyIDEyLjk1ODFMMTAuOTgyMyAxMy4zNDUyTDEwLjI3OSA3LjE5NzU5SDEwLjI3NDJaTTExLjA2OSAxNC4zNTY5TDEzLjQzODggMTQuMTI5OEwxMy40OTY2IDE5LjA5MDJMMTEuNDAxMyAxOS4yODEyTDExLjA2OSAxNC4zNTY5Wk0xMy41MDYzIDIwLjA4MTNMMTMuNTU0NCAyNC4zNjU1TDExLjU5NCAyNC40ODQyTDExLjQ0OTUgMjAuMjQ2NUwxMy41MDYzIDIwLjA4NjRWMjAuMDgxM1pNMTEuNTc0NyAyOC44MTQ5TDExLjU5ODggMjUuMzY2OUwxMy41NTkzIDI1LjI4OTVMMTMuNTY4OSAyOC44MTQ5SDExLjU3NDdaTTE0LjQyNjMgMjguODE0OUwxNC40NDA3IDI1LjI4OTVMMTYuNDAxMiAyNS4zNjY5TDE2LjQyNTMgMjguODE0OUgxNC40MjYzWk0xNi40MTA4IDI0LjQ4NDJMMTQuNDUwNCAyNC4zNjU1TDE0LjQ5ODUgMjAuMDg2NEwxNi41NTUzIDIwLjI0NjVMMTYuNDE1NiAyNC40ODQySDE2LjQxMDhaTTE2LjU5ODcgMTkuMjgxMkwxNC41MDM0IDE5LjA5MDJMMTQuNTYxMiAxNC4xMjk4TDE2LjkzMSAxNC4zNTY5TDE2LjU5ODcgMTkuMjgxMlpNMTQuNTc1NiAxMi45NjMyTDE0LjY0NzkgNi42NjA3N0wxNy43MzA2IDcuMTk3NTlMMTcuMDI3NCAxMy4zNTA0TDE0LjU3NTYgMTIuOTYzMlpNMTguMTczNyAyOC44MTQ5SDE3LjE4MTVMMTcuMjIgMjUuNDEzM0wxOC4xODgyIDI1LjQ5NTlMMTguMTY4OSAyOC44MTQ5SDE4LjE3MzdaTTE4LjIzMTUgMjQuNzAxTDE3LjI0ODkgMjQuNTU2NUwxNy40NDY0IDIwLjQxMTZMMTguNTg4IDIwLjc1MjNMMTguMjMxNSAyNC43MDFaTTE4LjY4OTEgMTkuOTAwNkwxNy41MDQyIDE5LjQ2N0wxNy45MDQgMTQuNjc2OUwxOS4yOTYxIDE1LjQyNTRMMTguNjg0MyAxOS45MDU4TDE4LjY4OTEgMTkuOTAwNlpNMTkuNDY0NiAxNC41MjIxTDE4LjAxIDEzLjY3NTZMMTguNzg1NSA3LjY2MjE0TDIwLjY0OTYgOC44OTA2NEwxOS40NjQ2IDE0LjUyMjFaIiBmaWxsPSJ3aGl0ZSIgLz48cGF0aCBkPSJNNjUuODg5MyAwLjE1Njk4Mkw1My41NDU0IDEyLjE0NzlMNjMuMzc4MSAyOS40OTU2SDUzLjgzNjVMNDcuMzY4NiAxNy43MTE3TDQzLjgwNjUgMjEuMDg5M0w0My4wODYyIDI5LjQ5NTZIMzVMMzcuNTExMiAwLjE1Njk4Mkg0NS41OTc0TDQ0LjYwNTcgMTEuNzc5M0w1Ni4xMDYgMC4xNTY5ODJINjUuODg5M1pNNjguMzExNyAwLjE1Njk4Mkw2NS44MDU1IDI5LjQ5NTZINzMuODkxN0w3NC43ODQ2IDE5LjAzOTVIODcuNzY1TDg4LjM1NyAxMi4xMTc2SDc1LjM3NjdMNzUuNzcxNCA3LjQ4Nzg1SDg5LjU5NTNMOTAuMjIxOSAwLjE1Njk4Mkg2OC4zMTE3Wk05NC4zODU5IDI3LjA2NzFDOTYuNTgxMyAyOS4xMjcgOTkuNTkwOCAzMC4xNTcgMTAzLjQxOSAzMC4xNTdDMTA3LjI0OCAzMC4xNTcgMTEwLjU1MyAyOS4xNDIyIDExMy4wOTkgMjcuMTA3NUMxMTUuNjE1IDI1LjA3MjggMTE3LjA0MSAyMi4xMTkzIDExNy4zNzIgMTguMjQ2OUwxMTguOTIxIDAuMTU2OTgySDExMC44MzVMMTA5LjI4MSAxOC4zMjc2QzEwOS4xNDcgMTkuODY3NSAxMDguNjI0IDIxLjA0ODkgMTA3LjcwNyAyMS44NzE5QzEwNi43ODkgMjIuNjk0OCAxMDUuNTYxIDIzLjEwODkgMTA0LjAyMSAyMy4xMDg5QzEwMi40ODIgMjMuMTA4OSAxMDEuMzI3IDIyLjY5NDggMTAwLjU0OCAyMS44NzE5Qzk5Ljc2ODQgMjEuMDQ4OSA5OS40NDc4IDE5Ljg2NzUgOTkuNTc2IDE4LjMyNzZMMTAxLjEzNSAwLjE1Njk4Mkg5My4wNDg5TDkxLjUwNDYgMTguMjQ2OUM5MS4xNzkgMjIuMDYzOCA5Mi4xNDExIDI1LjAwNzIgOTQuMzkwOCAyNy4wNjcxTTE2Ny45MzEgMTEuMjg0NUMxNjYuOTg5IDE0LjE0MjIgMTY2LjMyMyAxNi4yNDI1IDE2NS45MzggMTcuNTkwNUMxNjUuNzg1IDE2LjI0MjUgMTY1LjQ3OSAxNC4xNDIyIDE2NS4wMiAxMS4yODQ1TDE2My4yMjUgMC4xNTY5ODJIMTUwLjg1NkwxNDguMzUgMjkuNDk1NkgxNTYuMDMxTDE1Ni43NDIgMjEuMTcwMUMxNTcuMjAxIDE1Ljc4MyAxNTcuNTExIDExLjIwODggMTU3LjY3NCA3LjQ0NzQ2QzE1OC4wNTkgOS44NjU4NCAxNTguNDM5IDEyLjAzNjggMTU4LjgxNCAxMy45NjA0TDE2MS42NTEgMjkuNDk1NkgxNjguMTk4TDE3My42ODkgMTMuOTYwNEMxNzQuMzk0IDEyLjAzNjggMTc1LjE0NCA5Ljg2NTg0IDE3NS45NDMgNy40NDc0NkMxNzUuNDYgMTEuMjA4OCAxNzQuOTkxIDE1Ljc4MyAxNzQuNTI3IDIxLjE3MDFMMTczLjgxNyAyOS40OTU2SDE4MS40OTlMMTg0IDAuMTU2OTgySDE3MS42MzFMMTY3LjkzMSAxMS4yODQ1Wk0xNDQuNDAzIDIuNjkxNDhDMTQ2LjE5OSA0LjM3Nzc4IDE0Ni45NjMgNi42ODUwOSAxNDYuNjk3IDkuNjAzM0MxNDYuNDI2IDEyLjUyMTUgMTQ1LjIzNyAxNC44Mjg4IDE0My4xMjUgMTYuNTE1MUMxNDEuMDEzIDE4LjIwMTQgMTM4LjIzNiAxOS4wNDk2IDEzNC43ODcgMTkuMDQ5NkgxMjkuNTAzTDEyOC42MSAyOS41MDU3SDEyMC41MjRMMTIzLjAzIDAuMTU2OTgySDEzNi41MjlDMTM5Ljk3NyAwLjE1Njk4MiAxNDIuNjAyIDEuMDAwMTMgMTQ0LjM5OCAyLjY5MTQ4TTEzOC42NDUgOS42MDMzQzEzOC43MzkgOC42MTM3MyAxMzguNDkyIDcuODU2NDEgMTM3LjkwNSA3LjMzNjM4QzEzNy4zMjMgNi44MTYzNiAxMzYuNDYgNi41NTM4MiAxMzUuMzMgNi41NTM4MkgxMzAuNTY0TDEzMC4wNDEgMTIuNjQ3N0gxMzQuNzYzQzEzNS44OTIgMTIuNjQ3NyAxMzYuOCAxMi4zODUyIDEzNy40ODEgMTEuODY1MkMxMzguMTYyIDExLjM0NTEgMTM4LjU1MiAxMC41ODc4IDEzOC42NCA5LjU5ODI1IiBmaWxsPSJ3aGl0ZSIgLz48L21hc2s+PC9kZWZzPjxyZWN0IHdpZHRoPSIxODQiIGhlaWdodD0iMzEiIGZpbGw9IndoaXRlIiBtYXNrPSJ1cmwoI2xvZ28tY3V0b3V0KSIgLz48L3N2Zz4K" width="184" height="31" alt="King Fahd University of Petroleum and Minerals"></a>
+      <h1><a href="#home">ChatGPT Skills for TESOL</a></h1>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="home" aria-labelledby="home-title">
+      <div class="launch">
+        <h2 id="home-title" tabindex="-1">Presentations</h2>
+        <a class="control primary" href="#introduction">Start presentation</a>
+      </div>
+      <nav class="grid" aria-label="Presentation sections">
+        <a class="panel card" href="#introduction"><strong>Introduction to ChatGPT Skills</strong><small>PD 1</small></a>
+        <a class="panel card" href="#efl-item-writer"><strong>EFL Item Writer</strong><small>PD 1 · 15–30 minutes including introduction</small></a>
+        <a class="panel card" href="#tesol-self-study"><strong>Build a TESOL Self-Study Site</strong><small>PD 2 · 15–30 minutes</small></a>
+      </nav>
+    </section>
+
+    <section id="deck" aria-label="Presentation" hidden>
+      <nav class="toolbar" aria-label="Presentation controls">
+        <div class="controls">
+          <a class="control" href="#home">Home</a>
+          <a class="control" id="share-control" href="#share">Share</a>
+        </div>
+        <div class="controls">
+          <a class="control" id="previous" hidden>Previous</a>
+          <a class="control primary" id="next" hidden>Next</a>
+          <button class="control" id="present" type="button">Full screen</button>
+        </div>
+      </nav>
+      <article class="panel slide" id="introduction" aria-labelledby="introduction-title" hidden>
+        <h2 id="introduction-title" tabindex="-1">Introduction to ChatGPT Skills</h2>
+        <!-- Add the introduction here. -->
+      </article>
+      <article class="panel slide" id="efl-item-writer" aria-labelledby="efl-title" hidden>
+        <h2 id="efl-title" tabindex="-1">EFL Item Writer</h2>
+        <!-- Add the presentation content and interactive demos here. -->
+      </article>
+      <article class="panel slide" id="tesol-self-study" aria-labelledby="tesol-title" hidden>
+        <h2 id="tesol-title" tabindex="-1">Build a TESOL Self-Study Site</h2>
+        <!-- Add the presentation content and interactive demos here. -->
+      </article>
+    </section>
+
+    <section class="panel share" id="share" aria-labelledby="share-title">
+      <h2 id="share-title" tabindex="-1">Share</h2>
+      <div class="share-grid">
+        <div class="share-card">
+          <a href="https://drive.google.com/drive/folders/1fDFypqAcdm9DuO4LlUsqSDJMh5raNaD8?usp=sharing">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOEAAADhAQAAAAAWyO/XAAACrElEQVR4nO2ZMY7cOBBFX0kCqIwC9gBUtqeYVm+0p9iDDCBZaqsBH2ta7VM4I29AZhLQ6nLQhh15vMmYDoYhX1AfVNVnFSXKz9epeAXCO32nr9AkIgUn4co5oM2prRcRqTOqQjWOqouqR+KoukQwi6oa1SnnSe5SkyZnLuzt1jU9kKR9+7j/g54DT854s8Qz62+M+zp97lbSIDI0o9Z/gqpSV4D6s6oiWgWw6nOrOokcAUhDaz6mrUNFJKcq9LEiGFX1iN6c+baZswbTIFLYiXTkDNqcA4tkr0FboXtTqn1pejgAYOcls6p0c1LwLFzT5PgcIR2BnN7+oEaD8WmMu6wHeuwSbu53xH2FWuNTAZgXZ9R8TJVLR/asNVgAfTB3euSYNqnVqa+f3OzXvKrS0Ik0p3bFVm6VSFivqcqaVw+/otPJ6RJHz8HenLkw+pw9A6qx9GaJOL3bWc3F3twKvcvsonbr0uBmL2XYZPuQJupOTVa/+nbjLLF3ereqRiPoxWruL6izPhxd4qh0scfcGbP2ohWwi14P5//c1Vbo0uC+lPGvKbczqOepgZo0Bflg1Zu7ncKbx/0F3Vsp2DuemucOiecgIlNuv4o4o3FUc7c3gB5gzN1f2XlJha1COvLJIxFWiXvWefDRyXBIQ1tL2FqzO+PtizOaM9srAGqcBrc0uPBP3CslEv5eM/dXgUOaqLG3wJXSizRk7a8qYG91Oe5d+jcY7xYBSILJqOr7jDN6RNWvWPVGY5n7nSGJSGErZ3YZulrC0HHlOfc8+OMlJo7K4XFFZz8rdqmhdxxshbmkQTZp8p7Vd3pmO6ZbSKXOHomf/B+halxQJ525pKFbD3Zrc6sqdcVKa+Y4+m1ooCbNmlMVqhGQ2DtzsRN6ofRrFyFntsv7X4B3+gb0K+P+kRgi0cwHAAAAAElFTkSuQmCC" width="160" height="160" alt="QR code for the Google Drive skills folder">
+            <span>Skills folder</span><small>Google Drive</small>
+          </a>
+        </div>
+        <div class="share-card">
+          <a href="https://gptskills-pd.kfupm-pep.workers.dev">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALkAAAC5AQAAAABc1qPxAAAByElEQVR4nO2YPY7bMBBG30gGqI66gXSSla8VQBvZUICcKVXMPQndpaSqUIDkL8Vmm8DZziySnWrAr3jg/BI0cdfO1f1z+BD+AWExs4pz37wsz9YEM2sKwZHSJAUp5idquSDJSadSIdmtYbHeX/hkmcX6BzDeF0bWyrv4UMZfha9R4brRlIbXyjB29tzSZbxiSfjZ7MjeuzntfSMzKwj3km7UMePnwCApF4IjpRFMEoPmqAt0Ktdq/oTb27Nllo31yBRLDhk6XfwcM37rMl4qdXOkVMc8pDpK2joXXr1ScG2dQho7oJZu/lQs5wegjjZcDri8tAYoNrncVjtBsO2aQzspWzr3pVqtArjmQQcYEri9ncIjGPfsAN56983A7Gb9j5/ehlgI/lrtuvkNpwTA2JXc5yNrtcwitJNcSFAy5/vgpWfLlmD9TF0s5xVQR16WWevQfrkS2r0vOF4lSamWC2mSU4JSOUdKgGnrwG+4kIpuNSbpsszB6XrqeGIKpcL+9nrlPGS8i6u1e/8AxvtCHezIJ3M3f3gY4087vDlj5763SWvFqWif18p469cjXP3Fz/EBjPv2u9rTCFDH/MRYrNrt43PgvxN+AUdGCtmowXz1AAAAAElFTkSuQmCC" width="160" height="160" alt="QR code for the presentation website">
+            <span>Presentation website</span><small>gptskills-pd.kfupm-pep.workers.dev</small>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a href="mailto:michael.decker@kfupm.edu.sa">Michael Decker</a> ·
+      <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+    </div>
+  </footer>
+  <script>
+    const home = document.querySelector('#home');
+    const deck = document.querySelector('#deck');
+    const slides = [...deck.querySelectorAll('.slide')];
+    const share = document.querySelector('#share');
+    const previous = document.querySelector('#previous');
+    const next = document.querySelector('#next');
+    const present = document.querySelector('#present');
+    let sectionIndex = -1;
+
+    function setDestination(link, slide) {
+      link.hidden = !slide;
+      if (slide) link.href = '#' + slide.id;
+    }
+
+    function showSection() {
+      const target = location.hash.slice(1);
+      sectionIndex = slides.findIndex(slide => slide.id === target);
+      const onDeck = sectionIndex >= 0;
+      home.hidden = onDeck;
+      deck.hidden = !onDeck;
+      share.hidden = onDeck;
+      slides.forEach((slide, index) => { slide.hidden = index !== sectionIndex; });
+      setDestination(previous, slides[sectionIndex - 1]);
+      setDestination(next, slides[sectionIndex + 1]);
+      if (!onDeck) {
+        document.body.classList.remove('presenting');
+        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+        present.textContent = 'Full screen';
+        const heading = document.querySelector(target === 'share' ? '#share-title' : '#home-title');
+        if (target) heading.focus();
+        if (target !== 'share') window.scrollTo(0, 0);
+        return;
+      }
+      slides[sectionIndex].querySelector('h2').focus();
+      window.scrollTo(0, 0);
+    }
+
+    present.addEventListener('click', async () => {
+      const isPresenting = document.body.classList.toggle('presenting');
+      present.textContent = isPresenting ? 'Exit full screen' : 'Full screen';
+      if (isPresenting) {
+        if (document.documentElement.requestFullscreen) {
+          await document.documentElement.requestFullscreen().catch(() => {});
+        }
+      } else if (document.fullscreenElement) {
+        await document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    document.addEventListener('fullscreenchange', () => {
+      if (document.fullscreenElement) return;
+      document.body.classList.remove('presenting');
+      present.textContent = 'Full screen';
+    });
+
+    document.addEventListener('keydown', event => {
+      if (sectionIndex < 0 || event.defaultPrevented || event.altKey || event.ctrlKey ||
+          event.metaKey || event.shiftKey || event.target.closest('input, textarea, select, [contenteditable], [data-demo]')) {
+        return;
+      }
+      if (event.key === 'Escape' && document.body.classList.contains('presenting') && !document.fullscreenElement) {
+        present.click();
+        return;
+      }
+      const destination = { ArrowLeft: previous, ArrowRight: next }[event.key];
+      if (destination && !destination.hidden) {
+        event.preventDefault();
+        destination.click();
+      }
+    });
+    window.addEventListener('hashchange', showSection);
+    showSection();
+  </script>
+</body>
+</html>
