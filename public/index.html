@@ -138,8 +138,20 @@
     .demo-preview p { margin: 0; }
     .demo-preview:has(img, video) .demo-capture-note { display: none; }
     .demo-prompt {
-      margin: 0; padding: .55em 0 .55em 1em; border-inline-start: 3px solid var(--accent);
-      color: var(--header);
+      margin: 0; padding: clamp(14px, 2vw, 22px) clamp(16px, 2.4vw, 28px) 10px;
+      border: 1px solid var(--border); border-radius: 24px;
+      background: white; color: var(--ink); box-shadow: 0 2px 8px #19302d10;
+    }
+    .demo-prompt-chrome {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      margin-top: 10px; user-select: none;
+    }
+    .demo-prompt-attachment, .demo-prompt-send {
+      display: grid; place-items: center; width: 32px; height: 32px; line-height: 1;
+    }
+    .demo-prompt-attachment { color: var(--muted); font-size: 1.5rem; }
+    .demo-prompt-send {
+      border-radius: 50%; background: #0066b8; color: white; font-size: 1.2rem;
     }
     .skill-icons { position: absolute; width: 0; height: 0; overflow: hidden; }
     .skill-mention { color: #0066b8; font-weight: 500; }
@@ -319,7 +331,13 @@
       <article class="panel slide" id="invoke-a-skill" aria-labelledby="invoke-a-skill-title" hidden>
         <h2 id="invoke-a-skill-title" tabindex="-1">Invoke the EFL Item Writer</h2>
         <div class="slide-content">
-          <blockquote class="demo-prompt">Make a 50-question vocabulary activity using <span class="skill-mention"><svg aria-hidden="true" focusable="false"><use href="#skill-icon"></use></svg>&nbsp;EFL Item Writer</span></blockquote>
+          <blockquote class="demo-prompt">
+            <p>Make a 50-question vocabulary activity using <span class="skill-mention"><svg aria-hidden="true" focusable="false"><use href="#skill-icon"></use></svg>&nbsp;EFL Item Writer</span></p>
+            <span class="demo-prompt-chrome" aria-hidden="true">
+              <span class="demo-prompt-attachment">+</span>
+              <span class="demo-prompt-send">↑</span>
+            </span>
+          </blockquote>
           <p class="keystrokes">Type <kbd>@</kbd> → <kbd>E</kbd> → <kbd>F</kbd> → <kbd>L</kbd>, then select <strong>EFL Item Writer</strong> from the dropdown.</p>
           <div class="demo-grid">
             <figure class="demo-slot screenshot-slot" id="demo-invoke">
@@ -361,7 +379,13 @@
       <article class="panel slide" id="build-a-question-set" aria-labelledby="build-a-question-set-title" hidden>
         <h2 id="build-a-question-set-title" tabindex="-1">Build a question set</h2>
         <div class="slide-content">
-          <blockquote class="demo-prompt">Using <span class="skill-mention"><svg aria-hidden="true" focusable="false"><use href="#skill-icon"></use></svg>&nbsp;EFL Item Writer</span>, write a 120-word B1 reading text aligned with the grammar, vocabulary, and theme in the supplied <em>Life Intermediate</em> unit. Write comprehension questions and an answer key.</blockquote>
+          <blockquote class="demo-prompt">
+            <p>Using <span class="skill-mention"><svg aria-hidden="true" focusable="false"><use href="#skill-icon"></use></svg>&nbsp;EFL Item Writer</span>, write a 120-word B1 reading text aligned with the grammar, vocabulary, and theme in the supplied <em>Life Intermediate</em> unit. Write comprehension questions and an answer key.</p>
+            <span class="demo-prompt-chrome" aria-hidden="true">
+              <span class="demo-prompt-attachment">+</span>
+              <span class="demo-prompt-send">↑</span>
+            </span>
+          </blockquote>
           <div class="demo-grid">
             <figure class="demo-slot screenshot-slot" id="demo-build">
               <figcaption>
@@ -389,7 +413,13 @@
       <article class="panel slide" id="validate-a-question-set" aria-labelledby="validate-a-question-set-title" hidden>
         <h2 id="validate-a-question-set-title" tabindex="-1">Validate a question set</h2>
         <div class="slide-content">
-          <blockquote class="demo-prompt">Evaluate these questions using <span class="skill-mention"><svg aria-hidden="true" focusable="false"><use href="#skill-icon"></use></svg>&nbsp;EFL Item Writer</span>. Correct any issues you identify and reprint the question set with its answer key.</blockquote>
+          <blockquote class="demo-prompt">
+            <p>Evaluate these questions using <span class="skill-mention"><svg aria-hidden="true" focusable="false"><use href="#skill-icon"></use></svg>&nbsp;EFL Item Writer</span>. Correct any issues you identify and reprint the question set with its answer key.</p>
+            <span class="demo-prompt-chrome" aria-hidden="true">
+              <span class="demo-prompt-attachment">+</span>
+              <span class="demo-prompt-send">↑</span>
+            </span>
+          </blockquote>
           <div class="demo-grid">
             <figure class="demo-slot screenshot-slot" id="demo-validation-before">
               <figcaption>
