@@ -61,7 +61,8 @@
     .site-menu a:focus-visible { outline-color: #a74815; outline-offset: -2px; }
     .menu-downloads, .drive-copy { border-top: 1px solid var(--border); margin-top: 4px; }
     .drive-copy summary { cursor: pointer; padding: 10px; }
-    .drive-copy img { display: block; max-width: 100%; image-rendering: pixelated; }
+    .drive-qr { display: block; max-width: 100%; height: auto; image-rendering: pixelated; }
+    #downloads .card { align-content: start; }
     .qr-dialog {
       width: min(30rem, calc(100% - 32px)); max-height: calc(100% - 32px);
       border: 1px solid var(--border); border-radius: 14px; padding: 20px;
@@ -139,7 +140,7 @@
             <details class="drive-copy">
               <summary>Google Drive link</summary>
               <a href="https://drive.google.com/drive/folders/1fDFypqAcdm9DuO4LlUsqSDJMh5raNaD8?usp=sharing">
-                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOEAAADhAQAAAAAWyO/XAAACrElEQVR4nO2ZMY7cOBBFX0kCqIwC9gBUtqeYVm+0p9iDDCBZaqsBH2ta7VM4I29AZhLQ6nLQhh15vMmYDoYhX1AfVNVnFSXKz9epeAXCO32nr9AkIgUn4co5oM2prRcRqTOqQjWOqouqR+KoukQwi6oa1SnnSe5SkyZnLuzt1jU9kKR9+7j/g54DT854s8Qz62+M+zp97lbSIDI0o9Z/gqpSV4D6s6oiWgWw6nOrOokcAUhDaz6mrUNFJKcq9LEiGFX1iN6c+baZswbTIFLYiXTkDNqcA4tkr0FboXtTqn1pejgAYOcls6p0c1LwLFzT5PgcIR2BnN7+oEaD8WmMu6wHeuwSbu53xH2FWuNTAZgXZ9R8TJVLR/asNVgAfTB3euSYNqnVqa+f3OzXvKrS0Ik0p3bFVm6VSFivqcqaVw+/otPJ6RJHz8HenLkw+pw9A6qx9GaJOL3bWc3F3twKvcvsonbr0uBmL2XYZPuQJupOTVa/+nbjLLF3ereqRiPoxWruL6izPhxd4qh0scfcGbP2ohWwi14P5//c1Vbo0uC+lPGvKbczqOepgZo0Bflg1Zu7ncKbx/0F3Vsp2DuemucOiecgIlNuv4o4o3FUc7c3gB5gzN1f2XlJha1COvLJIxFWiXvWefDRyXBIQ1tL2FqzO+PtizOaM9srAGqcBrc0uPBP3CslEv5eM/dXgUOaqLG3wJXSizRk7a8qYG91Oe5d+jcY7xYBSILJqOr7jDN6RNWvWPVGY5n7nSGJSGErZ3YZulrC0HHlOfc8+OMlJo7K4XFFZz8rdqmhdxxshbmkQTZp8p7Vd3pmO6ZbSKXOHomf/B+halxQJ525pKFbD3Zrc6sqdcVKa+Y4+m1ooCbNmlMVqhGQ2DtzsRN6ofRrFyFntsv7X4B3+gb0K+P+kRgi0cwHAAAAAElFTkSuQmCC" width="120" height="120" alt="QR code for the Google Drive skills folder">
+                <img class="drive-qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOEAAADhAQAAAAAWyO/XAAACrElEQVR4nO2ZMY7cOBBFX0kCqIwC9gBUtqeYVm+0p9iDDCBZaqsBH2ta7VM4I29AZhLQ6nLQhh15vMmYDoYhX1AfVNVnFSXKz9epeAXCO32nr9AkIgUn4co5oM2prRcRqTOqQjWOqouqR+KoukQwi6oa1SnnSe5SkyZnLuzt1jU9kKR9+7j/g54DT854s8Qz62+M+zp97lbSIDI0o9Z/gqpSV4D6s6oiWgWw6nOrOokcAUhDaz6mrUNFJKcq9LEiGFX1iN6c+baZswbTIFLYiXTkDNqcA4tkr0FboXtTqn1pejgAYOcls6p0c1LwLFzT5PgcIR2BnN7+oEaD8WmMu6wHeuwSbu53xH2FWuNTAZgXZ9R8TJVLR/asNVgAfTB3euSYNqnVqa+f3OzXvKrS0Ik0p3bFVm6VSFivqcqaVw+/otPJ6RJHz8HenLkw+pw9A6qx9GaJOL3bWc3F3twKvcvsonbr0uBmL2XYZPuQJupOTVa/+nbjLLF3ereqRiPoxWruL6izPhxd4qh0scfcGbP2ohWwi14P5//c1Vbo0uC+lPGvKbczqOepgZo0Bflg1Zu7ncKbx/0F3Vsp2DuemucOiecgIlNuv4o4o3FUc7c3gB5gzN1f2XlJha1COvLJIxFWiXvWefDRyXBIQ1tL2FqzO+PtizOaM9srAGqcBrc0uPBP3CslEv5eM/dXgUOaqLG3wJXSizRk7a8qYG91Oe5d+jcY7xYBSILJqOr7jDN6RNWvWPVGY5n7nSGJSGErZ3YZulrC0HHlOfc8+OMlJo7K4XFFZz8rdqmhdxxshbmkQTZp8p7Vd3pmO6ZbSKXOHomf/B+halxQJ525pKFbD3Zrc6sqdcVKa+Y4+m1ooCbNmlMVqhGQ2DtzsRN6ofRrFyFntsv7X4B3+gb0K+P+kRgi0cwHAAAAAElFTkSuQmCC" width="120" height="120" alt="QR code for the Google Drive skills folder">
                 Open skills folder
               </a>
             </details>
@@ -178,6 +179,7 @@
         <a class="panel card" href="https://drive.google.com/drive/folders/1fDFypqAcdm9DuO4LlUsqSDJMh5raNaD8?usp=sharing">
           <strong>Google Drive link</strong>
           <small>Open skills folder</small>
+          <img class="drive-qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOEAAADhAQAAAAAWyO/XAAACrElEQVR4nO2ZMY7cOBBFX0kCqIwC9gBUtqeYVm+0p9iDDCBZaqsBH2ta7VM4I29AZhLQ6nLQhh15vMmYDoYhX1AfVNVnFSXKz9epeAXCO32nr9AkIgUn4co5oM2prRcRqTOqQjWOqouqR+KoukQwi6oa1SnnSe5SkyZnLuzt1jU9kKR9+7j/g54DT854s8Qz62+M+zp97lbSIDI0o9Z/gqpSV4D6s6oiWgWw6nOrOokcAUhDaz6mrUNFJKcq9LEiGFX1iN6c+baZswbTIFLYiXTkDNqcA4tkr0FboXtTqn1pejgAYOcls6p0c1LwLFzT5PgcIR2BnN7+oEaD8WmMu6wHeuwSbu53xH2FWuNTAZgXZ9R8TJVLR/asNVgAfTB3euSYNqnVqa+f3OzXvKrS0Ik0p3bFVm6VSFivqcqaVw+/otPJ6RJHz8HenLkw+pw9A6qx9GaJOL3bWc3F3twKvcvsonbr0uBmL2XYZPuQJupOTVa/+nbjLLF3ereqRiPoxWruL6izPhxd4qh0scfcGbP2ohWwi14P5//c1Vbo0uC+lPGvKbczqOepgZo0Bflg1Zu7ncKbx/0F3Vsp2DuemucOiecgIlNuv4o4o3FUc7c3gB5gzN1f2XlJha1COvLJIxFWiXvWefDRyXBIQ1tL2FqzO+PtizOaM9srAGqcBrc0uPBP3CslEv5eM/dXgUOaqLG3wJXSizRk7a8qYG91Oe5d+jcY7xYBSILJqOr7jDN6RNWvWPVGY5n7nSGJSGErZ3YZulrC0HHlOfc8+OMlJo7K4XFFZz8rdqmhdxxshbmkQTZp8p7Vd3pmO6ZbSKXOHomf/B+halxQJ525pKFbD3Zrc6sqdcVKa+Y4+m1ooCbNmlMVqhGQ2DtzsRN6ofRrFyFntsv7X4B3+gb0K+P+kRgi0cwHAAAAAElFTkSuQmCC" width="120" height="120" alt="">
         </a>
       </div>
     </section>
