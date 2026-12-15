@@ -114,6 +114,7 @@
     .manual-bottom { display: flex; justify-content: flex-end; margin-top: 16px; }
     .manual-view .slide h2 { max-width: none; font-size: clamp(1.4rem, 3vw, 2rem); }
     .slide h2 { font-size: clamp(1.6rem, 4vw, 3rem); max-width: 26ch; }
+    .slide h2[tabindex="-1"]:focus { outline: none; }
     .slide p { margin-top: 10px; color: var(--muted); }
     .slide-content {
       display: grid; gap: 16px; margin-top: 20px; max-width: 68rem;
