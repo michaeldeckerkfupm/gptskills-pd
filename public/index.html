@@ -94,6 +94,30 @@
     .slide { min-height: clamp(260px, 49vh, 650px); padding: clamp(22px, 4vw, 54px); }
     .slide h2 { font-size: clamp(1.6rem, 4vw, 3rem); max-width: 26ch; }
     .slide p { margin-top: 10px; color: var(--muted); }
+    .slide-content {
+      display: grid; gap: 16px; margin-top: 20px; max-width: 68rem;
+      font-size: clamp(1rem, 1.7vw, 1.35rem);
+    }
+    .slide-content p { margin: 0; color: inherit; }
+    .slide-content ul, .slide-content ol { margin: 0; padding-inline-start: 1.35em; }
+    .slide-content li + li { margin-top: .35em; }
+    .slide-content .slide-source { font-size: .85rem; }
+    .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 12px; }
+    .demo-slot {
+      display: grid; align-content: center; gap: .35rem; margin: 0; min-height: 7.5rem;
+      padding: 16px 20px; border: 1px dashed #79978e; border-radius: 10px; background: var(--page);
+    }
+    .demo-slot figcaption { color: var(--muted); font-size: .92rem; }
+    .demo-slot img, .demo-slot video { display: block; max-width: 100%; height: auto; }
+    .demo-prompt {
+      margin: 0; padding: .55em 0 .55em 1em; border-inline-start: 3px solid var(--accent);
+      color: var(--header);
+    }
+    .keystrokes { margin-block: .2em; }
+    .keystrokes kbd {
+      display: inline-block; padding: .15em .45em; border: 1px solid var(--border); border-radius: 5px;
+      background: white;
+    }
     footer { border-top: 1px solid var(--border); color: var(--muted); font-size: .89rem; padding-block: 16px 24px; }
     footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
     .footer-license { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
@@ -197,11 +221,114 @@
       </nav>
       <article class="panel slide" id="introduction" aria-labelledby="introduction-title" hidden>
         <h2 id="introduction-title" tabindex="-1">Introduction to ChatGPT Skills</h2>
-        <!-- Add the introduction here. -->
+        <div class="slide-content">
+          <p>A skill is a reusable workflow for ChatGPT. It can package instructions, examples, templates, and code.</p>
+          <p>If you’ve used a custom GPT to standardize a task, a skill lets you bring that kind of workflow into different chats and share it with colleagues.</p>
+          <p class="slide-source"><a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt">OpenAI guide to Skills</a></p>
+        </div>
       </article>
-      <article class="panel slide" id="efl-item-writer" aria-labelledby="efl-title" hidden>
-        <h2 id="efl-title" tabindex="-1">EFL Item Writer</h2>
-        <!-- Add the presentation content and interactive demos here. -->
+      <article class="panel slide" id="build-a-skill" aria-labelledby="build-a-skill-title" hidden>
+        <h2 id="build-a-skill-title" tabindex="-1">Build a skill</h2>
+        <div class="slide-content">
+          <ol>
+            <li>Open <strong>Plugins → Skills → Add → Create with chat</strong>.</li>
+            <li>Describe a recurring task and the rules you want ChatGPT to follow.</li>
+            <li>Try it on a real example. Fold repeated corrections back into the skill.</li>
+          </ol>
+        </div>
+      </article>
+      <article class="panel slide" id="install-a-skill" aria-labelledby="install-a-skill-title" hidden>
+        <h2 id="install-a-skill-title" tabindex="-1">Install the EFL Item Writer</h2>
+        <div class="slide-content">
+          <ol>
+            <li><a href="downloads/efl-item-writer.zip" download>Download the EFL Item Writer ZIP</a>.</li>
+            <li>Open <strong>Plugins → Skills → Add → Upload from your computer</strong>.</li>
+            <li>Choose the ZIP and check that the skill appears under Installed.</li>
+          </ol>
+          <figure class="demo-slot" id="demo-install">
+            <!-- Add the captured image or video before the caption. -->
+            <figcaption><strong>Installation demo</strong><br>Capture the upload menu and the installed EFL Item Writer entry.</figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="panel slide" id="invoke-a-skill" aria-labelledby="invoke-a-skill-title" hidden>
+        <h2 id="invoke-a-skill-title" tabindex="-1">Invoke the EFL Item Writer</h2>
+        <div class="slide-content">
+          <blockquote class="demo-prompt">Make a 50-question vocabulary activity using <code>@EFL</code></blockquote>
+          <p class="keystrokes">Type <kbd>@</kbd> → <kbd>E</kbd> → <kbd>F</kbd> → <kbd>L</kbd>, then select <strong>EFL Item Writer</strong> from the dropdown.</p>
+          <figure class="demo-slot" id="demo-invoke">
+            <!-- Add the captured image or video before the caption. -->
+            <figcaption><strong>Skill picker demo</strong><br>Capture the dropdown as it filters and pause with EFL Item Writer visible before selecting it.</figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="panel slide" id="efl-item-writer" aria-labelledby="efl-item-writer-title" hidden>
+        <h2 id="efl-item-writer-title" tabindex="-1">What the EFL Item Writer does</h2>
+        <div class="slide-content">
+          <ul>
+            <li>Plans test coverage by target, source, and difficulty.</li>
+            <li>Writes vocabulary and grammar gap-fills, reading and listening questions, and speaking and writing prompts.</li>
+            <li>Checks keys, distractors, level, source support, and cultural appropriateness (PARSNIP).</li>
+            <li>Reviews whole sets for coverage, repetition, and answer patterns. Helps build parallel versions.</li>
+            <li>Creates classroom practice and Kahoot question sets.</li>
+          </ul>
+          <p><a href="#invoke-a-skill">See how to invoke the skill</a></p>
+        </div>
+      </article>
+      <article class="panel slide" id="build-a-question-set" aria-labelledby="build-a-question-set-title" hidden>
+        <h2 id="build-a-question-set-title" tabindex="-1">Build a question set</h2>
+        <div class="slide-content">
+          <blockquote class="demo-prompt">Using <strong>EFL Item Writer</strong>, write a 120-word B1 reading text aligned with the grammar, vocabulary, and theme in the supplied <em>Life Intermediate</em> unit. Write comprehension questions and an answer key.</blockquote>
+          <figure class="demo-slot" id="demo-build">
+            <!-- Add the captured image or video before the caption. -->
+            <figcaption><strong>Drafting demo</strong><br>Capture the prompt, unit materials, and the first draft of the text and questions.</figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="panel slide" id="validate-a-question-set" aria-labelledby="validate-a-question-set-title" hidden>
+        <h2 id="validate-a-question-set-title" tabindex="-1">Validate a question set</h2>
+        <div class="slide-content">
+          <blockquote class="demo-prompt">Evaluate these questions using <strong>EFL Item Writer</strong>. Correct any issues you identify and reprint the question set with its answer key.</blockquote>
+          <div class="demo-grid">
+          <figure class="demo-slot" id="demo-validation-before">
+            <!-- Add the captured image or video before the caption. -->
+            <figcaption><strong>Before review</strong><br>Capture a mock vocabulary set with typical errors, such as two defensible answers or an incorrect key.</figcaption>
+          </figure>
+          <figure class="demo-slot" id="demo-validation-after">
+            <!-- Add the captured image or video before the caption. -->
+            <figcaption><strong>After review</strong><br>Capture the skill’s diagnoses and the corrected items and key.</figcaption>
+          </figure>
+          </div>
+        </div>
+      </article>
+      <article class="panel slide" id="chain-of-verification" aria-labelledby="chain-of-verification-title" hidden>
+        <h2 id="chain-of-verification-title" tabindex="-1">Build in Chain-of-Verification</h2>
+        <div class="slide-content">
+          <p><strong>Draft → Verify → Revise.</strong> Allow extra time for the verification pass on more important materials.</p>
+          <blockquote class="demo-prompt">Using <strong>EFL Item Writer</strong>, write a 120-word B1 reading text aligned with the grammar, vocabulary, and theme in the supplied <em>Life Intermediate</em> unit. Write comprehension questions and a key. Then use <strong>EFL Item Writer</strong> to check source alignment, the questions, and the key. Fix the issues you identify and reprint the revised set.</blockquote>
+          <figure class="demo-slot" id="demo-verification">
+            <!-- Add the captured image or video before the caption. -->
+            <figcaption><strong>Chain-of-Verification demo</strong><br>Capture the original request, the verification findings, and the revised question set.</figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="panel slide" id="kahoot-maker" aria-labelledby="kahoot-maker-title" hidden>
+        <h2 id="kahoot-maker-title" tabindex="-1">Bonus: Kahoot Maker</h2>
+        <div class="slide-content">
+          <p>Use final-exam practice questions to fill the Kahoot spreadsheet template. Import the <code>.xlsx</code> in the Kahoot creator via <strong>Add → Import → Import spreadsheet</strong>.</p>
+          <figure class="demo-slot" id="demo-kahoot">
+            <!-- Add the captured image or video before the caption. -->
+            <figcaption><strong>Spreadsheet import demo</strong><br>Capture the completed template, the import screen, and the questions in the Kahoot editor.</figcaption>
+          </figure>
+          <p class="slide-source"><a href="https://support.kahoot.com/hc/en-us/articles/115002812547-How-to-import-questions-from-a-spreadsheet-to-your-kahoot">Kahoot spreadsheet import guide</a></p>
+        </div>
+      </article>
+      <article class="panel slide" id="teacher-review" aria-labelledby="teacher-review-title" hidden>
+        <h2 id="teacher-review-title" tabindex="-1">The teacher makes the final call</h2>
+        <div class="slide-content">
+          <p>Use AI for repetitive drafting and checking so you have more time for assessment and curriculum design.</p>
+          <p>Treat generated material as a starting point. Check it against what students were taught, verify every key, and rework the assessment before giving it to students.</p>
+        </div>
       </article>
       <article class="panel slide" id="tesol-self-study" aria-labelledby="tesol-title" hidden>
         <h2 id="tesol-title" tabindex="-1">Build a TESOL Self-Study Site</h2>
