@@ -445,32 +445,24 @@
             <li><strong>Verify.</strong> In a fresh chat, share the unit, the passage, the items, and the verification questions. Keep the draft key out of that chat. Ask for the answer to each item and the line that supports it.</li>
             <li><strong>Revise.</strong> Compare those answers with the draft key, fix unsupported or ambiguous items, and recheck the revised set.</li>
           </ol>
-          <div class="demo-grid">
-            <figure class="demo-slot screenshot-slot" id="demo-verification">
-              <figcaption>
-                <strong>Verification prompts</strong>
-                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Verification prompts">Expand</button>
-              </figcaption>
-              <div class="demo-preview">
-                <!-- Add the captured image or video here. -->
-                <p class="demo-capture-note">Capture the prompts that plan the checks and ask a fresh chat to answer them with the draft key withheld.</p>
-              </div>
-            </figure>
-            <figure class="demo-slot screenshot-slot" id="demo-verification-output">
-              <figcaption>
-                <strong>Verification output</strong>
-                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Verification output">Expand</button>
-              </figcaption>
-              <div class="demo-preview">
-                <!-- Add the captured image or video here. -->
-                <p class="demo-capture-note">Capture the independent answers with source evidence and the revised question set.</p>
-              </div>
-            </figure>
-          </div>
           <p class="slide-source">Dhuliawala et al., <cite>Chain-of-Verification Reduces Hallucination in Large Language Models</cite><br>
             <a href="https://arxiv.org/abs/2309.11495v1">Original arXiv preprint (September 2023)</a> ·
             <a href="https://aclanthology.org/2024.findings-acl.212/">Published version in Findings of ACL (August 2024)</a>
           </p>
+        </div>
+      </article>
+      <article class="slide" id="cove-shortcut" aria-labelledby="cove-shortcut-title" hidden>
+        <h2 id="cove-shortcut-title" tabindex="-1">Shortcut to CoVe</h2>
+        <div class="slide-content">
+          <p>In a fresh chat, attach or paste the source material and draft questions. Keep the draft answer key separate and invoke <strong>EFL Item Writer</strong> in the verification prompt.</p>
+          <blockquote class="demo-prompt">
+            <p>Using <span class="skill-mention"><svg aria-hidden="true" focusable="false"><use href="#skill-icon"></use></svg>&nbsp;EFL Item Writer</span>, answer each question from the source and cite the line that supports your answer. Flag any item with more than one defensible answer or insufficient evidence.</p>
+            <span class="demo-prompt-chrome" aria-hidden="true">
+              <span class="demo-prompt-attachment">+</span>
+              <span class="demo-prompt-send">↑</span>
+            </span>
+          </blockquote>
+          <p>Compare the results with your draft key and revise any unsupported or ambiguous items.</p>
         </div>
       </article>
       <article class="slide" id="kahoot-maker" aria-labelledby="kahoot-maker-title" hidden>
