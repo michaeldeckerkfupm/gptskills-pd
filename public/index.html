@@ -156,8 +156,26 @@
     .footer-license { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
     footer span { overflow-wrap: anywhere; }
     .presenting .brand, .presenting footer, .presenting #home { display: none; }
+    .slide-direction { display: none; }
+    .presenting { touch-action: manipulation; }
     .presenting main { padding-block: 12px; }
-    .presenting .slide { min-height: calc(100dvh - 82px); }
+    .presenting .slide { min-height: calc(100dvh - 24px); }
+    .presenting .toolbar {
+      position: fixed; z-index: 3; inset-block-start: 12px; inset-inline: 12px;
+      width: max-content; max-width: calc(100% - 24px); margin: 0 auto; padding: 8px;
+      background: white; border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 6px 22px #19302d33;
+    }
+    .presenting .toolbar:not(.controls-visible) { opacity: 0; pointer-events: none; }
+    .presenting .slide-step {
+      position: fixed; inset-block-start: 50%; transform: translateY(-50%);
+      width: 48px; min-height: 48px; padding: 0; border-radius: 50%;
+      box-shadow: 0 3px 12px #19302d33;
+    }
+    .presenting #previous { inset-inline-start: 12px; }
+    .presenting #next { inset-inline-end: 12px; }
+    .presenting .slide-direction { display: inline; font-size: 1.4rem; line-height: 1; }
+    .presenting .slide-nav-label { display: none; }
     @media (max-width: 670px) {
       .wrap { padding-inline: 16px; }
       main { padding-top: 18px; }
@@ -257,8 +275,12 @@
           <a class="control" id="view-mode" href="#manual">View as single page</a>
         </div>
         <div class="controls">
-          <a class="control" id="previous" hidden>Previous</a>
-          <a class="control primary" id="next" hidden>Next</a>
+          <a class="control slide-step" id="previous" aria-label="Previous" hidden>
+            <span class="slide-nav-label">Previous</span><span class="slide-direction" aria-hidden="true">←</span>
+          </a>
+          <a class="control primary slide-step" id="next" aria-label="Next" hidden>
+            <span class="slide-nav-label">Next</span><span class="slide-direction" aria-hidden="true">→</span>
+          </a>
           <button class="control" id="present" type="button">Full screen</button>
         </div>
       </nav>
@@ -574,6 +596,7 @@
       if (!headerMenu.contains(event.target) || link) headerMenu.open = false;
       if (link && (link.hasAttribute('download') || link.hash === location.hash)) menuToggle.focus();
     });
+    const toolbar = deck.querySelector('.toolbar');
     const previous = document.querySelector('#previous');
     const next = document.querySelector('#next');
     const present = document.querySelector('#present');
@@ -581,6 +604,51 @@
     const manualBottom = document.querySelector('#manual-bottom');
     const manualContinue = document.querySelector('#manual-continue');
     let sectionIndex = -1;
+    let revealTimer;
+    let hideTimer;
+
+    function hidePresentationControls() {
+      clearTimeout(revealTimer);
+      clearTimeout(hideTimer);
+      toolbar.classList.remove('controls-visible');
+    }
+
+    function scheduleControlHide() {
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => {
+        if (!toolbar.matches(':hover, :focus-within')) hidePresentationControls();
+      }, 3000);
+    }
+
+    function revealPresentationControls() {
+      toolbar.classList.add('controls-visible');
+      scheduleControlHide();
+    }
+
+    function isSlideSurface(event) {
+      return document.body.classList.contains('presenting') && !demoDialog.open && !qrDialog.open &&
+        !event.target.closest('.toolbar, a, button, summary, input, select, textarea, video, audio, [contenteditable], [data-demo], .screenshot-slot img');
+    }
+
+    document.addEventListener('click', event => {
+      if (event.detail !== 1 || !isSlideSurface(event)) return;
+      clearTimeout(revealTimer);
+      // Keep the floating buttons from intercepting the second click of a double-click.
+      revealTimer = setTimeout(revealPresentationControls, 400);
+    });
+
+    document.addEventListener('dblclick', event => {
+      if (!isSlideSurface(event)) return;
+      event.preventDefault();
+      hidePresentationControls();
+      if (!next.hidden) next.click();
+    });
+
+    toolbar.addEventListener('focusin', () => {
+      if (document.body.classList.contains('presenting')) revealPresentationControls();
+    });
+    toolbar.addEventListener('focusout', scheduleControlHide);
+    toolbar.addEventListener('pointerleave', scheduleControlHide);
 
     function setDestination(link, slide) {
       link.hidden = !slide;
@@ -588,6 +656,7 @@
     }
 
     function showSection() {
+      hidePresentationControls();
       const target = location.hash.slice(1);
       const inManual = target === 'manual' || target.startsWith('manual/');
       const slideId = inManual ? target.slice('manual/'.length) : target;
@@ -640,8 +709,11 @@
 
     present.addEventListener('click', async () => {
       const isPresenting = document.body.classList.toggle('presenting');
+      hidePresentationControls();
       present.textContent = isPresenting ? 'Exit full screen' : 'Full screen';
       if (isPresenting) {
+        slides[sectionIndex].querySelector('h2').focus({ preventScroll: true });
+        window.scrollTo(0, 0);
         if (document.documentElement.requestFullscreen) {
           await document.documentElement.requestFullscreen().catch(() => {});
         }
@@ -652,6 +724,7 @@
 
     document.addEventListener('fullscreenchange', () => {
       if (document.fullscreenElement) return;
+      hidePresentationControls();
       document.body.classList.remove('presenting');
       present.textContent = 'Full screen';
     });
@@ -670,6 +743,11 @@
       }
       if (event.key === 'Escape' && document.body.classList.contains('presenting') && !document.fullscreenElement) {
         present.click();
+        return;
+      }
+      if (event.code === 'Space' && isSlideSurface(event)) {
+        event.preventDefault();
+        if (!event.repeat && !next.hidden) next.click();
         return;
       }
       const destination = { ArrowLeft: previous, ArrowRight: next }[event.key];
