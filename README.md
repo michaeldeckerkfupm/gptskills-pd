@@ -4,6 +4,10 @@ A presentation website for two professional development sessions by Michael Deck
 
 [Presentation website](https://gptskills-pd.kfupm-pep.workers.dev) · [Skills folder on Google Drive](https://drive.google.com/drive/folders/1fDFypqAcdm9DuO4LlUsqSDJMh5raNaD8?usp=sharing)
 
+## Skill downloads
+
+The header menu links to the [EFL Item Writer ZIP](public/downloads/efl-item-writer.zip) and the [Build a TESOL Self-Study Site ZIP](public/downloads/build-a-tesol-self-study-site.zip). The same ZIPs are available from the [Google Drive folder](https://drive.google.com/drive/folders/1fDFypqAcdm9DuO4LlUsqSDJMh5raNaD8?usp=sharing).
+
 ## Editing and previewing
 
 Edit the sections in `public/index.html`. Add future demo assets under `public/` and link to them with relative paths. To preview the site, run `python3 -m http.server 8000 --directory public` and open <http://localhost:8000/>.
