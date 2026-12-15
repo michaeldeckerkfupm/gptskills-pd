@@ -92,6 +92,10 @@
     .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; }
     .controls { display: flex; flex-wrap: wrap; gap: 8px; }
     .slide { min-height: clamp(260px, 49vh, 650px); padding: clamp(22px, 4vw, 54px); }
+    .manual-view .toolbar { position: sticky; top: 0; z-index: 1; padding-block: 8px; background: var(--page); }
+    .manual-view .slide { min-height: 0; padding: clamp(20px, 3vw, 38px); scroll-margin-top: 5rem; }
+    .manual-view .slide + .slide { margin-top: 14px; }
+    .manual-view .slide h2 { max-width: none; font-size: clamp(1.4rem, 3vw, 2rem); }
     .slide h2 { font-size: clamp(1.6rem, 4vw, 3rem); max-width: 26ch; }
     .slide p { margin-top: 10px; color: var(--muted); }
     .slide-content {
@@ -177,7 +181,10 @@
     <section id="home" aria-labelledby="home-title">
       <div class="launch">
         <h2 id="home-title" tabindex="-1">Sections</h2>
-        <a class="control primary" href="#downloads">Downloads</a>
+        <div class="controls">
+          <a class="control" href="#manual">View as single page</a>
+          <a class="control primary" href="#downloads">Downloads</a>
+        </div>
       </div>
       <nav class="grid" aria-label="Sections">
         <a class="panel card" href="#introduction"><strong>Introduction to ChatGPT Skills</strong></a>
@@ -212,6 +219,7 @@
       <nav class="toolbar" aria-label="Presentation controls">
         <div class="controls">
           <a class="control" href="#home">Home</a>
+          <a class="control" id="view-mode" href="#manual">View as single page</a>
         </div>
         <div class="controls">
           <a class="control" id="previous" hidden>Previous</a>
@@ -304,22 +312,34 @@
       <article class="panel slide" id="chain-of-verification" aria-labelledby="chain-of-verification-title" hidden>
         <h2 id="chain-of-verification-title" tabindex="-1">Build in Chain-of-Verification</h2>
         <div class="slide-content">
-          <p><strong>Draft → Verify → Revise.</strong> Allow extra time for the verification pass on more important materials.</p>
-          <blockquote class="demo-prompt">Using <strong>EFL Item Writer</strong>, write a 120-word B1 reading text aligned with the grammar, vocabulary, and theme in the supplied <em>Life Intermediate</em> unit. Write comprehension questions and a key. Then use <strong>EFL Item Writer</strong> to check source alignment, the questions, and the key. Fix the issues you identify and reprint the revised set.</blockquote>
+          <p><strong>Chain-of-Verification (CoVe)</strong> is a four-step prompting technique. Draft an answer, turn possible errors into specific verification questions, answer those questions independently, and revise using the findings.</p>
+          <ol>
+            <li><strong>Draft.</strong> Use EFL Item Writer to write a 120-word B1 passage from the supplied <em>Life Intermediate</em> unit, with comprehension questions and a key.</li>
+            <li><strong>Plan the checks.</strong> Have the AI write verification questions about which unit targets appear in the passage and what evidence supports each answer.</li>
+            <li><strong>Verify.</strong> In a fresh chat, share the unit, the passage, the items, and the verification questions. Keep the draft key out of that chat. Ask for the answer to each item and the line that supports it.</li>
+            <li><strong>Revise.</strong> Compare those answers with the draft key, fix unsupported or ambiguous items, and recheck the revised set.</li>
+          </ol>
           <figure class="demo-slot" id="demo-verification">
             <!-- Add the captured image or video before the caption. -->
-            <figcaption><strong>Chain-of-Verification demo</strong><br>Capture the original request, the verification findings, and the revised question set.</figcaption>
+            <figcaption><strong>Chain-of-Verification demo</strong><br>Capture the draft, the independent check against the source, and the revised question set.</figcaption>
           </figure>
+          <p class="slide-source"><a href="https://aclanthology.org/2024.findings-acl.212/">Chain-of-Verification study (Dhuliawala et al., 2024)</a></p>
         </div>
       </article>
       <article class="panel slide" id="kahoot-maker" aria-labelledby="kahoot-maker-title" hidden>
         <h2 id="kahoot-maker-title" tabindex="-1">Bonus: Kahoot Maker</h2>
         <div class="slide-content">
           <p>Use final-exam practice questions to fill the Kahoot spreadsheet template. Import the <code>.xlsx</code> in the Kahoot creator via <strong>Add → Import → Import spreadsheet</strong>.</p>
-          <figure class="demo-slot" id="demo-kahoot">
-            <!-- Add the captured image or video before the caption. -->
-            <figcaption><strong>Spreadsheet import demo</strong><br>Capture the completed template, the import screen, and the questions in the Kahoot editor.</figcaption>
-          </figure>
+          <div class="demo-grid">
+            <figure class="demo-slot" id="demo-kahoot-workbook">
+              <!-- Add the captured image or video before the caption. -->
+              <figcaption><strong>Create the Kahoot spreadsheet</strong><br>Capture the skill turning final-exam practice questions into a completed <code>.xlsx</code> template.</figcaption>
+            </figure>
+            <figure class="demo-slot" id="demo-kahoot">
+              <!-- Add the captured image or video before the caption. -->
+              <figcaption><strong>Upload the spreadsheet to Kahoot</strong><br>Capture the upload and the imported questions in the Kahoot editor.</figcaption>
+            </figure>
+          </div>
           <p class="slide-source"><a href="https://support.kahoot.com/hc/en-us/articles/115002812547-How-to-import-questions-from-a-spreadsheet-to-your-kahoot">Kahoot spreadsheet import guide</a></p>
         </div>
       </article>
@@ -361,6 +381,9 @@
     const downloads = document.querySelector('#downloads');
     const deck = document.querySelector('#deck');
     const slides = [...deck.querySelectorAll('.slide')];
+    const slideLinks = [...document.querySelectorAll('a[href^="#"]')]
+      .map(link => ({ link, id: link.hash.slice(1) }))
+      .filter(({ id }) => slides.some(slide => slide.id === id));
     const qrDialog = document.querySelector('#share');
     const qrButton = document.querySelector('#open-website-qr');
     const headerMenu = document.querySelector('#header-menu');
@@ -390,6 +413,7 @@
     const previous = document.querySelector('#previous');
     const next = document.querySelector('#next');
     const present = document.querySelector('#present');
+    const viewMode = document.querySelector('#view-mode');
     let sectionIndex = -1;
 
     function setDestination(link, slide) {
@@ -399,26 +423,41 @@
 
     function showSection() {
       const target = location.hash.slice(1);
-      sectionIndex = slides.findIndex(slide => slide.id === target);
-      const onDeck = sectionIndex >= 0;
+      const inManual = target === 'manual' || target.startsWith('manual/');
+      const slideId = inManual ? target.slice('manual/'.length) : target;
+      const activeSlide = slides.find(slide => slide.id === slideId);
+      sectionIndex = inManual ? -1 : slides.indexOf(activeSlide);
+      const onSlides = sectionIndex >= 0;
       const onDownloads = target === 'downloads';
-      home.hidden = onDeck || onDownloads;
+
+      home.hidden = inManual || onSlides || onDownloads;
       downloads.hidden = !onDownloads;
-      deck.hidden = !onDeck;
+      deck.hidden = !inManual && !onSlides;
+      deck.classList.toggle('manual-view', inManual);
       headerMenu.open = false;
-      slides.forEach((slide, index) => { slide.hidden = index !== sectionIndex; });
-      setDestination(previous, slides[sectionIndex - 1]);
-      setDestination(next, slides[sectionIndex + 1]);
-      if (!onDeck) {
+      slides.forEach(slide => { slide.hidden = !inManual && slide !== activeSlide; });
+      slideLinks.forEach(({ link, id }) => { link.href = inManual ? '#manual/' + id : '#' + id; });
+      viewMode.textContent = inManual ? 'View as slides' : 'View as single page';
+      viewMode.href = inManual ? '#' + (activeSlide || slides[0]).id : '#manual/' + slideId;
+      present.hidden = inManual;
+      setDestination(previous, onSlides && slides[sectionIndex - 1]);
+      setDestination(next, onSlides && slides[sectionIndex + 1]);
+
+      if (!onSlides) {
         document.body.classList.remove('presenting');
         if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
         present.textContent = 'Full screen';
-        if (target === 'share') showWebsiteQr();
-        else if (target) document.querySelector(onDownloads ? '#downloads-title' : '#home-title').focus();
-        window.scrollTo(0, 0);
+      }
+      if (inManual) {
+        const destination = activeSlide || slides[0];
+        destination.querySelector('h2').focus({ preventScroll: true });
+        if (activeSlide) destination.scrollIntoView();
+        else window.scrollTo(0, 0);
         return;
       }
-      slides[sectionIndex].querySelector('h2').focus();
+      if (onSlides) activeSlide.querySelector('h2').focus({ preventScroll: true });
+      else if (target === 'share') showWebsiteQr();
+      else if (target) document.querySelector(onDownloads ? '#downloads-title' : '#home-title').focus();
       window.scrollTo(0, 0);
     }
 
