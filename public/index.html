@@ -12,6 +12,7 @@
       --header: #17433f;
       --accent: #287265;
       --page: #f3f7f5;
+      --slide-background: #fafafa;
       --ink: #19302d;
       --muted: #49635e;
       --border: #d5e3de;
@@ -22,6 +23,7 @@
       margin: 0; background: var(--page); color: var(--ink); line-height: 1.5;
       min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
     }
+    body.on-deck { background: var(--slide-background); }
     a { color: var(--header); text-underline-offset: .2em; }
     a:focus-visible, button:focus-visible { outline: 3px solid #a74815; outline-offset: 4px; }
     h1, h2, p { margin: 0; }
@@ -106,7 +108,7 @@
     .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; }
     .controls { display: flex; flex-wrap: wrap; gap: 8px; }
     .slide { min-height: clamp(260px, 49vh, 650px); padding: clamp(22px, 4vw, 54px); }
-    .manual-view .toolbar { position: sticky; top: 0; z-index: 1; padding-block: 8px; background: var(--page); }
+    .manual-view .toolbar { position: sticky; top: 0; z-index: 1; padding-block: 8px; background: var(--slide-background); }
     .manual-view .slide { min-height: 0; padding: clamp(20px, 3vw, 38px); scroll-margin-top: 5rem; }
     .manual-view .slide:not([hidden]) + .slide { margin-top: 14px; }
     .manual-bottom { display: flex; justify-content: flex-end; margin-top: 16px; }
@@ -137,10 +139,6 @@
     .demo-preview { font-size: .92rem; }
     .demo-preview p { margin: 0; }
     .demo-preview:has(img, video) .demo-capture-note { display: none; }
-    .demo-prompt-background {
-      padding: clamp(10px, 1.6vw, 18px); border: 1px solid #ededed; border-radius: 28px;
-      background: #fafafa;
-    }
     .demo-prompt {
       margin: 0; padding: clamp(14px, 2vw, 22px) clamp(16px, 2.4vw, 28px) 10px;
       border: 1px solid #e4e4e4; border-radius: 24px;
@@ -297,7 +295,7 @@
           <button class="control" id="present" type="button">Full screen</button>
         </div>
       </nav>
-      <article class="panel slide" data-section-start id="introduction" aria-labelledby="introduction-title" hidden>
+      <article class="slide" data-section-start id="introduction" aria-labelledby="introduction-title" hidden>
         <h2 id="introduction-title" tabindex="-1">Introduction to ChatGPT Skills</h2>
         <div class="slide-content">
           <p>A skill is a reusable workflow for ChatGPT. It can package instructions, examples, templates, and code.</p>
@@ -305,7 +303,7 @@
           <p class="slide-source"><a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt">OpenAI guide to Skills</a></p>
         </div>
       </article>
-      <article class="panel slide" id="build-a-skill" aria-labelledby="build-a-skill-title" hidden>
+      <article class="slide" id="build-a-skill" aria-labelledby="build-a-skill-title" hidden>
         <h2 id="build-a-skill-title" tabindex="-1">Build a skill</h2>
         <div class="slide-content">
           <ol>
@@ -315,7 +313,7 @@
           </ol>
         </div>
       </article>
-      <article class="panel slide" id="install-a-skill" aria-labelledby="install-a-skill-title" hidden>
+      <article class="slide" id="install-a-skill" aria-labelledby="install-a-skill-title" hidden>
         <h2 id="install-a-skill-title" tabindex="-1">Install the EFL Item Writer</h2>
         <div class="slide-content">
           <ol>
@@ -329,18 +327,16 @@
           </figure>
         </div>
       </article>
-      <article class="panel slide" id="invoke-a-skill" aria-labelledby="invoke-a-skill-title" hidden>
+      <article class="slide" id="invoke-a-skill" aria-labelledby="invoke-a-skill-title" hidden>
         <h2 id="invoke-a-skill-title" tabindex="-1">Invoke the EFL Item Writer</h2>
         <div class="slide-content">
-          <div class="demo-prompt-background">
-            <blockquote class="demo-prompt">
-              <p>Make a 50-question vocabulary activity using <span class="skill-mention"><svg aria-hidden="true" focusable="false"><use href="#skill-icon"></use></svg>&nbsp;EFL Item Writer</span></p>
-              <span class="demo-prompt-chrome" aria-hidden="true">
-                <span class="demo-prompt-attachment">+</span>
-                <span class="demo-prompt-send">↑</span>
-              </span>
-            </blockquote>
-          </div>
+          <blockquote class="demo-prompt">
+            <p>Make a 50-question vocabulary activity using <span class="skill-mention"><svg aria-hidden="true" focusable="false"><use href="#skill-icon"></use></svg>&nbsp;EFL Item Writer</span></p>
+            <span class="demo-prompt-chrome" aria-hidden="true">
+              <span class="demo-prompt-attachment">+</span>
+              <span class="demo-prompt-send">↑</span>
+            </span>
+          </blockquote>
           <p class="keystrokes">Type <kbd>@</kbd> → <kbd>E</kbd> → <kbd>F</kbd> → <kbd>L</kbd>, then select <strong>EFL Item Writer</strong> from the dropdown.</p>
           <div class="demo-grid">
             <figure class="demo-slot screenshot-slot" id="demo-invoke">
@@ -366,7 +362,7 @@
           </div>
         </div>
       </article>
-      <article class="panel slide" data-section-start id="efl-item-writer" aria-labelledby="efl-item-writer-title" hidden>
+      <article class="slide" data-section-start id="efl-item-writer" aria-labelledby="efl-item-writer-title" hidden>
         <h2 id="efl-item-writer-title" tabindex="-1">What the EFL Item Writer does</h2>
         <div class="slide-content">
           <ul>
@@ -379,18 +375,16 @@
           <p><a href="#invoke-a-skill">See how to invoke the skill</a></p>
         </div>
       </article>
-      <article class="panel slide" id="build-a-question-set" aria-labelledby="build-a-question-set-title" hidden>
+      <article class="slide" id="build-a-question-set" aria-labelledby="build-a-question-set-title" hidden>
         <h2 id="build-a-question-set-title" tabindex="-1">Build a question set</h2>
         <div class="slide-content">
-          <div class="demo-prompt-background">
-            <blockquote class="demo-prompt">
-              <p>Using <span class="skill-mention"><svg aria-hidden="true" focusable="false"><use href="#skill-icon"></use></svg>&nbsp;EFL Item Writer</span>, write a 120-word B1 reading text aligned with the grammar, vocabulary, and theme in the supplied <em>Life Intermediate</em> unit. Write comprehension questions and an answer key.</p>
-              <span class="demo-prompt-chrome" aria-hidden="true">
-                <span class="demo-prompt-attachment">+</span>
-                <span class="demo-prompt-send">↑</span>
-              </span>
-            </blockquote>
-          </div>
+          <blockquote class="demo-prompt">
+            <p>Using <span class="skill-mention"><svg aria-hidden="true" focusable="false"><use href="#skill-icon"></use></svg>&nbsp;EFL Item Writer</span>, write a 120-word B1 reading text aligned with the grammar, vocabulary, and theme in the supplied <em>Life Intermediate</em> unit. Write comprehension questions and an answer key.</p>
+            <span class="demo-prompt-chrome" aria-hidden="true">
+              <span class="demo-prompt-attachment">+</span>
+              <span class="demo-prompt-send">↑</span>
+            </span>
+          </blockquote>
           <div class="demo-grid">
             <figure class="demo-slot screenshot-slot" id="demo-build">
               <figcaption>
@@ -415,18 +409,16 @@
           </div>
         </div>
       </article>
-      <article class="panel slide" id="validate-a-question-set" aria-labelledby="validate-a-question-set-title" hidden>
+      <article class="slide" id="validate-a-question-set" aria-labelledby="validate-a-question-set-title" hidden>
         <h2 id="validate-a-question-set-title" tabindex="-1">Validate a question set</h2>
         <div class="slide-content">
-          <div class="demo-prompt-background">
-            <blockquote class="demo-prompt">
-              <p>Evaluate these questions using <span class="skill-mention"><svg aria-hidden="true" focusable="false"><use href="#skill-icon"></use></svg>&nbsp;EFL Item Writer</span>. Correct any issues you identify and reprint the question set with its answer key.</p>
-              <span class="demo-prompt-chrome" aria-hidden="true">
-                <span class="demo-prompt-attachment">+</span>
-                <span class="demo-prompt-send">↑</span>
-              </span>
-            </blockquote>
-          </div>
+          <blockquote class="demo-prompt">
+            <p>Evaluate these questions using <span class="skill-mention"><svg aria-hidden="true" focusable="false"><use href="#skill-icon"></use></svg>&nbsp;EFL Item Writer</span>. Correct any issues you identify and reprint the question set with its answer key.</p>
+            <span class="demo-prompt-chrome" aria-hidden="true">
+              <span class="demo-prompt-attachment">+</span>
+              <span class="demo-prompt-send">↑</span>
+            </span>
+          </blockquote>
           <div class="demo-grid">
             <figure class="demo-slot screenshot-slot" id="demo-validation-before">
               <figcaption>
@@ -461,7 +453,7 @@
           </div>
         </div>
       </article>
-      <article class="panel slide" id="chain-of-verification" aria-labelledby="chain-of-verification-title" hidden>
+      <article class="slide" id="chain-of-verification" aria-labelledby="chain-of-verification-title" hidden>
         <h2 id="chain-of-verification-title" tabindex="-1">Build in Chain-of-Verification</h2>
         <div class="slide-content">
           <p><strong>Chain-of-Verification (CoVe)</strong> is a four-step prompting technique. Draft an answer, turn possible errors into specific verification questions, answer those questions independently, and revise using the findings.</p>
@@ -496,7 +488,7 @@
           <p class="slide-source"><a href="https://aclanthology.org/2024.findings-acl.212/">Chain-of-Verification study (Dhuliawala et al., 2024)</a></p>
         </div>
       </article>
-      <article class="panel slide" id="kahoot-maker" aria-labelledby="kahoot-maker-title" hidden>
+      <article class="slide" id="kahoot-maker" aria-labelledby="kahoot-maker-title" hidden>
         <h2 id="kahoot-maker-title" tabindex="-1">Bonus: Kahoot Maker</h2>
         <div class="slide-content">
           <p>Use final-exam practice questions to fill the Kahoot spreadsheet template. Import the <code>.xlsx</code> in the Kahoot creator via <strong>Add → Import → Import spreadsheet</strong>.</p>
@@ -530,14 +522,14 @@
           <p class="slide-source"><a href="https://support.kahoot.com/hc/en-us/articles/115002812547-How-to-import-questions-from-a-spreadsheet-to-your-kahoot">Kahoot spreadsheet import guide</a></p>
         </div>
       </article>
-      <article class="panel slide" id="teacher-review" aria-labelledby="teacher-review-title" hidden>
+      <article class="slide" id="teacher-review" aria-labelledby="teacher-review-title" hidden>
         <h2 id="teacher-review-title" tabindex="-1">The teacher makes the final call</h2>
         <div class="slide-content">
           <p>Use AI for repetitive drafting and checking so you have more time for assessment and curriculum design.</p>
           <p>Treat generated material as a starting point. Check it against what students were taught, verify every key, and rework the assessment before giving it to students.</p>
         </div>
       </article>
-      <article class="panel slide" data-section-start id="tesol-self-study" aria-labelledby="tesol-title" hidden>
+      <article class="slide" data-section-start id="tesol-self-study" aria-labelledby="tesol-title" hidden>
         <h2 id="tesol-title" tabindex="-1">Build a TESOL Self-Study Site</h2>
         <!-- Add the presentation content and interactive demos here. -->
       </article>
@@ -708,6 +700,7 @@
       home.hidden = inManual || onSlides || onDownloads;
       downloads.hidden = !onDownloads;
       deck.hidden = !inManual && !onSlides;
+      document.body.classList.toggle('on-deck', !deck.hidden);
       deck.classList.toggle('manual-view', inManual);
       headerMenu.open = false;
       slides.forEach((slide, index) => {
