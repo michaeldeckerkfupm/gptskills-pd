@@ -68,7 +68,21 @@
       border: 1px solid var(--border); border-radius: 14px; padding: 20px;
       background: white; color: var(--ink); text-align: center;
     }
-    .qr-dialog::backdrop { background: #101b19b8; }
+    .qr-dialog::backdrop, .demo-dialog::backdrop { background: #101b19b8; }
+    .demo-dialog {
+      width: min(66rem, calc(100% - 32px)); max-height: calc(100dvh - 32px);
+      padding: 0; border: 1px solid var(--border); border-radius: 14px;
+      background: white; color: var(--ink);
+    }
+    .demo-dialog-header {
+      position: sticky; top: 0; z-index: 1; display: flex; align-items: center;
+      justify-content: space-between; gap: 12px; padding: 12px 20px;
+      background: white; border-bottom: 1px solid var(--border);
+    }
+    .demo-dialog-body { padding: 20px; }
+    .demo-dialog-body img, .demo-dialog-body video {
+      display: block; width: 100%; height: auto;
+    }
     .qr-dialog img { display: block; width: min(100%, 340px); height: auto; margin: 12px auto; image-rendering: pixelated; }
     .qr-dialog a { overflow-wrap: anywhere; }
     .qr-dialog form { margin-top: 16px; }
@@ -94,7 +108,8 @@
     .slide { min-height: clamp(260px, 49vh, 650px); padding: clamp(22px, 4vw, 54px); }
     .manual-view .toolbar { position: sticky; top: 0; z-index: 1; padding-block: 8px; background: var(--page); }
     .manual-view .slide { min-height: 0; padding: clamp(20px, 3vw, 38px); scroll-margin-top: 5rem; }
-    .manual-view .slide + .slide { margin-top: 14px; }
+    .manual-view .slide:not([hidden]) + .slide { margin-top: 14px; }
+    .manual-bottom { display: flex; justify-content: flex-end; margin-top: 16px; }
     .manual-view .slide h2 { max-width: none; font-size: clamp(1.4rem, 3vw, 2rem); }
     .slide h2 { font-size: clamp(1.6rem, 4vw, 3rem); max-width: 26ch; }
     .slide p { margin-top: 10px; color: var(--muted); }
@@ -113,6 +128,15 @@
     }
     .demo-slot figcaption { color: var(--muted); font-size: .92rem; }
     .demo-slot img, .demo-slot video { display: block; max-width: 100%; height: auto; }
+    .demo-heading { margin: 0; font-size: 1.1em; }
+    .screenshot-slot { align-content: start; gap: .6rem; }
+    .screenshot-slot .demo-preview img { cursor: zoom-in; }
+    .screenshot-slot figcaption {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .demo-preview { font-size: .92rem; }
+    .demo-preview p { margin: 0; }
+    .demo-preview:has(img, video) .demo-capture-note { display: none; }
     .demo-prompt {
       margin: 0; padding: .55em 0 .55em 1em; border-inline-start: 3px solid var(--accent);
       color: var(--header);
@@ -227,7 +251,7 @@
           <button class="control" id="present" type="button">Full screen</button>
         </div>
       </nav>
-      <article class="panel slide" id="introduction" aria-labelledby="introduction-title" hidden>
+      <article class="panel slide" data-section-start id="introduction" aria-labelledby="introduction-title" hidden>
         <h2 id="introduction-title" tabindex="-1">Introduction to ChatGPT Skills</h2>
         <div class="slide-content">
           <p>A skill is a reusable workflow for ChatGPT. It can package instructions, examples, templates, and code.</p>
@@ -264,13 +288,31 @@
         <div class="slide-content">
           <blockquote class="demo-prompt">Make a 50-question vocabulary activity using <code>@EFL</code></blockquote>
           <p class="keystrokes">Type <kbd>@</kbd> → <kbd>E</kbd> → <kbd>F</kbd> → <kbd>L</kbd>, then select <strong>EFL Item Writer</strong> from the dropdown.</p>
-          <figure class="demo-slot" id="demo-invoke">
-            <!-- Add the captured image or video before the caption. -->
-            <figcaption><strong>Skill picker demo</strong><br>Capture the dropdown as it filters and pause with EFL Item Writer visible before selecting it.</figcaption>
-          </figure>
+          <div class="demo-grid">
+            <figure class="demo-slot screenshot-slot" id="demo-invoke">
+              <figcaption>
+                <strong>Skill picker and prompt</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Skill picker and prompt">Expand</button>
+              </figcaption>
+              <div class="demo-preview">
+                <!-- Add the captured image or video here. -->
+                <p class="demo-capture-note">Capture @ → E → F → L as the dropdown filters to EFL Item Writer, then show the vocabulary activity prompt.</p>
+              </div>
+            </figure>
+            <figure class="demo-slot screenshot-slot" id="demo-invoke-output">
+              <figcaption>
+                <strong>Vocabulary activity output</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Vocabulary activity output">Expand</button>
+              </figcaption>
+              <div class="demo-preview">
+                <!-- Add the captured image or video here. -->
+                <p class="demo-capture-note">Capture the opening questions in the generated vocabulary activity.</p>
+              </div>
+            </figure>
+          </div>
         </div>
       </article>
-      <article class="panel slide" id="efl-item-writer" aria-labelledby="efl-item-writer-title" hidden>
+      <article class="panel slide" data-section-start id="efl-item-writer" aria-labelledby="efl-item-writer-title" hidden>
         <h2 id="efl-item-writer-title" tabindex="-1">What the EFL Item Writer does</h2>
         <div class="slide-content">
           <ul>
@@ -287,10 +329,28 @@
         <h2 id="build-a-question-set-title" tabindex="-1">Build a question set</h2>
         <div class="slide-content">
           <blockquote class="demo-prompt">Using <strong>EFL Item Writer</strong>, write a 120-word B1 reading text aligned with the grammar, vocabulary, and theme in the supplied <em>Life Intermediate</em> unit. Write comprehension questions and an answer key.</blockquote>
-          <figure class="demo-slot" id="demo-build">
-            <!-- Add the captured image or video before the caption. -->
-            <figcaption><strong>Drafting demo</strong><br>Capture the prompt, unit materials, and the first draft of the text and questions.</figcaption>
-          </figure>
+          <div class="demo-grid">
+            <figure class="demo-slot screenshot-slot" id="demo-build">
+              <figcaption>
+                <strong>Drafting prompt</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Drafting prompt">Expand</button>
+              </figcaption>
+              <div class="demo-preview">
+                <!-- Add the captured image or video here. -->
+                <p class="demo-capture-note">Capture the reading and question-writing prompt with the supplied unit materials.</p>
+              </div>
+            </figure>
+            <figure class="demo-slot screenshot-slot" id="demo-build-output">
+              <figcaption>
+                <strong>Draft output</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Draft output">Expand</button>
+              </figcaption>
+              <div class="demo-preview">
+                <!-- Add the captured image or video here. -->
+                <p class="demo-capture-note">Capture the B1 passage, comprehension questions, and answer key.</p>
+              </div>
+            </figure>
+          </div>
         </div>
       </article>
       <article class="panel slide" id="validate-a-question-set" aria-labelledby="validate-a-question-set-title" hidden>
@@ -298,14 +358,36 @@
         <div class="slide-content">
           <blockquote class="demo-prompt">Evaluate these questions using <strong>EFL Item Writer</strong>. Correct any issues you identify and reprint the question set with its answer key.</blockquote>
           <div class="demo-grid">
-          <figure class="demo-slot" id="demo-validation-before">
-            <!-- Add the captured image or video before the caption. -->
-            <figcaption><strong>Before review</strong><br>Capture a mock vocabulary set with typical errors, such as two defensible answers or an incorrect key.</figcaption>
-          </figure>
-          <figure class="demo-slot" id="demo-validation-after">
-            <!-- Add the captured image or video before the caption. -->
-            <figcaption><strong>After review</strong><br>Capture the skill’s diagnoses and the corrected items and key.</figcaption>
-          </figure>
+            <figure class="demo-slot screenshot-slot" id="demo-validation-before">
+              <figcaption>
+                <strong>Original questions</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Original questions">Expand</button>
+              </figcaption>
+              <div class="demo-preview">
+                <!-- Add the captured image or video here. -->
+                <p class="demo-capture-note">Capture the mock vocabulary set with typical errors, such as two defensible answers or an incorrect key.</p>
+              </div>
+            </figure>
+            <figure class="demo-slot screenshot-slot" id="demo-validation-prompt">
+              <figcaption>
+                <strong>Review prompt</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Review prompt">Expand</button>
+              </figcaption>
+              <div class="demo-preview">
+                <!-- Add the captured image or video here. -->
+                <p class="demo-capture-note">Capture the prompt asking EFL Item Writer to evaluate and correct the items.</p>
+              </div>
+            </figure>
+            <figure class="demo-slot screenshot-slot" id="demo-validation-after">
+              <figcaption>
+                <strong>Review output</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Review output">Expand</button>
+              </figcaption>
+              <div class="demo-preview">
+                <!-- Add the captured image or video here. -->
+                <p class="demo-capture-note">Capture the diagnoses, corrected items, and revised key.</p>
+              </div>
+            </figure>
           </div>
         </div>
       </article>
@@ -319,10 +401,28 @@
             <li><strong>Verify.</strong> In a fresh chat, share the unit, the passage, the items, and the verification questions. Keep the draft key out of that chat. Ask for the answer to each item and the line that supports it.</li>
             <li><strong>Revise.</strong> Compare those answers with the draft key, fix unsupported or ambiguous items, and recheck the revised set.</li>
           </ol>
-          <figure class="demo-slot" id="demo-verification">
-            <!-- Add the captured image or video before the caption. -->
-            <figcaption><strong>Chain-of-Verification demo</strong><br>Capture the draft, the independent check against the source, and the revised question set.</figcaption>
-          </figure>
+          <div class="demo-grid">
+            <figure class="demo-slot screenshot-slot" id="demo-verification">
+              <figcaption>
+                <strong>Verification prompts</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Verification prompts">Expand</button>
+              </figcaption>
+              <div class="demo-preview">
+                <!-- Add the captured image or video here. -->
+                <p class="demo-capture-note">Capture the prompts that plan the checks and ask a fresh chat to answer them with the draft key withheld.</p>
+              </div>
+            </figure>
+            <figure class="demo-slot screenshot-slot" id="demo-verification-output">
+              <figcaption>
+                <strong>Verification output</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Verification output">Expand</button>
+              </figcaption>
+              <div class="demo-preview">
+                <!-- Add the captured image or video here. -->
+                <p class="demo-capture-note">Capture the independent answers with source evidence and the revised question set.</p>
+              </div>
+            </figure>
+          </div>
           <p class="slide-source"><a href="https://aclanthology.org/2024.findings-acl.212/">Chain-of-Verification study (Dhuliawala et al., 2024)</a></p>
         </div>
       </article>
@@ -330,16 +430,33 @@
         <h2 id="kahoot-maker-title" tabindex="-1">Bonus: Kahoot Maker</h2>
         <div class="slide-content">
           <p>Use final-exam practice questions to fill the Kahoot spreadsheet template. Import the <code>.xlsx</code> in the Kahoot creator via <strong>Add → Import → Import spreadsheet</strong>.</p>
+          <h3 class="demo-heading">Create the Kahoot spreadsheet</h3>
           <div class="demo-grid">
-            <figure class="demo-slot" id="demo-kahoot-workbook">
-              <!-- Add the captured image or video before the caption. -->
-              <figcaption><strong>Create the Kahoot spreadsheet</strong><br>Capture the skill turning final-exam practice questions into a completed <code>.xlsx</code> template.</figcaption>
+            <figure class="demo-slot screenshot-slot" id="demo-kahoot-workbook">
+              <figcaption>
+                <strong>Spreadsheet prompt</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Spreadsheet prompt">Expand</button>
+              </figcaption>
+              <div class="demo-preview">
+                <!-- Add the captured image or video here. -->
+                <p class="demo-capture-note">Capture the prompt asking the skill to turn final-exam practice questions into a Kahoot workbook.</p>
+              </div>
             </figure>
-            <figure class="demo-slot" id="demo-kahoot">
-              <!-- Add the captured image or video before the caption. -->
-              <figcaption><strong>Upload the spreadsheet to Kahoot</strong><br>Capture the upload and the imported questions in the Kahoot editor.</figcaption>
+            <figure class="demo-slot screenshot-slot" id="demo-kahoot-workbook-output">
+              <figcaption>
+                <strong>Spreadsheet output</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Spreadsheet output">Expand</button>
+              </figcaption>
+              <div class="demo-preview">
+                <!-- Add the captured image or video here. -->
+                <p class="demo-capture-note">Capture the completed <code>.xlsx</code> template.</p>
+              </div>
             </figure>
           </div>
+          <figure class="demo-slot" id="demo-kahoot">
+            <!-- Add the captured image or video before the caption. -->
+            <figcaption><strong>Upload the spreadsheet to Kahoot</strong><br>Capture the upload and the imported questions in the Kahoot editor.</figcaption>
+          </figure>
           <p class="slide-source"><a href="https://support.kahoot.com/hc/en-us/articles/115002812547-How-to-import-questions-from-a-spreadsheet-to-your-kahoot">Kahoot spreadsheet import guide</a></p>
         </div>
       </article>
@@ -350,10 +467,13 @@
           <p>Treat generated material as a starting point. Check it against what students were taught, verify every key, and rework the assessment before giving it to students.</p>
         </div>
       </article>
-      <article class="panel slide" id="tesol-self-study" aria-labelledby="tesol-title" hidden>
+      <article class="panel slide" data-section-start id="tesol-self-study" aria-labelledby="tesol-title" hidden>
         <h2 id="tesol-title" tabindex="-1">Build a TESOL Self-Study Site</h2>
         <!-- Add the presentation content and interactive demos here. -->
       </article>
+      <nav class="manual-bottom" id="manual-bottom" aria-label="Manual navigation" hidden>
+        <a class="control primary" id="manual-continue" href="#home">Back to home</a>
+      </nav>
     </section>
 
   </main>
@@ -364,6 +484,15 @@
     <form method="dialog">
       <button class="control" autofocus>Close</button>
     </form>
+  </dialog>
+  <dialog class="demo-dialog" id="demo-dialog" aria-labelledby="demo-dialog-title">
+    <div class="demo-dialog-header">
+      <h2 id="demo-dialog-title"></h2>
+      <form method="dialog">
+        <button class="control" autofocus>Close</button>
+      </form>
+    </div>
+    <div class="demo-dialog-body"></div>
   </dialog>
   <footer>
     <div class="wrap">
@@ -381,6 +510,7 @@
     const downloads = document.querySelector('#downloads');
     const deck = document.querySelector('#deck');
     const slides = [...deck.querySelectorAll('.slide')];
+    const sectionStarts = slides.flatMap((slide, index) => slide.hasAttribute('data-section-start') ? [index] : []);
     const slideLinks = [...document.querySelectorAll('a[href^="#"]')]
       .map(link => ({ link, id: link.hash.slice(1) }))
       .filter(({ id }) => slides.some(slide => slide.id === id));
@@ -393,12 +523,35 @@
       if (!qrDialog.open) qrDialog.showModal();
     }
 
-    qrButton.addEventListener('click', showWebsiteQr);
-    qrDialog.addEventListener('click', event => {
-      if (event.target !== qrDialog) return;
-      const { left, right, top, bottom } = qrDialog.getBoundingClientRect();
+    function closeOnBackdropClick(event) {
+      const dialog = event.currentTarget;
+      if (event.target !== dialog) return;
+      const { left, right, top, bottom } = dialog.getBoundingClientRect();
       if (event.clientX < left || event.clientX >= right ||
-          event.clientY < top || event.clientY >= bottom) qrDialog.close();
+          event.clientY < top || event.clientY >= bottom) dialog.close();
+    }
+
+    const demoDialog = document.querySelector('#demo-dialog');
+    const demoTitle = demoDialog.querySelector('h2');
+    const demoBody = demoDialog.querySelector('.demo-dialog-body');
+
+    qrButton.addEventListener('click', showWebsiteQr);
+    qrDialog.addEventListener('click', closeOnBackdropClick);
+    demoDialog.addEventListener('click', closeOnBackdropClick);
+    demoDialog.addEventListener('close', () => {
+      demoBody.querySelectorAll('video').forEach(video => video.pause());
+      demoBody.replaceChildren();
+    });
+
+    deck.addEventListener('click', event => {
+      const trigger = event.target.closest('[data-expand-demo], .screenshot-slot .demo-preview img');
+      if (!trigger) return;
+      const slot = trigger.closest('.screenshot-slot');
+      const expandButton = slot.querySelector('[data-expand-demo]');
+      expandButton.focus({ preventScroll: true });
+      demoTitle.textContent = slot.querySelector('figcaption strong').textContent;
+      demoBody.replaceChildren(slot.querySelector('.demo-preview').cloneNode(true));
+      demoDialog.showModal();
     });
     qrDialog.addEventListener('close', () => {
       qrButton.focus();
@@ -414,6 +567,8 @@
     const next = document.querySelector('#next');
     const present = document.querySelector('#present');
     const viewMode = document.querySelector('#view-mode');
+    const manualBottom = document.querySelector('#manual-bottom');
+    const manualContinue = document.querySelector('#manual-continue');
     let sectionIndex = -1;
 
     function setDestination(link, slide) {
@@ -425,9 +580,12 @@
       const target = location.hash.slice(1);
       const inManual = target === 'manual' || target.startsWith('manual/');
       const slideId = inManual ? target.slice('manual/'.length) : target;
-      const activeSlide = slides.find(slide => slide.id === slideId);
-      sectionIndex = inManual ? -1 : slides.indexOf(activeSlide);
+      const activeIndex = slides.findIndex(slide => slide.id === slideId);
+      const activeSlide = slides[activeIndex];
+      sectionIndex = inManual ? -1 : activeIndex;
       const onSlides = sectionIndex >= 0;
+      const manualSectionStart = sectionStarts.findLast(index => index <= Math.max(0, activeIndex));
+      const nextSectionStart = sectionStarts.find(index => index > manualSectionStart);
       const onDownloads = target === 'downloads';
 
       home.hidden = inManual || onSlides || onDownloads;
@@ -435,7 +593,15 @@
       deck.hidden = !inManual && !onSlides;
       deck.classList.toggle('manual-view', inManual);
       headerMenu.open = false;
-      slides.forEach(slide => { slide.hidden = !inManual && slide !== activeSlide; });
+      slides.forEach((slide, index) => {
+        slide.hidden = inManual
+          ? index < manualSectionStart || index >= (nextSectionStart ?? slides.length)
+          : slide !== activeSlide;
+      });
+      manualBottom.hidden = !inManual;
+      const nextSection = slides[nextSectionStart];
+      manualContinue.textContent = nextSection ? 'Continue to next section' : 'Back to home';
+      manualContinue.href = nextSection ? '#manual/' + nextSection.id : '#home';
       slideLinks.forEach(({ link, id }) => { link.href = inManual ? '#manual/' + id : '#' + id; });
       viewMode.textContent = inManual ? 'View as slides' : 'View as single page';
       viewMode.href = inManual ? '#' + (activeSlide || slides[0]).id : '#manual/' + slideId;
@@ -480,14 +646,14 @@
     });
 
     document.addEventListener('keydown', event => {
-      if (qrDialog.open) return;
+      if (qrDialog.open || demoDialog.open || event.defaultPrevented) return;
       if (event.key === 'Escape' && headerMenu.open) {
         headerMenu.open = false;
         menuToggle.focus();
         return;
       }
       if (event.target.closest('.header-controls')) return;
-      if (sectionIndex < 0 || event.defaultPrevented || event.altKey || event.ctrlKey ||
+      if (sectionIndex < 0 || event.altKey || event.ctrlKey ||
           event.metaKey || event.shiftKey || event.target.closest('input, textarea, select, [contenteditable], [data-demo]')) {
         return;
       }
