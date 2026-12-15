@@ -47,17 +47,18 @@
     .header-button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
     .header-button img { display: block; border-radius: 3px; image-rendering: pixelated; }
     .header-menu { position: relative; }
-    .download-menu {
+    .site-menu {
       position: absolute; z-index: 1; inset-block-start: calc(100% + 8px); inset-inline-end: 0;
       width: min(19rem, calc(100vw - 32px)); padding: 8px; color: var(--ink);
       background: white; border: 1px solid var(--border); border-radius: 12px;
       box-shadow: 0 8px 24px #19302d26;
+      max-height: calc(100dvh - 76px); overflow-y: auto;
     }
-    .download-menu h2 { padding: 8px 10px 4px; font-size: .92rem; color: var(--muted); }
-    .download-menu a { display: block; padding: 10px; border-radius: 8px; }
-    .download-menu a:hover { background: var(--page); }
-    .download-menu a:focus-visible { outline-color: #a74815; outline-offset: -2px; }
-    .drive-copy { border-top: 1px solid var(--border); margin-top: 4px; }
+    .site-menu h2 { padding: 8px 10px 4px; font-size: .92rem; color: var(--muted); }
+    .site-menu a { display: block; padding: 10px; border-radius: 8px; }
+    .site-menu a:hover { background: var(--page); }
+    .site-menu a:focus-visible { outline-color: #a74815; outline-offset: -2px; }
+    .menu-downloads, .drive-copy { border-top: 1px solid var(--border); margin-top: 4px; }
     .drive-copy summary { cursor: pointer; padding: 10px; }
     .drive-copy img { display: block; max-width: 100%; image-rendering: pixelated; }
     .qr-dialog {
@@ -75,7 +76,6 @@
     .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .card { padding: 20px; min-height: 112px; text-decoration: none; display: grid; gap: 6px; align-content: center; }
     .card strong { font-size: 1.12rem; line-height: 1.35; }
-    .card small { color: var(--muted); font-size: .88rem; }
     .card:hover { border-color: var(--accent); background: #f9fcfa; }
     .control {
       display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
@@ -119,17 +119,23 @@
           <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALkAAAC5AQAAAABc1qPxAAAByElEQVR4nO2YPY7bMBBG30gGqI66gXSSla8VQBvZUICcKVXMPQndpaSqUIDkL8Vmm8DZziySnWrAr3jg/BI0cdfO1f1z+BD+AWExs4pz37wsz9YEM2sKwZHSJAUp5idquSDJSadSIdmtYbHeX/hkmcX6BzDeF0bWyrv4UMZfha9R4brRlIbXyjB29tzSZbxiSfjZ7MjeuzntfSMzKwj3km7UMePnwCApF4IjpRFMEoPmqAt0Ktdq/oTb27Nllo31yBRLDhk6XfwcM37rMl4qdXOkVMc8pDpK2joXXr1ScG2dQho7oJZu/lQs5wegjjZcDri8tAYoNrncVjtBsO2aQzspWzr3pVqtArjmQQcYEri9ncIjGPfsAN56983A7Gb9j5/ehlgI/lrtuvkNpwTA2JXc5yNrtcwitJNcSFAy5/vgpWfLlmD9TF0s5xVQR16WWevQfrkS2r0vOF4lSamWC2mSU4JSOUdKgGnrwG+4kIpuNSbpsszB6XrqeGIKpcL+9nrlPGS8i6u1e/8AxvtCHezIJ3M3f3gY4087vDlj5763SWvFqWif18p469cjXP3Fz/EBjPv2u9rTCFDH/MRYrNrt43PgvxN+AUdGCtmowXz1AAAAAElFTkSuQmCC" width="26" height="26" alt="">
         </button>
         <details class="header-menu" id="header-menu">
-          <summary class="header-button" aria-label="Skill downloads" title="Skill downloads">
+          <summary class="header-button" aria-label="Menu" title="Menu">
             <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
               <path d="M4 6h16M4 12h16M4 18h16"/>
             </svg>
           </summary>
-          <nav class="download-menu" aria-label="Skill downloads">
-            <h2>Download skills</h2>
-            <a href="downloads/efl-item-writer.zip" download>EFL Item Writer (.zip)</a>
-            <a href="downloads/build-a-tesol-self-study-site.zip" download>Build a TESOL Self-Study Site (.zip)</a>
+          <nav class="site-menu" id="site-menu" aria-label="Site navigation">
+            <h2>Sections</h2>
+            <a href="#introduction">Introduction to ChatGPT Skills</a>
+            <a href="#efl-item-writer">EFL Item Writer</a>
+            <a href="#tesol-self-study">Build a TESOL Self-Study Site</a>
+            <div class="menu-downloads">
+              <h2>Downloads</h2>
+              <a href="downloads/efl-item-writer.zip" download>EFL Item Writer (.zip)</a>
+              <a href="downloads/build-a-tesol-self-study-site.zip" download>Build a TESOL Self-Study Site (.zip)</a>
+            </div>
             <details class="drive-copy">
-              <summary>Google Drive copy</summary>
+              <summary>Google Drive link</summary>
               <a href="https://drive.google.com/drive/folders/1fDFypqAcdm9DuO4LlUsqSDJMh5raNaD8?usp=sharing">
                 <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOEAAADhAQAAAAAWyO/XAAACrElEQVR4nO2ZMY7cOBBFX0kCqIwC9gBUtqeYVm+0p9iDDCBZaqsBH2ta7VM4I29AZhLQ6nLQhh15vMmYDoYhX1AfVNVnFSXKz9epeAXCO32nr9AkIgUn4co5oM2prRcRqTOqQjWOqouqR+KoukQwi6oa1SnnSe5SkyZnLuzt1jU9kKR9+7j/g54DT854s8Qz62+M+zp97lbSIDI0o9Z/gqpSV4D6s6oiWgWw6nOrOokcAUhDaz6mrUNFJKcq9LEiGFX1iN6c+baZswbTIFLYiXTkDNqcA4tkr0FboXtTqn1pejgAYOcls6p0c1LwLFzT5PgcIR2BnN7+oEaD8WmMu6wHeuwSbu53xH2FWuNTAZgXZ9R8TJVLR/asNVgAfTB3euSYNqnVqa+f3OzXvKrS0Ik0p3bFVm6VSFivqcqaVw+/otPJ6RJHz8HenLkw+pw9A6qx9GaJOL3bWc3F3twKvcvsonbr0uBmL2XYZPuQJupOTVa/+nbjLLF3ereqRiPoxWruL6izPhxd4qh0scfcGbP2ohWwi14P5//c1Vbo0uC+lPGvKbczqOepgZo0Bflg1Zu7ncKbx/0F3Vsp2DuemucOiecgIlNuv4o4o3FUc7c3gB5gzN1f2XlJha1COvLJIxFWiXvWefDRyXBIQ1tL2FqzO+PtizOaM9srAGqcBrc0uPBP3CslEv5eM/dXgUOaqLG3wJXSizRk7a8qYG91Oe5d+jcY7xYBSILJqOr7jDN6RNWvWPVGY5n7nSGJSGErZ3YZulrC0HHlOfc8+OMlJo7K4XFFZz8rdqmhdxxshbmkQTZp8p7Vd3pmO6ZbSKXOHomf/B+halxQJ525pKFbD3Zrc6sqdcVKa+Y4+m1ooCbNmlMVqhGQ2DtzsRN6ofRrFyFntsv7X4B3+gb0K+P+kRgi0cwHAAAAAElFTkSuQmCC" width="120" height="120" alt="QR code for the Google Drive skills folder">
                 Open skills folder
@@ -143,13 +149,13 @@
   <main class="wrap">
     <section id="home" aria-labelledby="home-title">
       <div class="launch">
-        <h2 id="home-title" tabindex="-1">Presentations</h2>
-        <a class="control primary" href="#introduction">Start presentation</a>
+        <h2 id="home-title" tabindex="-1">Sections</h2>
+        <button class="control primary" id="show-downloads" type="button" aria-controls="site-menu" aria-expanded="false">Downloads</button>
       </div>
-      <nav class="grid" aria-label="Presentation sections">
-        <a class="panel card" href="#introduction"><strong>Introduction to ChatGPT Skills</strong><small>PD 1</small></a>
-        <a class="panel card" href="#efl-item-writer"><strong>EFL Item Writer</strong><small>PD 1</small></a>
-        <a class="panel card" href="#tesol-self-study"><strong>Build a TESOL Self-Study Site</strong><small>PD 2</small></a>
+      <nav class="grid" aria-label="Sections">
+        <a class="panel card" href="#introduction"><strong>Introduction to ChatGPT Skills</strong></a>
+        <a class="panel card" href="#efl-item-writer"><strong>EFL Item Writer</strong></a>
+        <a class="panel card" href="#tesol-self-study"><strong>Build a TESOL Self-Study Site</strong></a>
       </nav>
     </section>
 
@@ -206,6 +212,19 @@
     const qrButton = document.querySelector('#open-website-qr');
     const headerMenu = document.querySelector('#header-menu');
     const menuToggle = headerMenu.querySelector('summary');
+    const downloadsButton = document.querySelector('#show-downloads');
+    const firstDownload = headerMenu.querySelector('a[download]');
+    let menuOpener = menuToggle;
+
+    menuToggle.addEventListener('click', () => { menuOpener = menuToggle; });
+    headerMenu.addEventListener('toggle', () => {
+      downloadsButton.setAttribute('aria-expanded', String(headerMenu.open));
+    });
+    downloadsButton.addEventListener('click', () => {
+      menuOpener = downloadsButton;
+      headerMenu.open = true;
+      firstDownload.focus();
+    });
 
     function showWebsiteQr() {
       headerMenu.open = false;
@@ -218,7 +237,10 @@
       if (location.hash === '#share') history.replaceState(null, '', '#home');
     });
     document.addEventListener('click', event => {
-      if (!headerMenu.contains(event.target) || event.target.closest('a')) headerMenu.open = false;
+      if (!headerMenu.open || downloadsButton.contains(event.target)) return;
+      const link = event.target.closest('#site-menu a');
+      if (!headerMenu.contains(event.target) || link) headerMenu.open = false;
+      if (link && (link.hasAttribute('download') || link.hash === location.hash)) menuOpener.focus();
     });
     const previous = document.querySelector('#previous');
     const next = document.querySelector('#next');
@@ -275,7 +297,7 @@
       if (qrDialog.open) return;
       if (event.key === 'Escape' && headerMenu.open) {
         headerMenu.open = false;
-        menuToggle.focus();
+        menuOpener.focus();
         return;
       }
       if (event.target.closest('.header-controls')) return;
