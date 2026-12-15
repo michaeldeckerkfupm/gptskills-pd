@@ -55,6 +55,7 @@
       max-height: calc(100dvh - 76px); overflow-y: auto;
     }
     .site-menu h2 { padding: 8px 10px 4px; font-size: .92rem; color: var(--muted); }
+    .site-menu h2 a { padding: 0; color: inherit; text-decoration: underline; }
     .site-menu a { display: block; padding: 10px; border-radius: 8px; }
     .site-menu a:hover { background: var(--page); }
     .site-menu a:focus-visible { outline-color: #a74815; outline-offset: -2px; }
@@ -76,6 +77,7 @@
     .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .card { padding: 20px; min-height: 112px; text-decoration: none; display: grid; gap: 6px; align-content: center; }
     .card strong { font-size: 1.12rem; line-height: 1.35; }
+    .card small { color: var(--muted); font-size: .88rem; }
     .card:hover { border-color: var(--accent); background: #f9fcfa; }
     .control {
       display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
@@ -130,7 +132,7 @@
             <a href="#efl-item-writer">EFL Item Writer</a>
             <a href="#tesol-self-study">Build a TESOL Self-Study Site</a>
             <div class="menu-downloads">
-              <h2>Downloads</h2>
+              <h2><a href="#downloads">Downloads</a></h2>
               <a href="downloads/efl-item-writer.zip" download>EFL Item Writer (.zip)</a>
               <a href="downloads/build-a-tesol-self-study-site.zip" download>Build a TESOL Self-Study Site (.zip)</a>
             </div>
@@ -150,13 +152,34 @@
     <section id="home" aria-labelledby="home-title">
       <div class="launch">
         <h2 id="home-title" tabindex="-1">Sections</h2>
-        <button class="control primary" id="show-downloads" type="button" aria-controls="site-menu" aria-expanded="false">Downloads</button>
+        <a class="control primary" href="#downloads">Downloads</a>
       </div>
       <nav class="grid" aria-label="Sections">
         <a class="panel card" href="#introduction"><strong>Introduction to ChatGPT Skills</strong></a>
         <a class="panel card" href="#efl-item-writer"><strong>EFL Item Writer</strong></a>
         <a class="panel card" href="#tesol-self-study"><strong>Build a TESOL Self-Study Site</strong></a>
       </nav>
+    </section>
+
+    <section id="downloads" aria-labelledby="downloads-title" hidden>
+      <div class="launch">
+        <h2 id="downloads-title" tabindex="-1">Downloads</h2>
+        <a class="control" href="#home">Home</a>
+      </div>
+      <div class="grid">
+        <a class="panel card" href="downloads/efl-item-writer.zip" download>
+          <strong>EFL Item Writer</strong>
+          <small>Download ZIP</small>
+        </a>
+        <a class="panel card" href="downloads/build-a-tesol-self-study-site.zip" download>
+          <strong>Build a TESOL Self-Study Site</strong>
+          <small>Download ZIP</small>
+        </a>
+        <a class="panel card" href="https://drive.google.com/drive/folders/1fDFypqAcdm9DuO4LlUsqSDJMh5raNaD8?usp=sharing">
+          <strong>Google Drive link</strong>
+          <small>Open skills folder</small>
+        </a>
+      </div>
     </section>
 
     <section id="deck" aria-label="Presentation" hidden>
@@ -206,26 +229,13 @@
   </footer>
   <script>
     const home = document.querySelector('#home');
+    const downloads = document.querySelector('#downloads');
     const deck = document.querySelector('#deck');
     const slides = [...deck.querySelectorAll('.slide')];
     const qrDialog = document.querySelector('#share');
     const qrButton = document.querySelector('#open-website-qr');
     const headerMenu = document.querySelector('#header-menu');
     const menuToggle = headerMenu.querySelector('summary');
-    const downloadsButton = document.querySelector('#show-downloads');
-    const firstDownload = headerMenu.querySelector('a[download]');
-    let menuOpener = menuToggle;
-
-    menuToggle.addEventListener('click', () => { menuOpener = menuToggle; });
-    headerMenu.addEventListener('toggle', () => {
-      downloadsButton.setAttribute('aria-expanded', String(headerMenu.open));
-    });
-    downloadsButton.addEventListener('click', () => {
-      menuOpener = downloadsButton;
-      headerMenu.open = true;
-      firstDownload.focus();
-    });
-
     function showWebsiteQr() {
       headerMenu.open = false;
       if (!qrDialog.open) qrDialog.showModal();
@@ -243,10 +253,10 @@
       if (location.hash === '#share') history.replaceState(null, '', '#home');
     });
     document.addEventListener('click', event => {
-      if (!headerMenu.open || downloadsButton.contains(event.target)) return;
+      if (!headerMenu.open) return;
       const link = event.target.closest('#site-menu a');
       if (!headerMenu.contains(event.target) || link) headerMenu.open = false;
-      if (link && (link.hasAttribute('download') || link.hash === location.hash)) menuOpener.focus();
+      if (link && (link.hasAttribute('download') || link.hash === location.hash)) menuToggle.focus();
     });
     const previous = document.querySelector('#previous');
     const next = document.querySelector('#next');
@@ -262,7 +272,9 @@
       const target = location.hash.slice(1);
       sectionIndex = slides.findIndex(slide => slide.id === target);
       const onDeck = sectionIndex >= 0;
-      home.hidden = onDeck;
+      const onDownloads = target === 'downloads';
+      home.hidden = onDeck || onDownloads;
+      downloads.hidden = !onDownloads;
       deck.hidden = !onDeck;
       headerMenu.open = false;
       slides.forEach((slide, index) => { slide.hidden = index !== sectionIndex; });
@@ -273,7 +285,7 @@
         if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
         present.textContent = 'Full screen';
         if (target === 'share') showWebsiteQr();
-        else if (target) document.querySelector('#home-title').focus();
+        else if (target) document.querySelector(onDownloads ? '#downloads-title' : '#home-title').focus();
         window.scrollTo(0, 0);
         return;
       }
@@ -303,7 +315,7 @@
       if (qrDialog.open) return;
       if (event.key === 'Escape' && headerMenu.open) {
         headerMenu.open = false;
-        menuOpener.focus();
+        menuToggle.focus();
         return;
       }
       if (event.target.closest('.header-controls')) return;
