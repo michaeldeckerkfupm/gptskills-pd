@@ -8,6 +8,8 @@ A presentation website for two professional development sessions by Michael Deck
 
 The header menu links to the [EFL Item Writer ZIP](public/downloads/efl-item-writer.zip) and the [Build a TESOL Self-Study Site ZIP](public/downloads/build-a-tesol-self-study-site.zip). The same ZIPs are available from the [Google Drive folder](https://drive.google.com/drive/folders/1fDFypqAcdm9DuO4LlUsqSDJMh5raNaD8?usp=sharing).
 
+After each edit to either skill, export a fresh ZIP for the updated skill. Upload it as a new version of the existing file in the Google Drive folder first, then replace the matching ZIP under `public/downloads/` and commit it to `main`. Once Cloudflare deploys, verify that the Google Drive and live website downloads match the new ZIP.
+
 ## Editing and previewing
 
 Edit the sections in `public/index.html`. Add future demo assets under `public/` and link to them with relative paths. To preview the site, run `python3 -m http.server 8000 --directory public` and open <http://localhost:8000/>.
