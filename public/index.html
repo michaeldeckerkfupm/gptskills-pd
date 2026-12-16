@@ -126,21 +126,21 @@
     .slide-content li + li { margin-top: .35em; }
     .slide-content .slide-source { font-size: .85rem; }
     .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 12px; }
-    .feature-group { min-height: clamp(260px, 49vh, 650px); }
-    .feature-group > h2 {
+    .slide-group { min-height: clamp(260px, 49vh, 650px); }
+    .slide-group > h2 {
       padding: clamp(22px, 4vw, 54px) clamp(22px, 4vw, 54px) 0;
       font-size: clamp(1.6rem, 4vw, 3rem);
     }
-    .feature-group .slide { min-height: 0; padding-block-start: 14px; }
-    .feature-group h3 { margin: 0; font-size: clamp(1.25rem, 2.8vw, 2rem); line-height: 1.25; }
-    .feature-group h3:focus { outline: none; }
-    .manual-view .feature-group { min-height: 0; scroll-margin-top: 5rem; }
-    .manual-view .feature-group > h2 {
+    .slide-group .slide { min-height: 0; padding-block-start: 14px; }
+    .slide-group h3 { margin: 0; font-size: clamp(1.25rem, 2.8vw, 2rem); line-height: 1.25; }
+    .slide-group h3:focus { outline: none; }
+    .manual-view .slide-group { min-height: 0; scroll-margin-top: 5rem; }
+    .manual-view .slide-group > h2 {
       padding: clamp(20px, 3vw, 38px) clamp(20px, 3vw, 38px) 0;
       font-size: clamp(1.4rem, 3vw, 2rem);
     }
-    .manual-view .feature-group .slide { padding-block: 14px; }
-    .manual-view .feature-group h3 { font-size: clamp(1.2rem, 2.4vw, 1.5rem); }
+    .manual-view .slide-group .slide { padding-block: 14px; }
+    .manual-view .slide-group h3 { font-size: clamp(1.2rem, 2.4vw, 1.5rem); }
     .slide-content .website-list {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
       gap: 12px; list-style: none; padding: 0;
@@ -200,12 +200,6 @@
     }
     .tesol-capture .demo-preview { min-height: 5.75rem; }
     .tesol-capture:not(:has(.demo-preview img, .demo-preview video)) [data-expand-demo] { display: none; }
-    .demo-prompt-context {
-      display: block; width: min(86%, 34rem); height: 1.65rem; margin-bottom: .8rem;
-      background: linear-gradient(#c4c9c8, #c4c9c8) left top / 100% .45rem no-repeat,
-                  linear-gradient(#c4c9c8, #c4c9c8) left bottom / 67% .45rem no-repeat;
-      filter: blur(2px);
-    }
     .hosting-workflow { display: grid; align-content: start; gap: .6rem; padding: 16px 20px; }
     .hosting-flow { font-weight: 600; }
     .keystrokes { margin-block: .2em; }
@@ -221,8 +215,8 @@
     .slide-direction { display: none; }
     .presenting { touch-action: manipulation; }
     .presenting main { padding-block: 12px; }
-    .presenting .slide, .presenting .feature-group { min-height: calc(100dvh - 24px); }
-    .presenting .feature-group .slide { min-height: 0; }
+    .presenting .slide, .presenting .slide-group { min-height: calc(100dvh - 24px); }
+    .presenting .slide-group .slide { min-height: 0; }
     .presenting .toolbar {
       position: fixed; z-index: 3; inset-block-start: 12px; inset-inline: 12px;
       width: max-content; max-width: calc(100% - 24px); margin: 0 auto; padding: 8px;
@@ -632,7 +626,7 @@
           </figure>
         </div>
       </article>
-      <section class="feature-group" id="tesol-features" aria-labelledby="tesol-features-title" hidden>
+      <section class="slide-group" id="tesol-features" aria-labelledby="tesol-features-title" hidden>
         <h2 id="tesol-features-title">What it does</h2>
         <article class="slide" id="tesol-convert-materials" aria-labelledby="tesol-convert-materials-title" hidden>
           <h3 id="tesol-convert-materials-title" tabindex="-1">Convert teaching materials</h3>
@@ -820,134 +814,123 @@
           <p class="slide-source"><a href="https://docs.netlify.com/deploy/deploy-types/production-deploy/">Netlify deploys</a> · <a href="https://developers.cloudflare.com/workers/ci-cd/builds/limits-and-pricing/">Cloudflare build limits</a></p>
         </div>
       </article>
-      <article class="slide" id="tesol-netlify-package" aria-labelledby="tesol-netlify-package-title" hidden>
-        <h2 id="tesol-netlify-package-title" tabindex="-1">Package for Netlify</h2>
-        <div class="slide-content">
-          <p>Sign in to Netlify. Add this line to the end of your build prompt.</p>
-          <blockquote class="demo-prompt">
-            <span class="demo-prompt-context" aria-hidden="true"></span>
-            <p>Package for Netlify.</p>
-            <span class="demo-prompt-chrome" aria-hidden="true">
-              <span class="demo-prompt-attachment">+</span>
-              <span class="demo-prompt-send">↑</span>
-            </span>
-          </blockquote>
-        </div>
-      </article>
-      <article class="slide" id="tesol-netlify-publish" aria-labelledby="tesol-netlify-publish-title" hidden>
-        <h2 id="tesol-netlify-publish-title" tabindex="-1">Publish on Netlify</h2>
-        <div class="slide-content">
-          <ol>
-            <li>Download the ZIP. Drop the ZIP or extracted folder containing <code>index.html</code> into <a href="https://app.netlify.com/drop">Netlify Drop</a>.</li>
-            <li>In Project Overview, customize the project name. Use <code>gptskills-demo</code> if available.</li>
-            <li>Open the Netlify link in a private browser window to verify that students can access it.</li>
-          </ol>
-          <div class="demo-grid">
-            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-netlify-drop">
-              <figcaption>
-                <strong>Netlify Drop screen recording</strong>
-                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Netlify Drop screen recording">Expand</button>
-              </figcaption>
-              <div class="demo-preview">
-                <!-- Add a thumbnail image and a template containing a video with controls. -->
-              </div>
-            </figure>
-            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-netlify-settings">
-              <figcaption>
-                <strong>Netlify project name and link</strong>
-                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Netlify project name and link">Expand</button>
-              </figcaption>
-              <div class="demo-preview">
-                <!-- Add the screenshot here. -->
-              </div>
-            </figure>
+      <section class="slide-group" id="tesol-netlify" aria-labelledby="tesol-netlify-title" hidden>
+        <h2 id="tesol-netlify-title">Netlify</h2>
+        <article class="slide" id="tesol-netlify-package" aria-labelledby="tesol-netlify-package-title" hidden>
+          <h3 id="tesol-netlify-package-title" tabindex="-1">1. Prepare the ZIP</h3>
+          <div class="slide-content">
+            <p>Ask ChatGPT to package the finished site for Netlify. Download the ZIP and extract the complete folder containing <code>index.html</code>.</p>
           </div>
-        </div>
-      </article>
-      <article class="slide" id="tesol-github-setup" aria-labelledby="tesol-github-setup-title" hidden>
-        <h2 id="tesol-github-setup-title" tabindex="-1">Set up GitHub and Cloudflare</h2>
-        <div class="slide-content">
-          <ol>
-            <li>Create GitHub and Cloudflare accounts. Create a GitHub repository with <code>main</code> as its default branch.</li>
-            <li>In ChatGPT, open <strong>Plugins</strong> and connect GitHub and Cloudflare.</li>
-            <li>Ask ChatGPT to put the site files on <code>main</code>. Give it the repository URL.</li>
-          </ol>
-          <div class="demo-grid">
-            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-demo-repository">
-              <figcaption>
-                <strong>Demo GitHub repository</strong>
-                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Demo GitHub repository">Expand</button>
-              </figcaption>
-              <div class="demo-preview">
-                <!-- Add the screenshot here. -->
-              </div>
-            </figure>
-            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-github-plugin">
-              <figcaption>
-                <strong>GitHub plugin</strong>
-                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand GitHub plugin">Expand</button>
-              </figcaption>
-              <div class="demo-preview">
-                <!-- Add the screenshot here. -->
-              </div>
-            </figure>
-            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-cloudflare-plugin">
-              <figcaption>
-                <strong>Cloudflare plugin</strong>
-                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Cloudflare plugin">Expand</button>
-              </figcaption>
-              <div class="demo-preview">
-                <!-- Add the screenshot here. -->
-              </div>
-            </figure>
+        </article>
+        <article class="slide" id="tesol-netlify-publish" aria-labelledby="tesol-netlify-publish-title" hidden>
+          <h3 id="tesol-netlify-publish-title" tabindex="-1">2. Upload to Netlify Drop</h3>
+          <div class="slide-content">
+            <p>Sign in and drag that folder into <a href="https://app.netlify.com/drop">Netlify Drop</a>. Netlify gives you a live URL.</p>
+            <div class="demo-grid">
+              <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-netlify-drop">
+                <figcaption>
+                  <strong>Netlify Drop screen recording</strong>
+                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Netlify Drop screen recording">Expand</button>
+                </figcaption>
+                <div class="demo-preview">
+                  <!-- Add a thumbnail image and a template containing a video with controls. -->
+                </div>
+              </figure>
+            </div>
           </div>
-        </div>
-      </article>
-      <article class="slide" id="tesol-cloudflare-publish" aria-labelledby="tesol-cloudflare-publish-title" hidden>
-        <h2 id="tesol-cloudflare-publish-title" tabindex="-1">Connect the repository to Cloudflare</h2>
-        <div class="slide-content">
-          <ol>
-            <li>For Workers, go to <strong>Workers &amp; Pages → Create application → Import an existing Git repository</strong>.</li>
-            <li>For Pages, choose <strong>Continue to Pages</strong> on the creation screen, then import the repository.</li>
-            <li>Authorize GitHub, select the repository and <code>main</code>, and use the publish folder from your package. Deploy and open the URL Cloudflare gives you.</li>
-          </ol>
-          <div class="demo-grid">
-            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-cloudflare-creation">
-              <figcaption>
-                <strong>Cloudflare setup screen recording</strong>
-                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Cloudflare setup screen recording">Expand</button>
-              </figcaption>
-              <div class="demo-preview">
-                <!-- Add a thumbnail image and a template containing a video with controls. -->
-              </div>
-            </figure>
+        </article>
+        <article class="slide" id="tesol-netlify-share" aria-labelledby="tesol-netlify-share-title" hidden>
+          <h3 id="tesol-netlify-share-title" tabindex="-1">3. Name, check, and share the site</h3>
+          <div class="slide-content">
+            <p>In <strong>Project Overview</strong>, customize the project name if you want a readable URL. Open the final link in a private browser window before sharing it.</p>
+            <p>For updates, drop the revised folder in the existing project’s <strong>Deploys</strong> tab to keep the same URL.</p>
+            <div class="demo-grid">
+              <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-netlify-settings">
+                <figcaption>
+                  <strong>Netlify project name and link</strong>
+                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Netlify project name and link">Expand</button>
+                </figcaption>
+                <div class="demo-preview">
+                  <!-- Add the screenshot here. -->
+                </div>
+              </figure>
+            </div>
           </div>
-          <p class="slide-source"><a href="https://developers.cloudflare.com/workers/get-started/dashboard/">Workers setup</a> · <a href="https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/">Pages setup</a></p>
-        </div>
-      </article>
-      <article class="slide" id="tesol-publish-updates" aria-labelledby="tesol-publish-updates-title" hidden>
-        <h2 id="tesol-publish-updates-title" tabindex="-1">Publish updates from ChatGPT</h2>
-        <div class="slide-content">
-          <p>Give ChatGPT the repository link and Cloudflare URL. To publish an edit, append the commit instruction to your change request.</p>
-          <blockquote class="demo-prompt">
-            <p>Upload this site to my GitHub repository [repository URL]. It deploys to [Cloudflare URL].</p>
-            <span class="demo-prompt-chrome" aria-hidden="true">
-              <span class="demo-prompt-attachment">+</span>
-              <span class="demo-prompt-send">↑</span>
-            </span>
-          </blockquote>
-          <blockquote class="demo-prompt">
-            <span class="demo-prompt-context" aria-hidden="true"></span>
-            <p>Then, commit to main.</p>
-            <span class="demo-prompt-chrome" aria-hidden="true">
-              <span class="demo-prompt-attachment">+</span>
-              <span class="demo-prompt-send">↑</span>
-            </span>
-          </blockquote>
-          <p>Check the Cloudflare deployment, then open the live site to confirm the change.</p>
-          <p class="slide-source"><a href="https://github.com/michaeldeckerkfupm/gptskills-pd">This presentation’s GitHub repository</a> · <a href="https://gptskills-pd.kfupm-pep.workers.dev/">This presentation on Cloudflare</a></p>
-        </div>
-      </article>
+        </article>
+      </section>
+      <section class="slide-group" id="tesol-github-cloudflare" aria-labelledby="tesol-github-cloudflare-title" hidden>
+        <h2 id="tesol-github-cloudflare-title">GitHub and Cloudflare</h2>
+        <article class="slide" id="tesol-github-setup" aria-labelledby="tesol-github-setup-title" hidden>
+          <h3 id="tesol-github-setup-title" tabindex="-1">1. Put the site on GitHub</h3>
+          <div class="slide-content">
+            <ol>
+              <li>Create a GitHub repository and copy its URL. If the site already has a repository, use that URL and its configured branch.</li>
+              <li>Connect the GitHub and Cloudflare plugins in ChatGPT. Give ChatGPT the repository URL and ask it to commit the unpacked site files to your production branch. We use <code>main</code> in this demo.</li>
+            </ol>
+            <div class="demo-grid">
+              <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-demo-repository">
+                <figcaption>
+                  <strong>Demo GitHub repository</strong>
+                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Demo GitHub repository">Expand</button>
+                </figcaption>
+                <div class="demo-preview">
+                  <!-- Add the screenshot here. -->
+                </div>
+              </figure>
+              <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-github-plugin">
+                <figcaption>
+                  <strong>GitHub plugin</strong>
+                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand GitHub plugin">Expand</button>
+                </figcaption>
+                <div class="demo-preview">
+                  <!-- Add the screenshot here. -->
+                </div>
+              </figure>
+            </div>
+          </div>
+        </article>
+        <article class="slide" id="tesol-cloudflare-publish" aria-labelledby="tesol-cloudflare-publish-title" hidden>
+          <h3 id="tesol-cloudflare-publish-title" tabindex="-1">2. Connect and deploy on Cloudflare</h3>
+          <div class="slide-content">
+            <p>For a new site, open <strong>Workers &amp; Pages → Create application</strong> in Cloudflare. Choose Workers or Pages, connect GitHub, import the repository, and select your production branch.</p>
+            <p>For plain HTML, CSS, and JavaScript, leave <strong>Build command</strong> blank.</p>
+            <ul>
+              <li><strong>Workers</strong>. Ask ChatGPT to set the Worker name and <code>assets.directory</code> in the Wrangler configuration. Use <code>npx wrangler deploy</code> in the separate <strong>Deploy command</strong> field.</li>
+              <li><strong>Pages</strong>. Set <strong>Build output directory</strong> to the folder with <code>index.html</code>. Use <code>.</code> when the file is at the project root.</li>
+            </ul>
+            <p>Deploy and copy the production URL. For an existing site, use its current Cloudflare project and settings.</p>
+            <div class="demo-grid">
+              <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-cloudflare-creation">
+                <figcaption>
+                  <strong>Cloudflare setup screen recording</strong>
+                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Cloudflare setup screen recording">Expand</button>
+                </figcaption>
+                <div class="demo-preview">
+                  <!-- Add a thumbnail image and a template containing a video with controls. -->
+                </div>
+              </figure>
+              <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-cloudflare-plugin">
+                <figcaption>
+                  <strong>Cloudflare plugin</strong>
+                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Cloudflare plugin">Expand</button>
+                </figcaption>
+                <div class="demo-preview">
+                  <!-- Add the screenshot here. -->
+                </div>
+              </figure>
+            </div>
+            <p class="slide-source"><a href="https://developers.cloudflare.com/workers/ci-cd/builds/">Workers setup</a> · <a href="https://developers.cloudflare.com/pages/get-started/git-integration/">Pages setup</a></p>
+          </div>
+        </article>
+        <article class="slide" id="tesol-publish-updates" aria-labelledby="tesol-publish-updates-title" hidden>
+          <h3 id="tesol-publish-updates-title" tabindex="-1">3. Publish updates</h3>
+          <div class="slide-content">
+            <p>Give ChatGPT the GitHub repository URL and the production Cloudflare URL. Ask it to make the edit, then commit to <code>main</code> or the site’s configured production branch.</p>
+            <p>Check that Cloudflare deployed the commit to production. Open the live site, one activity, and one image or audio file to verify the update.</p>
+            <p class="slide-source"><a href="https://github.com/michaeldeckerkfupm/gptskills-pd">This presentation’s GitHub repository</a> · <a href="https://gptskills-pd.kfupm-pep.workers.dev/">This presentation on Cloudflare</a></p>
+          </div>
+        </article>
+      </section>
       <nav class="manual-bottom" id="manual-bottom" aria-label="Manual navigation" hidden>
         <a class="control primary" id="manual-continue" href="#home">Back to home</a>
       </nav>
@@ -987,8 +970,7 @@
     const downloads = document.querySelector('#downloads');
     const deck = document.querySelector('#deck');
     const slides = [...deck.querySelectorAll('.slide')];
-    const featureGroup = document.querySelector('#tesol-features');
-    const firstFeature = featureGroup.querySelector('.slide');
+    const slideGroups = [...deck.querySelectorAll('.slide-group')];
     const sectionStarts = slides.flatMap((slide, index) => slide.hasAttribute('data-section-start') ? [index] : []);
     const slideLinks = [...document.querySelectorAll('a[href^="#"]')]
       .map(link => ({ link, id: link.hash.slice(1) }))
@@ -1128,7 +1110,9 @@
           ? index < manualSectionStart || index >= (nextSectionStart ?? slides.length)
           : slide !== activeSlide;
       });
-      featureGroup.hidden = !featureGroup.querySelector('.slide:not([hidden])');
+      slideGroups.forEach(group => {
+        group.hidden = !group.querySelector('.slide:not([hidden])');
+      });
       manualBottom.hidden = !inManual;
       const nextSection = slides[nextSectionStart];
       manualContinue.textContent = nextSection ? 'Continue to next section' : 'Back to home';
@@ -1148,8 +1132,13 @@
       if (inManual) {
         const destination = activeSlide || slides[0];
         destination.querySelector('h2, h3').focus({ preventScroll: true });
-        if (activeSlide) (destination === firstFeature ? featureGroup : destination).scrollIntoView();
-        else window.scrollTo(0, 0);
+        if (activeSlide) {
+          const group = destination.closest('.slide-group');
+          const scrollTarget = group?.querySelector('.slide') === destination ? group : destination;
+          scrollTarget.scrollIntoView();
+        } else {
+          window.scrollTo(0, 0);
+        }
         return;
       }
       if (onSlides) activeSlide.querySelector('h2, h3').focus({ preventScroll: true });
