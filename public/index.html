@@ -66,6 +66,7 @@
     .drive-copy summary { cursor: pointer; padding: 10px; }
     .drive-qr { display: block; max-width: 100%; height: auto; image-rendering: pixelated; }
     #downloads .card { align-content: start; }
+    #standalone-skills { margin-top: 28px; scroll-margin-top: 80px; }
     .qr-dialog {
       width: min(30rem, calc(100% - 32px)); max-height: calc(100% - 32px);
       border: 1px solid var(--border); border-radius: 14px; padding: 20px;
@@ -289,9 +290,9 @@
             <a href="#efl-item-writer">EFL Item Writer</a>
             <a href="#tesol-self-study">Build a TESOL Self-Study Site</a>
             <div class="menu-downloads">
-              <h2><a href="#downloads">Skill Downloads</a></h2>
-              <a href="downloads/efl-item-writer.zip" download>EFL Item Writer (.zip)</a>
-              <a href="downloads/build-a-tesol-self-study-site.zip" download>Build a TESOL Self-Study Site (.zip)</a>
+              <h2><a href="#downloads">Downloads</a></h2>
+              <a href="downloads/pep-teaching-tools.zip" download>PEP Teaching Tools plugin (.zip)</a>
+              <a href="#standalone-skills">Standalone Skills</a>
             </div>
             <details class="drive-copy">
               <summary>Google Drive link</summary>
@@ -309,7 +310,7 @@
     <section id="home" aria-labelledby="home-title">
       <div class="launch">
         <h2 id="home-title" tabindex="-1">Sections</h2>
-        <a class="control primary" href="#downloads">Skill Downloads</a>
+        <a class="control primary" href="#downloads">Downloads</a>
       </div>
       <nav class="grid" aria-label="Sections">
         <a class="panel card" href="#introduction"><strong>Introduction to ChatGPT Skills</strong></a>
@@ -320,17 +321,13 @@
 
     <section id="downloads" aria-labelledby="downloads-title" hidden>
       <div class="launch">
-        <h2 id="downloads-title" tabindex="-1">Skill Downloads</h2>
+        <h2 id="downloads-title" tabindex="-1">Downloads</h2>
         <a class="control" href="#home">Home</a>
       </div>
       <div class="grid">
-        <a class="panel card" href="downloads/efl-item-writer.zip" download>
-          <strong>EFL Item Writer</strong>
-          <small>Download ZIP</small>
-        </a>
-        <a class="panel card" href="downloads/build-a-tesol-self-study-site.zip" download>
-          <strong>Build a TESOL Self-Study Site</strong>
-          <small>Download ZIP</small>
+        <a class="panel card" href="downloads/pep-teaching-tools.zip" download>
+          <strong>PEP Teaching Tools plugin</strong>
+          <small>Download one ZIP with both skills</small>
         </a>
         <a class="panel card" href="https://drive.google.com/drive/folders/1fDFypqAcdm9DuO4LlUsqSDJMh5raNaD8?usp=sharing">
           <strong>Google Drive link</strong>
@@ -338,6 +335,19 @@
           <img class="drive-qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOEAAADhAQAAAAAWyO/XAAACrElEQVR4nO2ZMY7cOBBFX0kCqIwC9gBUtqeYVm+0p9iDDCBZaqsBH2ta7VM4I29AZhLQ6nLQhh15vMmYDoYhX1AfVNVnFSXKz9epeAXCO32nr9AkIgUn4co5oM2prRcRqTOqQjWOqouqR+KoukQwi6oa1SnnSe5SkyZnLuzt1jU9kKR9+7j/g54DT854s8Qz62+M+zp97lbSIDI0o9Z/gqpSV4D6s6oiWgWw6nOrOokcAUhDaz6mrUNFJKcq9LEiGFX1iN6c+baZswbTIFLYiXTkDNqcA4tkr0FboXtTqn1pejgAYOcls6p0c1LwLFzT5PgcIR2BnN7+oEaD8WmMu6wHeuwSbu53xH2FWuNTAZgXZ9R8TJVLR/asNVgAfTB3euSYNqnVqa+f3OzXvKrS0Ik0p3bFVm6VSFivqcqaVw+/otPJ6RJHz8HenLkw+pw9A6qx9GaJOL3bWc3F3twKvcvsonbr0uBmL2XYZPuQJupOTVa/+nbjLLF3ereqRiPoxWruL6izPhxd4qh0scfcGbP2ohWwi14P5//c1Vbo0uC+lPGvKbczqOepgZo0Bflg1Zu7ncKbx/0F3Vsp2DuemucOiecgIlNuv4o4o3FUc7c3gB5gzN1f2XlJha1COvLJIxFWiXvWefDRyXBIQ1tL2FqzO+PtizOaM9srAGqcBrc0uPBP3CslEv5eM/dXgUOaqLG3wJXSizRk7a8qYG91Oe5d+jcY7xYBSILJqOr7jDN6RNWvWPVGY5n7nSGJSGErZ3YZulrC0HHlOfc8+OMlJo7K4XFFZz8rdqmhdxxshbmkQTZp8p7Vd3pmO6ZbSKXOHomf/B+halxQJ525pKFbD3Zrc6sqdcVKa+Y4+m1ooCbNmlMVqhGQ2DtzsRN6ofRrFyFntsv7X4B3+gb0K+P+kRgi0cwHAAAAAElFTkSuQmCC" width="120" height="120" alt="">
         </a>
       </div>
+      <section id="standalone-skills" aria-labelledby="standalone-skills-title">
+        <h3 id="standalone-skills-title" tabindex="-1">Standalone Skills</h3>
+        <div class="grid">
+          <a class="panel card" href="downloads/efl-item-writer.zip" download>
+            <strong>EFL Item Writer</strong>
+            <small>Download skill ZIP</small>
+          </a>
+          <a class="panel card" href="downloads/build-a-tesol-self-study-site.zip" download>
+            <strong>Build a TESOL Self-Study Site</strong>
+            <small>Download skill ZIP</small>
+          </a>
+        </div>
+      </section>
     </section>
 
     <section id="deck" aria-label="Presentation" hidden>
@@ -361,6 +371,7 @@
         <div class="slide-content">
           <p>A skill is a reusable workflow for ChatGPT. It can package instructions, examples, templates, and code.</p>
           <p>If you’ve used a custom GPT to standardize a task, a skill lets you bring that kind of workflow into different chats and share it with colleagues.</p>
+          <p>PEP Teaching Tools bundles EFL Item Writer and Build a TESOL Self-Study Site in one plugin.</p>
           <p class="slide-source"><a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt">OpenAI guide to Skills</a></p>
         </div>
       </article>
@@ -368,38 +379,44 @@
         <h2 id="build-a-skill-title" tabindex="-1">Build a skill</h2>
         <div class="slide-content">
           <ol>
-            <li>Open <strong>Plugins → Skills → Add → Create with chat</strong>.</li>
+            <li>If your workspace has Skills enabled, open <strong>Plugins → Skills → Add → Create with chat</strong>.</li>
             <li>Describe a recurring task and the rules you want ChatGPT to follow.</li>
             <li>It's okay if it doesn't work out the first time. You can fold repeated corrections back into the skill for continuous improvement.</li>
           </ol>
         </div>
       </article>
       <article class="slide" id="install-a-skill" aria-labelledby="install-a-skill-title" hidden>
-        <h2 id="install-a-skill-title" tabindex="-1">Install a skill</h2>
+        <h2 id="install-a-skill-title" tabindex="-1">Install the PEP Teaching Tools plugin</h2>
         <div class="slide-content">
           <ol>
-            <li><a href="downloads/efl-item-writer.zip" download>Download the EFL Item Writer ZIP</a>.</li>
-            <li>Open <strong>Plugins → Skills → Add → Upload from your computer</strong>.</li>
-            <li>Choose the ZIP and check that the skill appears under Installed.</li>
+            <li><a href="downloads/pep-teaching-tools.zip" download>Download the PEP Teaching Tools ZIP</a>. Keep it zipped.</li>
+            <li>In ChatGPT on the web, switch to the <strong>KFUPM workspace</strong> and open <strong>Plugins → Add ZIP file</strong>.</li>
+            <li>Select the ZIP and complete the import. Open a new chat and look for <strong>PEP Teaching Tools</strong> in the <kbd>@</kbd> menu.</li>
           </ol>
+          <p>If <strong>Add ZIP file</strong> is missing, ask the workspace admin about plugin upload access.</p>
+          <p>If your workspace allows skill uploads, download either ZIP from <a href="#standalone-skills">Standalone Skills</a> and upload it via <strong>Plugins → Skills → Add → Upload from your computer</strong>.</p>
           <figure class="demo-slot" id="demo-install">
             <!-- Add the captured image or video before the caption. -->
-            <figcaption><strong>Installation demo</strong><br>Capture the upload menu and the installed EFL Item Writer entry.</figcaption>
+            <figcaption><strong>Installation demo</strong><br>Capture the plugin ZIP upload and the installed PEP Teaching Tools entry.</figcaption>
           </figure>
+          <p class="slide-source"><a href="https://help.openai.com/en/articles/20001256-plugins-in-chatgpt">OpenAI guide to plugins</a></p>
         </div>
       </article>
       <article class="slide" id="invoke-a-skill" aria-labelledby="invoke-a-skill-title" hidden>
-        <h2 id="invoke-a-skill-title" tabindex="-1">Invoke the EFL Item Writer</h2>
+        <h2 id="invoke-a-skill-title" tabindex="-1">Use the PEP Teaching Tools plugin</h2>
         <div class="slide-content">
-          <p class="keystrokes">Type <kbd>@</kbd> → <kbd>E</kbd> → <kbd>F</kbd> → <kbd>L</kbd>, then select <strong>EFL Item Writer</strong> from the dropdown.</p>
+          <p class="keystrokes">Type <kbd>@</kbd>, select <strong>PEP Teaching Tools</strong>, then name the skill in your prompt.</p>
+          <blockquote class="demo-prompt">
+            <p>Use EFL Item Writer to audit these questions against the source.</p>
+          </blockquote>
           <figure class="demo-slot screenshot-slot" id="demo-invoke">
             <figcaption>
-              <strong>Skill picker screen capture</strong>
-              <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Skill picker screen capture">Expand</button>
+              <strong>Plugin picker screen capture</strong>
+              <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Plugin picker screen capture">Expand</button>
             </figcaption>
             <div class="demo-preview">
               <!-- Add the captured image or video here. -->
-              <p class="demo-capture-note">Capture the dropdown as it filters to EFL Item Writer.</p>
+              <p class="demo-capture-note">Capture the dropdown as it filters to PEP Teaching Tools.</p>
             </div>
           </figure>
         </div>
@@ -414,14 +431,14 @@
             <li>Reviews whole sets for coverage, repetition, and answer patterns. Helps build parallel versions.</li>
             <li>Creates classroom practice and Kahoot question sets.</li>
           </ul>
-          <p><a href="#invoke-a-skill">See how to invoke the skill</a></p>
+          <p><a href="#invoke-a-skill">See how to use the plugin</a></p>
         </div>
       </article>
       <article class="slide" id="build-a-question-set" aria-labelledby="build-a-question-set-title" hidden>
         <h2 id="build-a-question-set-title" tabindex="-1">Build a question set</h2>
         <div class="slide-content">
           <blockquote class="demo-prompt">
-            <p>Using <span class="skill-mention"><svg aria-hidden="true" focusable="false"><use href="#skill-icon"></use></svg>&nbsp;EFL Item Writer</span>, write a 120-word B1 reading text aligned with the grammar, vocabulary, and theme in the supplied <em>Life Intermediate</em> unit. Write comprehension questions and an answer key.</p>
+            <p><span class="skill-mention"><svg aria-hidden="true" focusable="false"><use href="#skill-icon"></use></svg>&nbsp;PEP Teaching Tools</span> Use EFL Item Writer to write a 120-word B1 reading text aligned with the grammar, vocabulary, and theme in the supplied <em>Life Intermediate</em> unit. Write comprehension questions and an answer key.</p>
             <span class="demo-prompt-chrome" aria-hidden="true">
               <span class="demo-prompt-attachment">+</span>
               <span class="demo-prompt-send">↑</span>
@@ -455,7 +472,7 @@
         <h2 id="validate-a-question-set-title" tabindex="-1">Validate a question set</h2>
         <div class="slide-content">
           <blockquote class="demo-prompt">
-            <p>Evaluate these questions using <span class="skill-mention"><svg aria-hidden="true" focusable="false"><use href="#skill-icon"></use></svg>&nbsp;EFL Item Writer</span>. Correct any issues you identify and reprint the question set with its answer key.</p>
+            <p><span class="skill-mention"><svg aria-hidden="true" focusable="false"><use href="#skill-icon"></use></svg>&nbsp;PEP Teaching Tools</span> Use EFL Item Writer to evaluate these questions. Correct any issues you identify and reprint the question set with its answer key.</p>
             <span class="demo-prompt-chrome" aria-hidden="true">
               <span class="demo-prompt-attachment">+</span>
               <span class="demo-prompt-send">↑</span>
@@ -515,9 +532,9 @@
         <h2 id="cove-shortcut-title" tabindex="-1">Simplified CoVE</h2>
         <div class="slide-content">
           <p>Use <strong>EFL Item Writer</strong> for a simplified version of CoVe. The skill’s built-in assessment criteria take the place of the verification questions the chat would generate.</p>
-          <p>In a fresh chat, share the draft and source material, then invoke the skill with this prompt.</p>
+          <p>In a fresh chat, share the draft and source material. Select <strong>PEP Teaching Tools</strong> with <kbd>@</kbd> and use this prompt.</p>
           <blockquote class="demo-prompt">
-            <p>Using <span class="skill-mention"><svg aria-hidden="true" focusable="false"><use href="#skill-icon"></use></svg>&nbsp;EFL Item Writer</span>, evaluate this activity using the skill’s assessment criteria. Correct any issues you have identified, and reprint the question set.</p>
+            <p><span class="skill-mention"><svg aria-hidden="true" focusable="false"><use href="#skill-icon"></use></svg>&nbsp;PEP Teaching Tools</span> Use EFL Item Writer to evaluate this activity against its assessment criteria. Correct any issues you have identified, and reprint the question set.</p>
             <span class="demo-prompt-chrome" aria-hidden="true">
               <span class="demo-prompt-attachment">+</span>
               <span class="demo-prompt-send">↑</span>
@@ -569,7 +586,8 @@
       <article class="slide" data-section-start id="tesol-self-study" aria-labelledby="tesol-title" hidden>
         <h2 id="tesol-title" tabindex="-1">Build a TESOL Self-Study Site</h2>
         <div class="slide-content">
-          <p><a href="downloads/build-a-tesol-self-study-site.zip" download>Download the skill ZIP</a></p>
+          <p><a href="downloads/pep-teaching-tools.zip" download>Download the PEP Teaching Tools plugin</a></p>
+          <p>Type <kbd>@</kbd>, select <strong>PEP Teaching Tools</strong>, and ask it to use <strong>Build a TESOL Self-Study Site</strong>.</p>
         </div>
       </article>
       <article class="slide" id="tesol-websites" aria-labelledby="tesol-websites-title" hidden>
@@ -1116,7 +1134,8 @@
       const onSlides = sectionIndex >= 0;
       const manualSectionStart = sectionStarts.findLast(index => index <= Math.max(0, activeIndex));
       const nextSectionStart = sectionStarts.find(index => index > manualSectionStart);
-      const onDownloads = target === 'downloads';
+      const onStandaloneSkills = target === 'standalone-skills';
+      const onDownloads = target === 'downloads' || onStandaloneSkills;
 
       home.hidden = inManual || onSlides || onDownloads;
       downloads.hidden = !onDownloads;
@@ -1162,7 +1181,11 @@
       }
       if (onSlides) activeSlide.querySelector('h2, h3').focus({ preventScroll: true });
       else if (target === 'share') showWebsiteQr();
-      else if (target) document.querySelector(onDownloads ? '#downloads-title' : '#home-title').focus();
+      else if (onStandaloneSkills) {
+        document.querySelector('#standalone-skills-title').focus();
+        document.querySelector('#standalone-skills').scrollIntoView();
+        return;
+      } else if (target) document.querySelector(onDownloads ? '#downloads-title' : '#home-title').focus();
       window.scrollTo(0, 0);
     }
 
