@@ -215,10 +215,9 @@
     .demo-prompt-send {
       border-radius: 50%; background: #0066b8; color: white; font-size: 1.2rem;
     }
-    .skill-icons { position: absolute; width: 0; height: 0; overflow: hidden; }
-    .skill-mention { color: #0066b8; font-weight: 500; }
-    .skill-mention svg {
-      width: 1em; height: 1em; vertical-align: -.14em; fill: none; stroke: currentColor;
+    .plugin-mention { color: #0066b8; font-weight: 500; }
+    .plugin-mention img {
+      width: 1em; height: 1em; vertical-align: -.14em;
     }
     .tesol-capture .demo-preview { min-height: 5.75rem; }
     .tesol-capture:not(:has(.demo-preview img, .demo-preview video)) [data-expand-demo] { display: none; }
@@ -227,8 +226,10 @@
     #demo-tesol-traffic-stats img {
       width: 100%; max-height: 55vh; object-fit: contain;
     }
-    #demo-install, #demo-invoke { width: min(100%, 35rem); }
-    #demo-install .demo-preview img, #demo-invoke .demo-preview img { max-height: 32vh; }
+    #demo-install, #demo-invoke, #demo-kahoot { width: min(100%, 35rem); }
+    #demo-install .demo-preview img, #demo-invoke .demo-preview img, #demo-kahoot .demo-preview img {
+      max-height: 32vh; width: 100%; object-fit: contain; object-position: left;
+    }
     .demo-dialog-body video { max-height: calc(100dvh - 8rem); }
     #tesol-features .demo-grid:not(:has(img, video)),
     #tesol-netlify .demo-grid:not(:has(img, video)),
@@ -236,6 +237,7 @@
     .hosting-workflow { display: grid; align-content: start; gap: .6rem; padding: 16px 20px; }
     .hosting-flow { font-weight: 600; }
     .keystrokes { margin-block: .2em; }
+    .keystrokes kbd + kbd { margin-inline-start: .15em; }
     .keystrokes kbd {
       display: inline-block; padding: .15em .45em; border: 1px solid var(--border); border-radius: 5px;
       background: white;
@@ -278,12 +280,6 @@
   </style>
 </head>
 <body>
-  <svg class="skill-icons" aria-hidden="true" focusable="false">
-    <symbol id="skill-icon" viewBox="0 0 24 24">
-      <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-        d="M4 7.6 12 3l8 4.6v9.2L12 21.4l-8-4.6V7.6Zm0 0 8 4.6 8-4.6M12 12.2v9.2M4 12.2l8 4.6 8-4.6M8 9.9l8-4.6"/>
-    </symbol>
-  </svg>
   <header class="brand">
     <div class="wrap">
       <a href="#home" aria-label="ChatGPT Skills for TESOL home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxODQiIGhlaWdodD0iMzEiIHZpZXdCb3g9IjAgMCAxODQgMzEiIGZpbGw9Im5vbmUiPjxkZWZzPjxtYXNrIGlkPSJsb2dvLWN1dG91dCIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeD0iMCIgeT0iMCIgd2lkdGg9IjE4NCIgaGVpZ2h0PSIzMSI+PHBhdGggZD0iTTI2LjgwMDYgNy42NjIxNEwyMC45ODY4IDEuNDMxOTNDMjAuMjIwOSAwLjYxNjM3NyAxOS4xODUzIDAuMTU2OTgyIDE4LjEwNjMgMC4xNTY5ODJIOS44ODQwNUM4LjgwNTA5IDAuMTU2OTgyIDcuNzY5NDggMC42MTYzNzcgNy4wMDM2MSAxLjQzNzA5TDEuMTk0NTYgNy42NjIxNEMwLjQyODY5NCA4LjQ4Mjg2IDAgOS41OTI2MyAwIDEwLjc0ODlWMTkuNTU5OUMwIDIwLjcxNjIgMC40Mjg2OTQgMjEuODI1OSAxLjE5NDU2IDIyLjY0NjdMNy4wMDg0MyAyOC44NzY5QzcuNzc0MyAyOS42OTc2IDguODA5OTEgMzAuMTU3IDkuODg4ODcgMzAuMTU3SDE4LjExMTFDMTkuMTkwMSAzMC4xNTcgMjAuMjI1NyAyOS42OTc2IDIwLjk5MTYgMjguODc2OUwyNi44MDU0IDIyLjY0NjdDMjcuNTcxMyAyMS44MjU5IDI4IDIwLjcxNjIgMjggMTkuNTU5OVYxMC43NDg5QzI4IDkuNTkyNjMgMjcuNTcxMyA4LjQ4Mjg2IDI2LjgwNTQgNy42NjIxNE03LjM2MDA1IDguODkwNjRMOS4yMjQxNSA3LjY2MjE0TDkuOTk5NjYgMTMuNjc1Nkw4LjU0NDk4IDE0LjUyMjFMNy4zNjAwNSA4Ljg5MDY0Wk04LjcwODc2IDE1LjQyMDJMMTAuMTA1NiAxNC42NzE4TDEwLjUwNTQgMTkuNDYxOUw5LjMyMDQ5IDE5Ljg5MDNMOC43MDg3NiAxNS40MTUxVjE1LjQyMDJaTTkuNDE2ODIgMjAuNzUyM0wxMC41NTg0IDIwLjQxMTZMMTAuNzU1OSAyNC41NTY1TDkuNzczMjcgMjQuNzAxTDkuNDE2ODIgMjAuNzUyM1pNOS44MzEwNyAyOC44MTQ5TDkuODE2NjIgMjUuNDk1OUwxMC43ODQ4IDI1LjQxMzNMMTAuODIzMyAyOC44MTQ5SDkuODMxMDdaTTEwLjI3NDIgNy4xOTc1OUwxMy4zNTcgNi42NTU2MUwxMy40MjkyIDEyLjk1ODFMMTAuOTgyMyAxMy4zNDUyTDEwLjI3OSA3LjE5NzU5SDEwLjI3NDJaTTExLjA2OSAxNC4zNTY5TDEzLjQzODggMTQuMTI5OEwxMy40OTY2IDE5LjA5MDJMMTEuNDAxMyAxOS4yODEyTDExLjA2OSAxNC4zNTY5Wk0xMy41MDYzIDIwLjA4MTNMMTMuNTU0NCAyNC4zNjU1TDExLjU5NCAyNC40ODQyTDExLjQ0OTUgMjAuMjQ2NUwxMy41MDYzIDIwLjA4NjRWMjAuMDgxM1pNMTEuNTc0NyAyOC44MTQ5TDExLjU5ODggMjUuMzY2OUwxMy41NTkzIDI1LjI4OTVMMTMuNTY4OSAyOC44MTQ5SDExLjU3NDdaTTE0LjQyNjMgMjguODE0OUwxNC40NDA3IDI1LjI4OTVMMTYuNDAxMiAyNS4zNjY5TDE2LjQyNTMgMjguODE0OUgxNC40MjYzWk0xNi40MTA4IDI0LjQ4NDJMMTQuNDUwNCAyNC4zNjU1TDE0LjQ5ODUgMjAuMDg2NEwxNi41NTUzIDIwLjI0NjVMMTYuNDE1NiAyNC40ODQySDE2LjQxMDhaTTE2LjU5ODcgMTkuMjgxMkwxNC41MDM0IDE5LjA5MDJMMTQuNTYxMiAxNC4xMjk4TDE2LjkzMSAxNC4zNTY5TDE2LjU5ODcgMTkuMjgxMlpNMTQuNTc1NiAxMi45NjMyTDE0LjY0NzkgNi42NjA3N0wxNy43MzA2IDcuMTk3NTlMMTcuMDI3NCAxMy4zNTA0TDE0LjU3NTYgMTIuOTYzMlpNMTguMTczNyAyOC44MTQ5SDE3LjE4MTVMMTcuMjIgMjUuNDEzM0wxOC4xODgyIDI1LjQ5NTlMMTguMTY4OSAyOC44MTQ5SDE4LjE3MzdaTTE4LjIzMTUgMjQuNzAxTDE3LjI0ODkgMjQuNTU2NUwxNy40NDY0IDIwLjQxMTZMMTguNTg4IDIwLjc1MjNMMTguMjMxNSAyNC43MDFaTTE4LjY4OTEgMTkuOTAwNkwxNy41MDQyIDE5LjQ2N0wxNy45MDQgMTQuNjc2OUwxOS4yOTYxIDE1LjQyNTRMMTguNjg0MyAxOS45MDU4TDE4LjY4OTEgMTkuOTAwNlpNMTkuNDY0NiAxNC41MjIxTDE4LjAxIDEzLjY3NTZMMTguNzg1NSA3LjY2MjE0TDIwLjY0OTYgOC44OTA2NEwxOS40NjQ2IDE0LjUyMjFaIiBmaWxsPSJ3aGl0ZSIgLz48cGF0aCBkPSJNNjUuODg5MyAwLjE1Njk4Mkw1My41NDU0IDEyLjE0NzlMNjMuMzc4MSAyOS40OTU2SDUzLjgzNjVMNDcuMzY4NiAxNy43MTE3TDQzLjgwNjUgMjEuMDg5M0w0My4wODYyIDI5LjQ5NTZIMzVMMzcuNTExMiAwLjE1Njk4Mkg0NS41OTc0TDQ0LjYwNTcgMTEuNzc5M0w1Ni4xMDYgMC4xNTY5ODJINjUuODg5M1pNNjguMzExNyAwLjE1Njk4Mkw2NS44MDU1IDI5LjQ5NTZINzMuODkxN0w3NC43ODQ2IDE5LjAzOTVIODcuNzY1TDg4LjM1NyAxMi4xMTc2SDc1LjM3NjdMNzUuNzcxNCA3LjQ4Nzg1SDg5LjU5NTNMOTAuMjIxOSAwLjE1Njk4Mkg2OC4zMTE3Wk05NC4zODU5IDI3LjA2NzFDOTYuNTgxMyAyOS4xMjcgOTkuNTkwOCAzMC4xNTcgMTAzLjQxOSAzMC4xNTdDMTA3LjI0OCAzMC4xNTcgMTEwLjU1MyAyOS4xNDIyIDExMy4wOTkgMjcuMTA3NUMxMTUuNjE1IDI1LjA3MjggMTE3LjA0MSAyMi4xMTkzIDExNy4zNzIgMTguMjQ2OUwxMTguOTIxIDAuMTU2OTgySDExMC44MzVMMTA5LjI4MSAxOC4zMjc2QzEwOS4xNDcgMTkuODY3NSAxMDguNjI0IDIxLjA0ODkgMTA3LjcwNyAyMS44NzE5QzEwNi43ODkgMjIuNjk0OCAxMDUuNTYxIDIzLjEwODkgMTA0LjAyMSAyMy4xMDg5QzEwMi40ODIgMjMuMTA4OSAxMDEuMzI3IDIyLjY5NDggMTAwLjU0OCAyMS44NzE5Qzk5Ljc2ODQgMjEuMDQ4OSA5OS40NDc4IDE5Ljg2NzUgOTkuNTc2IDE4LjMyNzZMMTAxLjEzNSAwLjE1Njk4Mkg5My4wNDg5TDkxLjUwNDYgMTguMjQ2OUM5MS4xNzkgMjIuMDYzOCA5Mi4xNDExIDI1LjAwNzIgOTQuMzkwOCAyNy4wNjcxTTE2Ny45MzEgMTEuMjg0NUMxNjYuOTg5IDE0LjE0MjIgMTY2LjMyMyAxNi4yNDI1IDE2NS45MzggMTcuNTkwNUMxNjUuNzg1IDE2LjI0MjUgMTY1LjQ3OSAxNC4xNDIyIDE2NS4wMiAxMS4yODQ1TDE2My4yMjUgMC4xNTY5ODJIMTUwLjg1NkwxNDguMzUgMjkuNDk1NkgxNTYuMDMxTDE1Ni43NDIgMjEuMTcwMUMxNTcuMjAxIDE1Ljc4MyAxNTcuNTExIDExLjIwODggMTU3LjY3NCA3LjQ0NzQ2QzE1OC4wNTkgOS44NjU4NCAxNTguNDM5IDEyLjAzNjggMTU4LjgxNCAxMy45NjA0TDE2MS42NTEgMjkuNDk1NkgxNjguMTk4TDE3My42ODkgMTMuOTYwNEMxNzQuMzk0IDEyLjAzNjggMTc1LjE0NCA5Ljg2NTg0IDE3NS45NDMgNy40NDc0NkMxNzUuNDYgMTEuMjA4OCAxNzQuOTkxIDE1Ljc4MyAxNzQuNTI3IDIxLjE3MDFMMTczLjgxNyAyOS40OTU2SDE4MS40OTlMMTg0IDAuMTU2OTgySDE3MS42MzFMMTY3LjkzMSAxMS4yODQ1Wk0xNDQuNDAzIDIuNjkxNDhDMTQ2LjE5OSA0LjM3Nzc4IDE0Ni45NjMgNi42ODUwOSAxNDYuNjk3IDkuNjAzM0MxNDYuNDI2IDEyLjUyMTUgMTQ1LjIzNyAxNC44Mjg4IDE0My4xMjUgMTYuNTE1MUMxNDEuMDEzIDE4LjIwMTQgMTM4LjIzNiAxOS4wNDk2IDEzNC43ODcgMTkuMDQ5NkgxMjkuNTAzTDEyOC42MSAyOS41MDU3SDEyMC41MjRMMTIzLjAzIDAuMTU2OTgySDEzNi41MjlDMTM5Ljk3NyAwLjE1Njk4MiAxNDIuNjAyIDEuMDAwMTMgMTQ0LjM5OCAyLjY5MTQ4TTEzOC42NDUgOS42MDMzQzEzOC43MzkgOC42MTM3MyAxMzguNDkyIDcuODU2NDEgMTM3LjkwNSA3LjMzNjM4QzEzNy4zMjMgNi44MTYzNiAxMzYuNDYgNi41NTM4MiAxMzUuMzMgNi41NTM4MkgxMzAuNTY0TDEzMC4wNDEgMTIuNjQ3N0gxMzQuNzYzQzEzNS44OTIgMTIuNjQ3NyAxMzYuOCAxMi4zODUyIDEzNy40ODEgMTEuODY1MkMxMzguMTYyIDExLjM0NTEgMTM4LjU1MiAxMC41ODc4IDEzOC42NCA5LjU5ODI1IiBmaWxsPSJ3aGl0ZSIgLz48L21hc2s+PC9kZWZzPjxyZWN0IHdpZHRoPSIxODQiIGhlaWdodD0iMzEiIGZpbGw9IndoaXRlIiBtYXNrPSJ1cmwoI2xvZ28tY3V0b3V0KSIgLz48L3N2Zz4K" class="brand-logo" width="184" height="31" alt="King Fahd University of Petroleum and Minerals"></a>
@@ -412,7 +408,7 @@
           <figure class="demo-slot screenshot-slot" id="demo-install">
             <figcaption>
               <strong>Installation demo</strong>
-              <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog">Play</button>
+              <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Play installation recording">Play</button>
             </figcaption>
             <div class="demo-preview">
               <img src="assets/plugin-install.webp" alt="Upload and connect the PEP Teaching Tools plugin" loading="lazy">
@@ -427,10 +423,7 @@
       <article class="slide" id="invoke-a-skill" aria-labelledby="invoke-a-skill-title" hidden>
         <h2 id="invoke-a-skill-title" tabindex="-1">Use the PEP Teaching Tools plugin</h2>
         <div class="slide-content">
-          <p class="keystrokes">Type <kbd>@</kbd>, select <strong>PEP Teaching Tools</strong>, then name the skill in your prompt.</p>
-          <blockquote class="demo-prompt">
-            <p>Use EFL Item Writer to audit these questions against the source.</p>
-          </blockquote>
+          <p class="keystrokes">Type <kbd>@</kbd> followed by <kbd>P</kbd><kbd>E</kbd><kbd>P</kbd>. Select <strong>PEP Teaching Tools</strong>, then say what you want <strong>EFL Item Writer</strong> to do.</p>
           <figure class="demo-slot screenshot-slot" id="demo-invoke">
             <figcaption>
               <strong>Plugin picker screen capture</strong>
@@ -462,7 +455,7 @@
         <h2 id="build-a-question-set-title" tabindex="-1">Build a question set</h2>
         <div class="slide-content">
           <blockquote class="demo-prompt">
-            <p><span class="skill-mention"><svg aria-hidden="true" focusable="false"><use href="#skill-icon"></use></svg>&nbsp;PEP Teaching Tools</span> Use EFL Item Writer to write a 120-word B1 reading text aligned with the grammar, vocabulary, and theme in the supplied <em>Life Intermediate</em> unit. Write comprehension questions and an answer key.</p>
+            <p>Use <span class="plugin-mention"><img src="assets/pep-teaching-tools.svg" width="20" height="20" alt=""> PEP Teaching Tools</span> to run EFL Item Writer and write a 120-word B1 reading text aligned with the grammar, vocabulary, and theme in the supplied <em>Life Intermediate</em> unit. Write comprehension questions and an answer key.</p>
             <span class="demo-prompt-chrome" aria-hidden="true">
               <span class="demo-prompt-attachment">+</span>
               <span class="demo-prompt-send">↑</span>
@@ -496,7 +489,7 @@
         <h2 id="validate-a-question-set-title" tabindex="-1">Validate a question set</h2>
         <div class="slide-content">
           <blockquote class="demo-prompt">
-            <p><span class="skill-mention"><svg aria-hidden="true" focusable="false"><use href="#skill-icon"></use></svg>&nbsp;PEP Teaching Tools</span> Use EFL Item Writer to evaluate these questions. Correct any issues you identify and reprint the question set with its answer key.</p>
+            <p>Use <span class="plugin-mention"><img src="assets/pep-teaching-tools.svg" width="20" height="20" alt=""> PEP Teaching Tools</span> to run EFL Item Writer and evaluate these questions. Correct any issues you identify and reprint the question set with its answer key.</p>
             <span class="demo-prompt-chrome" aria-hidden="true">
               <span class="demo-prompt-attachment">+</span>
               <span class="demo-prompt-send">↑</span>
@@ -556,9 +549,9 @@
         <h2 id="cove-shortcut-title" tabindex="-1">Simplified CoVE</h2>
         <div class="slide-content">
           <p>Use <strong>EFL Item Writer</strong> for a simplified version of CoVe. The skill’s built-in assessment criteria take the place of the verification questions the chat would generate.</p>
-          <p>In a fresh chat, share the draft and source material. Select <strong>PEP Teaching Tools</strong> with <kbd>@</kbd> and use this prompt.</p>
+          <p>In a fresh chat, share the draft and source material. Type <kbd>@</kbd> followed by <kbd>P</kbd><kbd>E</kbd><kbd>P</kbd>, select <strong>PEP Teaching Tools</strong>, and use this prompt.</p>
           <blockquote class="demo-prompt">
-            <p><span class="skill-mention"><svg aria-hidden="true" focusable="false"><use href="#skill-icon"></use></svg>&nbsp;PEP Teaching Tools</span> Use EFL Item Writer to evaluate this activity against its assessment criteria. Correct any issues you have identified, and reprint the question set.</p>
+            <p>Use <span class="plugin-mention"><img src="assets/pep-teaching-tools.svg" width="20" height="20" alt=""> PEP Teaching Tools</span> to run EFL Item Writer and evaluate this activity against its assessment criteria. Correct any issues you have identified, and reprint the question set.</p>
             <span class="demo-prompt-chrome" aria-hidden="true">
               <span class="demo-prompt-attachment">+</span>
               <span class="demo-prompt-send">↑</span>
@@ -570,32 +563,15 @@
         <h2 id="kahoot-maker-title" tabindex="-1">Bonus: Kahoot Maker</h2>
         <div class="slide-content">
           <p>Use final-exam practice questions to fill the Kahoot spreadsheet template. Import the <code>.xlsx</code> in the Kahoot creator via <strong>Add → Import → Import spreadsheet</strong>.</p>
-          <h3 class="demo-heading">Create the Kahoot spreadsheet</h3>
-          <div class="demo-grid">
-            <figure class="demo-slot screenshot-slot" id="demo-kahoot-workbook">
-              <figcaption>
-                <strong>Spreadsheet prompt</strong>
-                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Spreadsheet prompt">Expand</button>
-              </figcaption>
-              <div class="demo-preview">
-                <!-- Add the captured image or video here. -->
-                <p class="demo-capture-note">Capture the prompt asking the skill to turn final-exam practice questions into a Kahoot workbook.</p>
-              </div>
-            </figure>
-            <figure class="demo-slot screenshot-slot" id="demo-kahoot-workbook-output">
-              <figcaption>
-                <strong>Spreadsheet output</strong>
-                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Spreadsheet output">Expand</button>
-              </figcaption>
-              <div class="demo-preview">
-                <!-- Add the captured image or video here. -->
-                <p class="demo-capture-note">Capture the completed <code>.xlsx</code> template.</p>
-              </div>
-            </figure>
-          </div>
-          <figure class="demo-slot" id="demo-kahoot">
-            <!-- Add the captured image or video before the caption. -->
-            <figcaption><strong>Upload the spreadsheet to Kahoot</strong><br>Capture the upload and the imported questions in the Kahoot editor.</figcaption>
+          <p class="manual-only">Attach your practice questions and ask PEP Teaching Tools to use EFL Item Writer to put them into the Kahoot spreadsheet template.</p>
+          <figure class="demo-slot screenshot-slot" id="demo-kahoot">
+            <figcaption>
+              <strong>Upload the spreadsheet to Kahoot</strong>
+              <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Kahoot upload screenshot">Expand</button>
+            </figcaption>
+            <div class="demo-preview">
+              <img src="assets/kahoot-spreadsheet-upload.png" width="954" height="799" alt="In the Kahoot editor, select Add, then Import, then Import spreadsheet." loading="lazy">
+            </div>
           </figure>
           <p class="slide-source"><a href="https://support.kahoot.com/hc/en-us/articles/115002812547-How-to-import-questions-from-a-spreadsheet-to-your-kahoot">Kahoot spreadsheet import guide</a></p>
         </div>
@@ -611,8 +587,15 @@
         <h2 id="tesol-title" tabindex="-1">Build a TESOL Self-Study Site</h2>
         <div class="slide-content">
           <p><a href="downloads/pep-teaching-tools.zip" download>Download the PEP Teaching Tools plugin</a></p>
-          <p>Type <kbd>@</kbd>, select <strong>PEP Teaching Tools</strong>, and ask it to use <strong>Build a TESOL Self-Study Site</strong>.</p>
+          <p class="keystrokes">Type <kbd>@</kbd> followed by <kbd>P</kbd><kbd>E</kbd><kbd>P</kbd>. Select <strong>PEP Teaching Tools</strong> and ask it to build a self-study site.</p>
           <p class="manual-only">Watch how to <a href="#install-a-skill">install the plugin</a> and <a href="#invoke-a-skill">select it in a chat</a>. Attach your worksheet, quiz, or recording and say what you want students to practise.</p>
+          <blockquote class="demo-prompt manual-only">
+            <p>Use <span class="plugin-mention"><img src="assets/pep-teaching-tools.svg" width="20" height="20" alt=""> PEP Teaching Tools</span> to turn this worksheet into a self-study site. Let students check their answers after they finish.</p>
+            <span class="demo-prompt-chrome" aria-hidden="true">
+              <span class="demo-prompt-attachment">+</span>
+              <span class="demo-prompt-send">↑</span>
+            </span>
+          </blockquote>
         </div>
       </article>
       <article class="slide" id="tesol-websites" aria-labelledby="tesol-websites-title" hidden>
@@ -1083,9 +1066,10 @@
       expandButton.focus({ preventScroll: true });
       demoTitle.textContent = slot.querySelector('figcaption strong').textContent;
       const preview = slot.querySelector('.demo-preview');
-      const video = preview.querySelector('template');
-      demoBody.replaceChildren((video?.content ?? preview).cloneNode(true));
+      const videoTemplate = preview.querySelector('template');
+      demoBody.replaceChildren((videoTemplate?.content ?? preview).cloneNode(true));
       demoDialog.showModal();
+      demoBody.querySelector('video')?.play().catch(() => {});
     });
     qrDialog.addEventListener('close', () => {
       qrButton.focus();
