@@ -114,9 +114,6 @@
     .manual-view .slide { min-height: 0; padding: clamp(20px, 3vw, 38px); scroll-margin-top: 5rem; }
     .manual-view .slide:not([hidden]) + .slide { margin-top: 14px; }
     .manual-bottom { display: flex; justify-content: flex-end; margin-top: 16px; }
-    .manual-only { display: none; }
-    .manual-view .manual-only { display: block; }
-    .manual-view .slide-content div.manual-only { display: grid; gap: 0.6rem; }
     .manual-view .slide h2 { max-width: none; font-size: clamp(1.4rem, 3vw, 2rem); }
     .slide h2 { font-size: clamp(1.6rem, 4vw, 3rem); max-width: 26ch; }
     .slide h2[tabindex="-1"]:focus { outline: none; }
@@ -410,8 +407,8 @@
             <li>In the <strong>KFUPM workspace</strong>, open <strong>Plugins → Add → Upload plugin archive</strong>.</li>
             <li>Select the ZIP and choose <strong>Add plugin</strong>. On the plugin page, select <strong>Connect</strong>.</li>
           </ol>
-          <p class="manual-only">If <strong>Upload plugin archive</strong> is missing, ask the workspace admin about plugin upload access.</p>
-          <p class="manual-only">If your workspace allows skill uploads, download either ZIP from <a href="#standalone-skills">Standalone Skills</a> and upload it via <strong>Plugins → Skills → Add → Upload from your computer</strong>.</p>
+          <p>If <strong>Upload plugin archive</strong> is missing, ask the workspace admin about plugin upload access.</p>
+          <p>If your workspace allows skill uploads, download either ZIP from <a href="#standalone-skills">Standalone Skills</a> and upload it via <strong>Plugins → Skills → Add → Upload from your computer</strong>.</p>
           <figure class="media-demo screenshot-slot" id="demo-install" aria-label="Installation demo">
             <button class="media-trigger video-trigger" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Play installation recording">
               <img src="assets/plugin-install.webp" alt="Upload and connect the PEP Teaching Tools plugin" loading="lazy">
@@ -430,7 +427,7 @@
         <h2 id="invoke-a-skill-title" tabindex="-1">Use the PEP Teaching Tools plugin</h2>
         <div class="slide-content">
           <p class="keystrokes">Type <kbd>@</kbd> followed by <kbd>P</kbd><kbd>E</kbd><kbd>P</kbd>. Select <strong>PEP Teaching Tools</strong>, then name the tool you want to use.</p>
-          <blockquote class="demo-prompt manual-only">
+          <blockquote class="demo-prompt">
             <p>Use <span class="plugin-mention"><span aria-hidden="true">✏️</span> PEP Teaching Tools</span> to run EFL Item Writer and check these questions against the source.</p>
           </blockquote>
           <figure class="media-demo screenshot-slot" id="demo-invoke" aria-label="Plugin picker">
@@ -469,7 +466,7 @@
             <li>It could also be correct, or it means the same thing as the key.</li>
             <li>Its grammar, length, or wording gives the answer away.</li>
           </ul>
-          <p class="manual-only">If the key is “when the counter ran out of food,” “when there was no food left” gives the item two correct answers. “When the café got busy” is plausible, but the passage gives a different reason.</p>
+          <p>If the key is “when the counter ran out of food,” “when there was no food left” gives the item two correct answers. “When the café got busy” is plausible, but the passage gives a different reason.</p>
         </div>
       </article>
       <article class="slide" id="item-writing-quality" aria-labelledby="item-writing-quality-title" hidden>
@@ -605,8 +602,8 @@
         <div class="slide-content">
           <p><a href="downloads/pep-teaching-tools.zip" download>Download the PEP Teaching Tools plugin</a></p>
           <p class="keystrokes">Type <kbd>@</kbd> followed by <kbd>P</kbd><kbd>E</kbd><kbd>P</kbd>. Select <strong>PEP Teaching Tools</strong> and ask it to use <strong>Build a TESOL Self-Study Site</strong>.</p>
-          <p class="manual-only">Watch how to <a href="#install-a-skill">install the plugin</a> and <a href="#invoke-a-skill">select it in a chat</a>. Attach your worksheet, quiz, or recording and say what you want students to practise.</p>
-          <blockquote class="demo-prompt manual-only">
+          <p>Watch how to <a href="#install-a-skill">install the plugin</a> and <a href="#invoke-a-skill">select it in a chat</a>. Attach your worksheet, quiz, or recording and say what you want students to practise.</p>
+          <blockquote class="demo-prompt">
             <p>Use <span class="plugin-mention"><span aria-hidden="true">✏️</span> PEP Teaching Tools</span> to run Build a TESOL Self-Study Site and turn this worksheet into an interactive practice activity. Let students check their answers after they finish.</p>
             <span class="demo-prompt-chrome" aria-hidden="true">
               <span class="demo-prompt-attachment">+</span>
@@ -690,7 +687,7 @@
           <div class="slide-content">
             <p>Turns worksheets, scans, quizzes, audio, and video into interactive self-study. Checks the text, answer keys, and media against the originals.</p>
             <p>Builds single activities, practice test collections, vocabulary reviews, and unit-based courses.</p>
-            <p class="manual-only"><a href="https://020-final-exam-practice-test.kfupm-pep.workers.dev/">Try the ENGL 020 practice test</a>.</p>
+            <p><a href="https://020-final-exam-practice-test.kfupm-pep.workers.dev/">Try the ENGL 020 practice test</a>.</p>
             <div class="demo-grid">
               <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-practice-original">
                 <figcaption>
@@ -717,7 +714,7 @@
           <h3 id="tesol-add-interactions-title" tabindex="-1">Add interactions</h3>
           <div class="slide-content">
             <p>Adds reading views, audio players, timers, flashcards, and answer feedback as needed.</p>
-            <p class="manual-only">Open <a href="https://010-supplements.kfupm-pep.workers.dev/">the supplemental materials</a> for reading and listening examples, or try <a href="https://kfupm-pep-010-final-exam-vocab-review.kfupm-pep.workers.dev/">the vocabulary flashcards</a>.</p>
+            <p>Open <a href="https://010-supplements.kfupm-pep.workers.dev/">the supplemental materials</a> for reading and listening examples, or try <a href="https://kfupm-pep-010-final-exam-vocab-review.kfupm-pep.workers.dev/">the vocabulary flashcards</a>.</p>
             <div class="demo-grid">
               <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-reading-view">
                 <figcaption>
@@ -753,7 +750,7 @@
           <h3 id="tesol-course-templates-title" tabindex="-1">Match the course template</h3>
           <div class="slide-content">
             <p>Applies the 010, 020, or 021 theme, with a consistent header and KFUPM branding. The layout adjusts to phones and computers.</p>
-            <p class="manual-only">See the layouts for <a href="https://010-supplements.kfupm-pep.workers.dev/">ENGL 010 (teal)</a>, <a href="https://020-final-exam-practice-test.kfupm-pep.workers.dev/">ENGL 020 (purple)</a>, and <a href="https://021-final-exam-practice-test.kfupm-pep.workers.dev/">ENGL 021 (warm orange)</a>.</p>
+            <p>See the layouts for <a href="https://010-supplements.kfupm-pep.workers.dev/">ENGL 010 (teal)</a>, <a href="https://020-final-exam-practice-test.kfupm-pep.workers.dev/">ENGL 020 (purple)</a>, and <a href="https://021-final-exam-practice-test.kfupm-pep.workers.dev/">ENGL 021 (warm orange)</a>.</p>
             <div class="demo-grid">
               <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-010-theme">
                 <figcaption>
@@ -816,7 +813,7 @@
         <h2 id="tesol-convert-activity-title" tabindex="-1">How it works</h2>
         <div class="slide-content">
           <h3 class="demo-heading">Dan’s ENGL 020 practice test</h3>
-          <p class="manual-only"><a href="https://020-final-exam-practice-test.kfupm-pep.workers.dev/">Open the finished practice test</a></p>
+          <p><a href="https://020-final-exam-practice-test.kfupm-pep.workers.dev/">Open the finished practice test</a></p>
           <div class="demo-grid walkthrough-grid">
             <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-020-original">
               <figcaption>
@@ -904,9 +901,9 @@
           <h3 id="tesol-netlify-share-title" tabindex="-1">3. Make the site public and share it</h3>
           <div class="slide-content">
             <p>After Netlify publishes the site, select <strong>Make public</strong> if the site is private. Open the link in a private browser window before sharing it.</p>
-            <p><strong>Update the same site.</strong> Unzip the new download and drop the folder in your project’s <strong>Deploys</strong> tab.</p>
-            <p class="manual-only">You can rename the site before sharing. To check its visibility, go to <strong>Project configuration → General → Visitor access → Project visibility</strong> and set the production site to <strong>Public</strong>. For updates, ask ChatGPT for a fresh Netlify ZIP. Unzip it and upload the folder in your existing project’s <strong>Deploys</strong> tab to keep the same link.</p>
-            <p class="manual-only slide-source"><a href="https://docs.netlify.com/manage/security/secure-access-to-sites/project-visibility/">Netlify project visibility</a></p>
+            <p>To check visibility, open <strong>Project configuration → General → Visitor access → Project visibility</strong> and set the production site to <strong>Public</strong>.</p>
+            <p><strong>Update the same site.</strong> Ask ChatGPT for a fresh Netlify ZIP. Unzip it and drop the folder in your existing project’s <strong>Deploys</strong> tab to keep the same link.</p>
+            <p class="slide-source"><a href="https://docs.netlify.com/manage/security/secure-access-to-sites/project-visibility/">Netlify project visibility</a></p>
             <div class="demo-grid">
               <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-netlify-settings">
                 <figcaption>
@@ -930,8 +927,8 @@
               <li>Create a GitHub repository for your site files and copy its link.</li>
               <li>Give Codex access to the repository and ask it to save the finished site files there.</li>
             </ol>
-            <p class="manual-only">A repository is where GitHub stores your site files. For an existing site, give Codex the current repository link. Give Codex permission to save changes there.</p>
-            <p class="manual-only">For a new site, tell Codex to prepare it for Cloudflare Workers. Give Codex the name you’ll use in Cloudflare and ask it to include the setup file that tells Cloudflare where your website files are.</p>
+            <p>A repository is where GitHub stores your site files. For an existing site, give Codex the current repository link. Give Codex permission to save changes there.</p>
+            <p>For a new site, tell Codex to prepare it for Cloudflare Workers. Give Codex the name you’ll use in Cloudflare and ask it to include the setup file that tells Cloudflare where your website files are.</p>
             <div class="demo-grid">
               <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-demo-repository">
                 <figcaption>
@@ -958,10 +955,8 @@
           <h3 id="tesol-cloudflare-publish-title" tabindex="-1">2. Publish with Cloudflare Workers</h3>
           <div class="slide-content">
             <p>In Cloudflare, open <strong>Workers &amp; Pages → Create application</strong>. Select <strong>GitHub</strong>, choose your site’s repository, and select <strong>Save and Deploy</strong>. Copy the live link ending in <code>workers.dev</code>.</p>
-            <div class="manual-only">
-              <p>If the site is already online on Workers, use its current Worker. For a new site, allow Cloudflare to access the repository when GitHub asks. Use the same Worker name you gave Codex and choose the branch that publishes to your site. In the demo, that’s <code>main</code>.</p>
-              <p>For a simple site built with HTML, CSS, and JavaScript, leave <strong>Build command</strong> blank and keep <code>npx wrangler deploy</code> in <strong>Deploy command</strong>.</p>
-            </div>
+            <p>If the site is already online on Workers, use its current Worker. For a new site, allow Cloudflare to access the repository when GitHub asks. Use the same Worker name you gave Codex and choose the branch that publishes to your site. In the demo, that’s <code>main</code>.</p>
+            <p>For a simple site built with HTML, CSS, and JavaScript, leave <strong>Build command</strong> blank and keep <code>npx wrangler deploy</code> in <strong>Deploy command</strong>.</p>
             <div class="demo-grid">
               <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-cloudflare-creation">
                 <figcaption>
@@ -983,7 +978,7 @@
               </figure>
             </div>
             <p class="slide-source"><a href="https://developers.cloudflare.com/workers/ci-cd/builds/">Workers setup</a></p>
-            <p class="manual-only">You can also use <a href="https://developers.cloudflare.com/pages/get-started/git-integration/">Cloudflare Pages</a>. Its setup is a little different, and its default URLs end in <code>pages.dev</code>.</p>
+            <p>You can also use <a href="https://developers.cloudflare.com/pages/get-started/git-integration/">Cloudflare Pages</a>. Its setup is a little different, and its default URLs end in <code>pages.dev</code>.</p>
           </div>
         </article>
         <article class="slide" id="tesol-publish-updates" aria-labelledby="tesol-publish-updates-title" hidden>
@@ -991,7 +986,7 @@
           <div class="slide-content">
             <p>Give Codex the GitHub link and the live site link. Ask it to make your changes and save them to the branch linked to your live site.</p>
             <p>Check the update at the same live link once Cloudflare finishes publishing.</p>
-            <p class="manual-only">Use the main site link you already share with students. A preview link shows a draft. To check the update, open a page you changed and try one activity or media file.</p>
+            <p>Use the main site link you already share with students. A preview link shows a draft. To check the update, open a page you changed and try one activity or media file.</p>
             <p class="slide-source"><a href="https://github.com/michaeldeckerkfupm/gptskills-pd">This presentation’s GitHub repository</a> · <a href="https://gptskills-pd.kfupm-pep.workers.dev/">This presentation on Cloudflare</a></p>
           </div>
         </article>
