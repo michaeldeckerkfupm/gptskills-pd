@@ -126,6 +126,25 @@
     .slide-content li + li { margin-top: .35em; }
     .slide-content .slide-source { font-size: .85rem; }
     .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 12px; }
+    .feature-group { min-height: clamp(260px, 49vh, 650px); }
+    .feature-group > h2 {
+      padding: clamp(22px, 4vw, 54px) clamp(22px, 4vw, 54px) 0;
+      font-size: clamp(1.6rem, 4vw, 3rem);
+    }
+    .feature-group .slide { min-height: 0; padding-block-start: 14px; }
+    .feature-group h3 { margin: 0; font-size: clamp(1.25rem, 2.8vw, 2rem); line-height: 1.25; }
+    .feature-group h3:focus { outline: none; }
+    .manual-view .feature-group { min-height: 0; scroll-margin-top: 5rem; }
+    .manual-view .feature-group > h2 {
+      padding: clamp(20px, 3vw, 38px) clamp(20px, 3vw, 38px) 0;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+    }
+    .manual-view .feature-group .slide { padding-block: 14px; }
+    .manual-view .feature-group h3 { font-size: clamp(1.2rem, 2.4vw, 1.5rem); }
+    .walkthrough-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 670px) {
+      .walkthrough-grid { grid-template-columns: 1fr; }
+    }
     .demo-slot {
       display: grid; align-content: center; gap: .35rem; margin: 0; min-height: 7.5rem;
       padding: 16px 20px; border: 1px dashed #79978e; border-radius: 10px; background: var(--page);
@@ -185,7 +204,8 @@
     .slide-direction { display: none; }
     .presenting { touch-action: manipulation; }
     .presenting main { padding-block: 12px; }
-    .presenting .slide { min-height: calc(100dvh - 24px); }
+    .presenting .slide, .presenting .feature-group { min-height: calc(100dvh - 24px); }
+    .presenting .feature-group .slide { min-height: 0; }
     .presenting .toolbar {
       position: fixed; z-index: 3; inset-block-start: 12px; inset-inline: 12px;
       width: max-content; max-width: calc(100% - 24px); margin: 0 auto; padding: 8px;
@@ -523,13 +543,153 @@
           <p><a href="downloads/build-a-tesol-self-study-site.zip" download>Download the skill ZIP</a></p>
         </div>
       </article>
-      <article class="slide" id="tesol-convert-materials" aria-labelledby="tesol-convert-materials-title" hidden>
-        <h2 id="tesol-convert-materials-title" tabindex="-1">What the website builder does</h2>
+      <section class="feature-group" id="tesol-features" aria-labelledby="tesol-features-title" hidden>
+        <h2 id="tesol-features-title">What it does</h2>
+        <article class="slide" id="tesol-convert-materials" aria-labelledby="tesol-convert-materials-title" hidden>
+          <h3 id="tesol-convert-materials-title" tabindex="-1">Convert teaching materials</h3>
+          <div class="slide-content">
+            <p>Turns worksheets, scans, quizzes, audio, and video into interactive self-study. Checks extracted text, keys, and media against the originals.</p>
+            <p>Builds single activities, practice test collections, vocabulary reviews, and unit-based courses.</p>
+            <div class="demo-grid">
+              <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-practice-original">
+                <figcaption>
+                  <strong>Original practice test</strong>
+                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Original practice test">Expand</button>
+                </figcaption>
+                <div class="demo-preview">
+                  <!-- Add the screenshot here. -->
+                </div>
+              </figure>
+              <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-practice-website">
+                <figcaption>
+                  <strong>Practice test website</strong>
+                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Practice test website">Expand</button>
+                </figcaption>
+                <div class="demo-preview">
+                  <!-- Add the screenshot here. -->
+                </div>
+              </figure>
+            </div>
+          </div>
+        </article>
+        <article class="slide" id="tesol-add-interactions" aria-labelledby="tesol-add-interactions-title" hidden>
+          <h3 id="tesol-add-interactions-title" tabindex="-1">Add interactions</h3>
+          <div class="slide-content">
+            <p>Adds reading views, audio players, timers, flashcards, and answer feedback as needed.</p>
+            <div class="demo-grid">
+              <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-reading-view">
+                <figcaption>
+                  <strong>Reading view</strong>
+                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Reading view">Expand</button>
+                </figcaption>
+                <div class="demo-preview">
+                  <!-- Add the screenshot here. -->
+                </div>
+              </figure>
+              <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-audio-player">
+                <figcaption>
+                  <strong>Audio player</strong>
+                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Audio player">Expand</button>
+                </figcaption>
+                <div class="demo-preview">
+                  <!-- Add the screenshot here. -->
+                </div>
+              </figure>
+              <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-flashcard-animation">
+                <figcaption>
+                  <strong>Flashcard animation</strong>
+                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Flashcard animation">Expand</button>
+                </figcaption>
+                <div class="demo-preview">
+                  <!-- Add a thumbnail image and a template containing a video with controls. -->
+                </div>
+              </figure>
+            </div>
+          </div>
+        </article>
+        <article class="slide" id="tesol-course-templates" aria-labelledby="tesol-course-templates-title" hidden>
+          <h3 id="tesol-course-templates-title" tabindex="-1">Match the course template</h3>
+          <div class="slide-content">
+            <p>Applies the 010, 020, or 021 theme, with a consistent header, responsive layout, and KFUPM branding.</p>
+            <div class="demo-grid">
+              <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-010-theme">
+                <figcaption>
+                  <strong>010 template</strong>
+                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand 010 template">Expand</button>
+                </figcaption>
+                <div class="demo-preview">
+                  <!-- Add the screenshot here. -->
+                </div>
+              </figure>
+              <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-020-theme">
+                <figcaption>
+                  <strong>020 template</strong>
+                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand 020 template">Expand</button>
+                </figcaption>
+                <div class="demo-preview">
+                  <!-- Add the screenshot here. -->
+                </div>
+              </figure>
+              <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-021-theme">
+                <figcaption>
+                  <strong>021 template</strong>
+                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand 021 template">Expand</button>
+                </figcaption>
+                <div class="demo-preview">
+                  <!-- Add the screenshot here. -->
+                </div>
+              </figure>
+            </div>
+          </div>
+        </article>
+        <article class="slide" id="tesol-student-response" aria-labelledby="tesol-student-response-title" hidden>
+          <h3 id="tesol-student-response-title" tabindex="-1">Strong student response</h3>
+          <div class="slide-content">
+            <p>Students and teachers accessed these sites <strong>almost 95,000 times</strong> in the 30 days leading up to the final exam.</p>
+            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-traffic-stats">
+              <figcaption>
+                <strong>Traffic Stats</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Traffic Stats">Expand</button>
+              </figcaption>
+              <div class="demo-preview">
+                <!-- Add the screenshot here. -->
+              </div>
+            </figure>
+          </div>
+        </article>
+        <article class="slide" id="tesol-learner-copy" aria-labelledby="tesol-learner-copy-title" hidden>
+          <h3 id="tesol-learner-copy-title" tabindex="-1">Keep the copy students need</h3>
+          <div class="slide-content">
+            <p>Removes decorative and promotional copy. Keeps task directions, navigation, and feedback.</p>
+            <div class="demo-grid">
+              <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-decorative-copy">
+                <figcaption>
+                  <strong>With decorative copy</strong>
+                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand example with decorative copy">Expand</button>
+                </figcaption>
+                <div class="demo-preview">
+                  <!-- Add the screenshot here. -->
+                </div>
+              </figure>
+              <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-concise-copy">
+                <figcaption>
+                  <strong>With task directions and navigation</strong>
+                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand example with task directions and navigation">Expand</button>
+                </figcaption>
+                <div class="demo-preview">
+                  <!-- Add the screenshot here. -->
+                </div>
+              </figure>
+            </div>
+          </div>
+        </article>
+      </section>
+      <article class="slide" id="tesol-convert-activity" aria-labelledby="tesol-convert-activity-title" hidden>
+        <h2 id="tesol-convert-activity-title" tabindex="-1">How it works</h2>
         <div class="slide-content">
-          <p>Turns worksheets, scans, quizzes, audio, and video into interactive self-study. Checks extracted text, keys, and media against the originals.</p>
-          <p>Builds single activities, practice test collections, vocabulary reviews, and unit-based courses.</p>
-          <div class="demo-grid">
-            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-practice-original">
+          <h3 class="demo-heading">Dan’s ENGL 020 practice test</h3>
+          <div class="demo-grid walkthrough-grid">
+            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-020-original">
               <figcaption>
                 <strong>Original practice test</strong>
                 <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Original practice test">Expand</button>
@@ -538,174 +698,15 @@
                 <!-- Add the screenshot here. -->
               </div>
             </figure>
-            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-practice-website">
-              <figcaption>
-                <strong>Practice test website</strong>
-                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Practice test website">Expand</button>
-              </figcaption>
-              <div class="demo-preview">
-                <!-- Add the screenshot here. -->
-              </div>
-            </figure>
-          </div>
-        </div>
-      </article>
-      <article class="slide" id="tesol-add-interactions" aria-labelledby="tesol-add-interactions-title" hidden>
-        <h2 id="tesol-add-interactions-title" tabindex="-1">Add interactions</h2>
-        <div class="slide-content">
-          <p>Adds reading views, audio players, timers, flashcards, and answer feedback as needed.</p>
-          <div class="demo-grid">
-            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-reading-view">
-              <figcaption>
-                <strong>Reading view</strong>
-                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Reading view">Expand</button>
-              </figcaption>
-              <div class="demo-preview">
-                <!-- Add the screenshot here. -->
-              </div>
-            </figure>
-            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-audio-player">
-              <figcaption>
-                <strong>Audio player</strong>
-                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Audio player">Expand</button>
-              </figcaption>
-              <div class="demo-preview">
-                <!-- Add the screenshot here. -->
-              </div>
-            </figure>
-            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-flashcard-animation">
-              <figcaption>
-                <strong>Flashcard animation</strong>
-                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Flashcard animation">Expand</button>
-              </figcaption>
-              <div class="demo-preview">
-                <!-- Add a thumbnail image and a template containing a video with controls. -->
-              </div>
-            </figure>
-          </div>
-        </div>
-      </article>
-      <article class="slide" id="tesol-course-templates" aria-labelledby="tesol-course-templates-title" hidden>
-        <h2 id="tesol-course-templates-title" tabindex="-1">Match the course template</h2>
-        <div class="slide-content">
-          <p>Applies the 010, 020, or 021 theme, with a consistent header, responsive layout, and KFUPM branding.</p>
-          <div class="demo-grid">
-            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-010-theme">
-              <figcaption>
-                <strong>010 template</strong>
-                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand 010 template">Expand</button>
-              </figcaption>
-              <div class="demo-preview">
-                <!-- Add the screenshot here. -->
-              </div>
-            </figure>
-            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-020-theme">
-              <figcaption>
-                <strong>020 template</strong>
-                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand 020 template">Expand</button>
-              </figcaption>
-              <div class="demo-preview">
-                <!-- Add the screenshot here. -->
-              </div>
-            </figure>
-            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-021-theme">
-              <figcaption>
-                <strong>021 template</strong>
-                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand 021 template">Expand</button>
-              </figcaption>
-              <div class="demo-preview">
-                <!-- Add the screenshot here. -->
-              </div>
-            </figure>
-          </div>
-        </div>
-      </article>
-      <article class="slide" id="tesol-student-response" aria-labelledby="tesol-student-response-title" hidden>
-        <h2 id="tesol-student-response-title" tabindex="-1">Strong student response</h2>
-        <div class="slide-content">
-          <p>Students and teachers accessed these sites <strong>almost 95,000 times</strong> in the 30 days leading up to the final exam.</p>
-          <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-traffic-stats">
-            <figcaption>
-              <strong>Traffic Stats</strong>
-              <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Traffic Stats">Expand</button>
-            </figcaption>
-            <div class="demo-preview">
-              <!-- Add the screenshot here. -->
-            </div>
-          </figure>
-        </div>
-      </article>
-      <article class="slide" id="tesol-learner-copy" aria-labelledby="tesol-learner-copy-title" hidden>
-        <h2 id="tesol-learner-copy-title" tabindex="-1">Keep the copy students need</h2>
-        <div class="slide-content">
-          <p>Removes decorative and promotional copy. Keeps task directions, navigation, and feedback.</p>
-          <div class="demo-grid">
-            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-decorative-copy">
-              <figcaption>
-                <strong>With decorative copy</strong>
-                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand example with decorative copy">Expand</button>
-              </figcaption>
-              <div class="demo-preview">
-                <!-- Add the screenshot here. -->
-              </div>
-            </figure>
-            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-concise-copy">
-              <figcaption>
-                <strong>With task directions and navigation</strong>
-                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand example with task directions and navigation">Expand</button>
-              </figcaption>
-              <div class="demo-preview">
-                <!-- Add the screenshot here. -->
-              </div>
-            </figure>
-          </div>
-        </div>
-      </article>
-      <article class="slide" id="tesol-convert-activity" aria-labelledby="tesol-convert-activity-title" hidden>
-        <h2 id="tesol-convert-activity-title" tabindex="-1">How to convert an activity</h2>
-        <div class="slide-content">
-          <p>Attach the original activity and answer key. Type <kbd>@</kbd> and select <strong>Build a TESOL Self-Study Site</strong>.</p>
-          <blockquote class="demo-prompt">
-            <p>Using <span class="skill-mention"><svg aria-hidden="true" focusable="false"><use href="#skill-icon"></use></svg>&nbsp;Build a TESOL Self-Study Site</span>, turn this ENGL 020 practice test into a self-study website. Keep the questions and answer choices in the original order and check the key against the source.</p>
-            <span class="demo-prompt-chrome" aria-hidden="true">
-              <span class="demo-prompt-attachment">+</span>
-              <span class="demo-prompt-send">↑</span>
-            </span>
-          </blockquote>
-          <div class="demo-grid">
-            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-020-original">
-              <figcaption>
-                <strong>Dan’s original ENGL 020 practice test</strong>
-                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Dan’s original ENGL 020 practice test">Expand</button>
-              </figcaption>
-              <div class="demo-preview">
-                <!-- Add the screenshot here. -->
-              </div>
-            </figure>
             <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-020-initial-prompt">
               <figcaption>
-                <strong>Original build prompt</strong>
-                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Original build prompt">Expand</button>
+                <strong>Original commands</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Original commands">Expand</button>
               </figcaption>
               <div class="demo-preview">
                 <!-- Add the screenshot here. -->
               </div>
             </figure>
-          </div>
-        </div>
-      </article>
-      <article class="slide" id="tesol-refine-activity" aria-labelledby="tesol-refine-activity-title" hidden>
-        <h2 id="tesol-refine-activity-title" tabindex="-1">Revise and check the site</h2>
-        <div class="slide-content">
-          <blockquote class="demo-prompt">
-            <span class="demo-prompt-context" aria-hidden="true"></span>
-            <p>Add Test Mode, with all answers shown after submission, and Flashcard Mode, with one question at a time.</p>
-            <span class="demo-prompt-chrome" aria-hidden="true">
-              <span class="demo-prompt-attachment">+</span>
-              <span class="demo-prompt-send">↑</span>
-            </span>
-          </blockquote>
-          <div class="demo-grid">
             <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-020-follow-up">
               <figcaption>
                 <strong>Follow-up commands</strong>
@@ -717,15 +718,14 @@
             </figure>
             <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-020-final-product">
               <figcaption>
-                <strong>Finished practice site</strong>
-                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Finished practice site">Expand</button>
+                <strong>Final product</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Final product">Expand</button>
               </figcaption>
               <div class="demo-preview">
                 <!-- Add the screenshot here. -->
               </div>
             </figure>
           </div>
-          <p class="slide-source"><a href="https://020-final-exam-practice-test.kfupm-pep.workers.dev/">Open the ENGL 020 practice site</a> · <a href="https://github.com/michaeldeckerkfupm/020-final-exam-practice-test">View the GitHub repository</a></p>
         </div>
       </article>
       <article class="slide" id="tesol-hosting" aria-labelledby="tesol-hosting-title" hidden>
@@ -913,6 +913,8 @@
     const downloads = document.querySelector('#downloads');
     const deck = document.querySelector('#deck');
     const slides = [...deck.querySelectorAll('.slide')];
+    const featureGroup = document.querySelector('#tesol-features');
+    const firstFeature = featureGroup.querySelector('.slide');
     const sectionStarts = slides.flatMap((slide, index) => slide.hasAttribute('data-section-start') ? [index] : []);
     const slideLinks = [...document.querySelectorAll('a[href^="#"]')]
       .map(link => ({ link, id: link.hash.slice(1) }))
@@ -1031,7 +1033,8 @@
       hidePresentationControls();
       const target = location.hash.slice(1);
       const inManual = target === 'manual' || target.startsWith('manual/');
-      const slideId = inManual ? target.slice('manual/'.length) : target;
+      const requestedSlide = inManual ? target.slice('manual/'.length) : target;
+      const slideId = requestedSlide === 'tesol-refine-activity' ? 'tesol-convert-activity' : requestedSlide;
       const activeIndex = slides.findIndex(slide => slide.id === slideId);
       const activeSlide = slides[activeIndex];
       sectionIndex = inManual ? -1 : activeIndex;
@@ -1051,6 +1054,7 @@
           ? index < manualSectionStart || index >= (nextSectionStart ?? slides.length)
           : slide !== activeSlide;
       });
+      featureGroup.hidden = !featureGroup.querySelector('.slide:not([hidden])');
       manualBottom.hidden = !inManual;
       const nextSection = slides[nextSectionStart];
       manualContinue.textContent = nextSection ? 'Continue to next section' : 'Back to home';
@@ -1069,12 +1073,12 @@
       }
       if (inManual) {
         const destination = activeSlide || slides[0];
-        destination.querySelector('h2').focus({ preventScroll: true });
-        if (activeSlide) destination.scrollIntoView();
+        destination.querySelector('h2, h3').focus({ preventScroll: true });
+        if (activeSlide) (destination === firstFeature ? featureGroup : destination).scrollIntoView();
         else window.scrollTo(0, 0);
         return;
       }
-      if (onSlides) activeSlide.querySelector('h2').focus({ preventScroll: true });
+      if (onSlides) activeSlide.querySelector('h2, h3').focus({ preventScroll: true });
       else if (target === 'share') showWebsiteQr();
       else if (target) document.querySelector(onDownloads ? '#downloads-title' : '#home-title').focus();
       window.scrollTo(0, 0);
@@ -1085,7 +1089,7 @@
       hidePresentationControls();
       present.textContent = isPresenting ? 'Exit full screen' : 'Full screen';
       if (isPresenting) {
-        slides[sectionIndex].querySelector('h2').focus({ preventScroll: true });
+        slides[sectionIndex].querySelector('h2, h3').focus({ preventScroll: true });
         window.scrollTo(0, 0);
         if (document.documentElement.requestFullscreen) {
           await document.documentElement.requestFullscreen().catch(() => {});
