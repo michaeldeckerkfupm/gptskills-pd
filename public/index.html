@@ -141,6 +141,12 @@
     }
     .manual-view .slide-group .slide { padding-block: 14px; }
     .manual-view .slide-group h3 { font-size: clamp(1.2rem, 2.4vw, 1.5rem); }
+    #tesol-websites-title {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+    }
+    #tesol-websites .slide-content { margin-top: 0; max-width: none; }
+    .presenting #tesol-websites { display: grid; align-content: center; }
     .slide-content .website-list {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
       gap: 12px; list-style: none; padding: 0;
@@ -150,10 +156,22 @@
       display: grid; grid-template-rows: 1fr auto auto; gap: 10px; height: 100%;
       margin: 0; padding: 14px; text-align: center; font-size: 1rem;
     }
-    .website-card figcaption { display: grid; place-items: start center; }
+    .website-card.screenshot-slot figcaption { display: block; }
+    @supports (grid-template-rows: subgrid) {
+      .website-list > li, .website-card {
+        display: grid; grid-row: span 4; grid-template-rows: subgrid;
+      }
+      .website-card { height: auto; row-gap: 12px; }
+      .website-card .website-qr {
+        display: grid; grid-row: span 2; grid-template-rows: subgrid;
+        justify-items: center; min-width: 0;
+      }
+      .website-card .website-qr img { align-self: start; }
+      .website-card figcaption, .website-card .website-qr p { align-self: start; }
+    }
     .website-qr { text-align: center; overflow-wrap: anywhere; }
     .website-card .website-qr img {
-      display: block; width: min(100%, 8rem); height: auto; margin: 0 auto 8px;
+      display: block; width: min(100%, 8rem); height: auto; margin: 0 auto; image-rendering: pixelated;
     }
     .website-card .control { justify-self: center; }
     .demo-dialog:has(.website-qr) { width: min(30rem, calc(100% - 32px)); }
