@@ -216,20 +216,26 @@
       border-radius: 50%; background: #0066b8; color: white; font-size: 1.2rem;
     }
     .plugin-mention { color: #0066b8; font-weight: 500; }
-    .plugin-mention img {
-      width: 1em; height: 1em; vertical-align: -.14em;
-    }
     .tesol-capture .demo-preview { min-height: 5.75rem; }
     .tesol-capture:not(:has(.demo-preview img, .demo-preview video)) [data-expand-demo] { display: none; }
-    .slide-content:has(#demo-tesol-traffic-stats) { max-width: none; }
-    #demo-tesol-traffic-stats { width: min(100%, 45rem); }
-    #demo-tesol-traffic-stats img {
-      width: 100%; max-height: 55vh; object-fit: contain;
+    .media-demo { min-width: 0; margin: 0; }
+    .media-trigger {
+      position: relative; display: block; max-width: 100%; padding: 0;
+      border: 0; border-radius: 10px; background: transparent; cursor: zoom-in;
     }
-    #demo-install, #demo-invoke, #demo-kahoot { width: min(100%, 35rem); }
-    #demo-install .demo-preview img, #demo-invoke .demo-preview img, #demo-kahoot .demo-preview img {
-      max-height: 32vh; width: 100%; object-fit: contain; object-position: left;
+    .media-trigger:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .media-trigger img { display: block; max-width: 100%; width: auto; height: auto; border-radius: inherit; }
+    .video-trigger { cursor: pointer; }
+    .video-play {
+      position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%);
+      display: grid; place-items: center; width: clamp(3rem, 7vw, 4.5rem); aspect-ratio: 1;
+      border: 1px solid #fff; border-radius: 50%; background: #fff; color: var(--accent);
+      box-shadow: 0 4px 16px #101b1966, 0 1px 4px #101b193d;
     }
+    .video-trigger:hover .video-play { color: white; background: var(--accent); }
+    .video-play svg { width: 40%; height: 40%; margin-inline-start: 8%; fill: currentColor; }
+    #demo-tesol-traffic-stats img { max-height: 55vh; }
+    #demo-install img, #demo-invoke img, #demo-kahoot img { max-height: 34vh; }
     .demo-dialog-body video { max-height: calc(100dvh - 8rem); }
     #tesol-features .demo-grid:not(:has(img, video)),
     #tesol-netlify .demo-grid:not(:has(img, video)),
@@ -405,17 +411,16 @@
           </ol>
           <p>If <strong>Upload plugin archive</strong> is missing, ask the workspace admin about plugin upload access.</p>
           <p>If your workspace allows skill uploads, download either ZIP from <a href="#standalone-skills">Standalone Skills</a> and upload it via <strong>Plugins → Skills → Add → Upload from your computer</strong>.</p>
-          <figure class="demo-slot screenshot-slot" id="demo-install">
-            <figcaption>
-              <strong>Installation demo</strong>
-              <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Play installation recording">Play</button>
-            </figcaption>
-            <div class="demo-preview">
+          <figure class="media-demo screenshot-slot" id="demo-install" aria-label="Installation demo">
+            <button class="media-trigger video-trigger" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Play installation recording">
               <img src="assets/plugin-install.webp" alt="Upload and connect the PEP Teaching Tools plugin" loading="lazy">
-              <template>
-                <video src="assets/plugin-install.mp4" controls playsinline preload="metadata" aria-label="Upload and connect the PEP Teaching Tools plugin"></video>
-              </template>
-            </div>
+              <span class="video-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><path d="M6 3v18l15-9z"/></svg>
+              </span>
+            </button>
+          <template>
+            <video src="assets/plugin-install.mp4" controls playsinline preload="metadata" aria-label="Upload and connect the PEP Teaching Tools plugin"></video>
+          </template>
           </figure>
           <p class="slide-source"><a href="https://help.openai.com/en/articles/20001256-plugins-in-chatgpt">OpenAI guide to plugins</a></p>
         </div>
@@ -424,17 +429,16 @@
         <h2 id="invoke-a-skill-title" tabindex="-1">Use the PEP Teaching Tools plugin</h2>
         <div class="slide-content">
           <p class="keystrokes">Type <kbd>@</kbd> followed by <kbd>P</kbd><kbd>E</kbd><kbd>P</kbd>. Select <strong>PEP Teaching Tools</strong>, then say what you want <strong>EFL Item Writer</strong> to do.</p>
-          <figure class="demo-slot screenshot-slot" id="demo-invoke">
-            <figcaption>
-              <strong>Plugin picker screen capture</strong>
-              <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Play plugin picker recording">Play</button>
-            </figcaption>
-            <div class="demo-preview">
+          <figure class="media-demo screenshot-slot" id="demo-invoke" aria-label="Plugin picker">
+            <button class="media-trigger video-trigger" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Play plugin picker recording">
               <img src="assets/plugin-invoke.webp" alt="Select PEP Teaching Tools from the @ menu" loading="lazy">
-              <template>
-                <video src="assets/plugin-invoke.mp4" controls playsinline preload="metadata" aria-label="Select PEP Teaching Tools from the @ menu"></video>
-              </template>
-            </div>
+              <span class="video-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><path d="M6 3v18l15-9z"/></svg>
+              </span>
+            </button>
+          <template>
+            <video src="assets/plugin-invoke.mp4" controls playsinline preload="metadata" aria-label="Select PEP Teaching Tools from the @ menu"></video>
+          </template>
           </figure>
         </div>
       </article>
@@ -455,7 +459,7 @@
         <h2 id="build-a-question-set-title" tabindex="-1">Build a question set</h2>
         <div class="slide-content">
           <blockquote class="demo-prompt">
-            <p>Use <span class="plugin-mention"><img src="assets/pep-teaching-tools.svg" width="20" height="20" alt=""> PEP Teaching Tools</span> to run EFL Item Writer and write a 120-word B1 reading text aligned with the grammar, vocabulary, and theme in the supplied <em>Life Intermediate</em> unit. Write comprehension questions and an answer key.</p>
+            <p>Use <span class="plugin-mention"><span aria-hidden="true">✏️</span> PEP Teaching Tools</span> to run EFL Item Writer and write a 120-word B1 reading text aligned with the grammar, vocabulary, and theme in the supplied <em>Life Intermediate</em> unit. Write comprehension questions and an answer key.</p>
             <span class="demo-prompt-chrome" aria-hidden="true">
               <span class="demo-prompt-attachment">+</span>
               <span class="demo-prompt-send">↑</span>
@@ -489,7 +493,7 @@
         <h2 id="validate-a-question-set-title" tabindex="-1">Validate a question set</h2>
         <div class="slide-content">
           <blockquote class="demo-prompt">
-            <p>Use <span class="plugin-mention"><img src="assets/pep-teaching-tools.svg" width="20" height="20" alt=""> PEP Teaching Tools</span> to run EFL Item Writer and evaluate these questions. Correct any issues you identify and reprint the question set with its answer key.</p>
+            <p>Use <span class="plugin-mention"><span aria-hidden="true">✏️</span> PEP Teaching Tools</span> to run EFL Item Writer and evaluate these questions. Correct any issues you identify and reprint the question set with its answer key.</p>
             <span class="demo-prompt-chrome" aria-hidden="true">
               <span class="demo-prompt-attachment">+</span>
               <span class="demo-prompt-send">↑</span>
@@ -551,7 +555,7 @@
           <p>Use <strong>EFL Item Writer</strong> for a simplified version of CoVe. The skill’s built-in assessment criteria take the place of the verification questions the chat would generate.</p>
           <p>In a fresh chat, share the draft and source material. Type <kbd>@</kbd> followed by <kbd>P</kbd><kbd>E</kbd><kbd>P</kbd>, select <strong>PEP Teaching Tools</strong>, and use this prompt.</p>
           <blockquote class="demo-prompt">
-            <p>Use <span class="plugin-mention"><img src="assets/pep-teaching-tools.svg" width="20" height="20" alt=""> PEP Teaching Tools</span> to run EFL Item Writer and evaluate this activity against its assessment criteria. Correct any issues you have identified, and reprint the question set.</p>
+            <p>Use <span class="plugin-mention"><span aria-hidden="true">✏️</span> PEP Teaching Tools</span> to run EFL Item Writer and evaluate this activity against its assessment criteria. Correct any issues you have identified, and reprint the question set.</p>
             <span class="demo-prompt-chrome" aria-hidden="true">
               <span class="demo-prompt-attachment">+</span>
               <span class="demo-prompt-send">↑</span>
@@ -564,14 +568,10 @@
         <div class="slide-content">
           <p>Use final-exam practice questions to fill the Kahoot spreadsheet template. Import the <code>.xlsx</code> in the Kahoot creator via <strong>Add → Import → Import spreadsheet</strong>.</p>
           <p class="manual-only">Attach your practice questions and ask PEP Teaching Tools to use EFL Item Writer to put them into the Kahoot spreadsheet template.</p>
-          <figure class="demo-slot screenshot-slot" id="demo-kahoot">
-            <figcaption>
-              <strong>Upload the spreadsheet to Kahoot</strong>
-              <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Kahoot upload screenshot">Expand</button>
-            </figcaption>
-            <div class="demo-preview">
+          <figure class="media-demo screenshot-slot" id="demo-kahoot" aria-label="Upload the spreadsheet to Kahoot">
+            <button class="media-trigger" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Kahoot upload screenshot">
               <img src="assets/kahoot-spreadsheet-upload.png" width="954" height="799" alt="In the Kahoot editor, select Add, then Import, then Import spreadsheet." loading="lazy">
-            </div>
+            </button>
           </figure>
           <p class="slide-source"><a href="https://support.kahoot.com/hc/en-us/articles/115002812547-How-to-import-questions-from-a-spreadsheet-to-your-kahoot">Kahoot spreadsheet import guide</a></p>
         </div>
@@ -590,7 +590,7 @@
           <p class="keystrokes">Type <kbd>@</kbd> followed by <kbd>P</kbd><kbd>E</kbd><kbd>P</kbd>. Select <strong>PEP Teaching Tools</strong> and ask it to build a self-study site.</p>
           <p class="manual-only">Watch how to <a href="#install-a-skill">install the plugin</a> and <a href="#invoke-a-skill">select it in a chat</a>. Attach your worksheet, quiz, or recording and say what you want students to practise.</p>
           <blockquote class="demo-prompt manual-only">
-            <p>Use <span class="plugin-mention"><img src="assets/pep-teaching-tools.svg" width="20" height="20" alt=""> PEP Teaching Tools</span> to turn this worksheet into a self-study site. Let students check their answers after they finish.</p>
+            <p>Use <span class="plugin-mention"><span aria-hidden="true">✏️</span> PEP Teaching Tools</span> to turn this worksheet into a self-study site. Let students check their answers after they finish.</p>
             <span class="demo-prompt-chrome" aria-hidden="true">
               <span class="demo-prompt-attachment">+</span>
               <span class="demo-prompt-send">↑</span>
@@ -659,14 +659,10 @@
         <h2 id="tesol-student-response-title" tabindex="-1">Site traffic before the final exam</h2>
         <div class="slide-content">
           <p>The five sites shown in the chart recorded <strong>about 95,000 web requests</strong> in the 30 days leading up to the final exam.</p>
-          <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-traffic-stats">
-            <figcaption>
-              <strong>Web requests by site</strong>
-              <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand traffic chart">Expand</button>
-            </figcaption>
-            <div class="demo-preview">
+          <figure class="media-demo screenshot-slot" id="demo-tesol-traffic-stats" aria-label="Web requests by site">
+            <button class="media-trigger" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand traffic chart">
               <img src="assets/traffic-stats.png" width="1015" height="664" alt="Cloudflare web requests by site. The 010 supplemental materials recorded 76,370 requests and the 010 vocabulary review recorded 16,750." loading="lazy">
-            </div>
+            </button>
           </figure>
         </div>
       </article>
@@ -1064,10 +1060,10 @@
       const slot = trigger.closest('.screenshot-slot');
       const expandButton = slot.querySelector('[data-expand-demo]');
       expandButton.focus({ preventScroll: true });
-      demoTitle.textContent = slot.querySelector('figcaption strong').textContent;
-      const preview = slot.querySelector('.demo-preview');
-      const videoTemplate = preview.querySelector('template');
-      demoBody.replaceChildren((videoTemplate?.content ?? preview).cloneNode(true));
+      demoTitle.textContent = slot.getAttribute('aria-label') ?? slot.querySelector('figcaption strong').textContent;
+      const content = slot.querySelector('template')?.content ??
+        slot.querySelector('.demo-preview, .media-trigger img');
+      demoBody.replaceChildren(content.cloneNode(true));
       demoDialog.showModal();
       demoBody.querySelector('video')?.play().catch(() => {});
     });
