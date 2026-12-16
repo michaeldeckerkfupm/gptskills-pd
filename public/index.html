@@ -235,6 +235,7 @@
     .video-trigger:hover .video-play { color: white; background: var(--accent); }
     .video-play svg { width: 40%; height: 40%; margin-inline-start: 8%; fill: currentColor; }
     #demo-tesol-traffic-stats img { max-height: 55vh; }
+    #demo-build-output img { max-height: 44vh; }
     #demo-install img, #demo-invoke img, #demo-kahoot img { max-height: 34vh; }
     .demo-dialog-body video { max-height: calc(100dvh - 8rem); }
     #tesol-features .demo-grid:not(:has(img, video)),
@@ -449,47 +450,54 @@
         <h2 id="efl-item-writer-title" tabindex="-1">What the EFL Item Writer does</h2>
         <div class="slide-content">
           <ul>
-            <li>Plans test coverage by target, source, and difficulty.</li>
+            <li>Plans which skills, units, and language points to test and how many questions each gets.</li>
             <li>Writes vocabulary and grammar gap-fills, reading and listening questions, and speaking and writing prompts.</li>
-            <li>Checks keys, distractors, level, source support, and cultural appropriateness (PARSNIP).</li>
-            <li>Reviews whole sets for coverage, repetition, and answer patterns. Helps build parallel versions.</li>
-            <li>Creates classroom practice and Kahoot question sets.</li>
+            <li>Checks each answer against the source and looks for choices that could also be correct.</li>
+            <li>Checks language level, clues that give away answers, and cultural appropriateness (PARSNIP).</li>
+            <li>Reviews whole sets for gaps, repeated questions, and predictable answer patterns.</li>
+            <li>Builds parallel versions and prepares classroom practice and Kahoot spreadsheets.</li>
           </ul>
           <p><a href="#invoke-a-skill">See how to use the plugin</a></p>
+        </div>
+      </article>
+      <article class="slide" id="bad-distractors" aria-labelledby="bad-distractors-title" hidden>
+        <h2 id="bad-distractors-title" tabindex="-1">What makes a bad distractor?</h2>
+        <div class="slide-content">
+          <p>A distractor is a wrong answer choice. It should sound possible until the student checks the text or uses the language being tested.</p>
+          <ul>
+            <li>It’s easy to rule out without reading.</li>
+            <li>It could also be correct, or it means the same thing as the key.</li>
+            <li>Its grammar, length, or wording gives the answer away.</li>
+          </ul>
+          <p class="manual-only">If the key is “when the counter ran out of food,” “when there was no food left” gives the item two correct answers. “When the café got busy” is plausible, but the passage gives a different reason.</p>
+        </div>
+      </article>
+      <article class="slide" id="item-writing-quality" aria-labelledby="item-writing-quality-title" hidden>
+        <h2 id="item-writing-quality-title" tabindex="-1">What the skill adds to a basic ChatGPT prompt</h2>
+        <div class="slide-content">
+          <p>A basic prompt asks for questions and a key. EFL Item Writer also follows a repeatable set of checks.</p>
+          <ul>
+            <li>Find evidence in the source for each answer.</li>
+            <li>Check that each wrong choice is plausible and clearly wrong.</li>
+            <li>Read across the set for repeated targets, unintended clues, and uneven difficulty.</li>
+          </ul>
         </div>
       </article>
       <article class="slide" id="build-a-question-set" aria-labelledby="build-a-question-set-title" hidden>
         <h2 id="build-a-question-set-title" tabindex="-1">Build a question set</h2>
         <div class="slide-content">
           <blockquote class="demo-prompt">
-            <p>Use <span class="plugin-mention"><span aria-hidden="true">✏️</span> PEP Teaching Tools</span> to run EFL Item Writer and write a 120-word B1 reading text aligned with the grammar, vocabulary, and theme in the supplied <em>Life Intermediate</em> unit. Write comprehension questions and an answer key.</p>
+            <p>Use <span class="plugin-mention"><span aria-hidden="true">✏️</span> PEP Teaching Tools</span> to run EFL Item Writer and write a 120-word B1 reading text aligned with the grammar, vocabulary, and theme in <em>Life Intermediate</em> Unit 5. Write 10 TOEFL-style comprehension checking questions and an answer key.</p>
             <span class="demo-prompt-chrome" aria-hidden="true">
               <span class="demo-prompt-attachment">+</span>
               <span class="demo-prompt-send">↑</span>
             </span>
           </blockquote>
-          <div class="demo-grid">
-            <figure class="demo-slot screenshot-slot" id="demo-build">
-              <figcaption>
-                <strong>Drafting prompt</strong>
-                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Drafting prompt">Expand</button>
-              </figcaption>
-              <div class="demo-preview">
-                <!-- Add the captured image or video here. -->
-                <p class="demo-capture-note">Capture the reading and question-writing prompt with the supplied unit materials.</p>
-              </div>
-            </figure>
-            <figure class="demo-slot screenshot-slot" id="demo-build-output">
-              <figcaption>
-                <strong>Draft output</strong>
-                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Draft output">Expand</button>
-              </figcaption>
-              <div class="demo-preview">
-                <!-- Add the captured image or video here. -->
-                <p class="demo-capture-note">Capture the B1 passage, comprehension questions, and answer key.</p>
-              </div>
-            </figure>
-          </div>
+          <figure class="media-demo screenshot-slot" id="demo-build-output" aria-label="Sample reading and questions">
+            <button class="media-trigger" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand sample reading and questions">
+              <img src="assets/build-a-question-set.png" width="1394" height="1402" alt="Part of the sample reading about a college lunch counter, followed by the first three multiple-choice questions." loading="lazy">
+            </button>
+          </figure>
         </div>
       </article>
       <article class="slide" id="validate-a-question-set" aria-labelledby="validate-a-question-set-title" hidden>
@@ -553,7 +561,7 @@
         </div>
       </article>
       <article class="slide" id="cove-shortcut" aria-labelledby="cove-shortcut-title" hidden>
-        <h2 id="cove-shortcut-title" tabindex="-1">Simplified CoVE</h2>
+        <h2 id="cove-shortcut-title" tabindex="-1">Simplified CoVe</h2>
         <div class="slide-content">
           <p>Use <strong>EFL Item Writer</strong> for a simplified version of CoVe. The skill’s built-in assessment criteria take the place of the verification questions the chat would generate.</p>
           <p>In a fresh chat, share the draft and source material. Type <kbd>@</kbd> followed by <kbd>P</kbd><kbd>E</kbd><kbd>P</kbd>, select <strong>PEP Teaching Tools</strong>, and use this prompt.</p>
@@ -569,8 +577,14 @@
       <article class="slide" id="kahoot-maker" aria-labelledby="kahoot-maker-title" hidden>
         <h2 id="kahoot-maker-title" tabindex="-1">Bonus: Kahoot Maker</h2>
         <div class="slide-content">
-          <p>Use final-exam practice questions to fill the Kahoot spreadsheet template. Import the <code>.xlsx</code> in the Kahoot creator via <strong>Add → Import → Import spreadsheet</strong>.</p>
-          <p class="manual-only">Attach your practice questions and ask PEP Teaching Tools to use EFL Item Writer to put them into the Kahoot spreadsheet template.</p>
+          <blockquote class="demo-prompt">
+            <p>Use <span class="plugin-mention"><span aria-hidden="true">✏️</span> PEP Teaching Tools</span> to run EFL Item Writer and turn my attached list of final-exam practice questions into a Kahoot. Use my answer key and export the questions in the Kahoot spreadsheet template as an <code>.xlsx</code> file.</p>
+            <span class="demo-prompt-chrome" aria-hidden="true">
+              <span class="demo-prompt-attachment">+</span>
+              <span class="demo-prompt-send">↑</span>
+            </span>
+          </blockquote>
+          <p>In Kahoot, choose <strong>Add → Import → Import spreadsheet</strong> and upload the file.</p>
           <figure class="media-demo screenshot-slot" id="demo-kahoot" aria-label="Upload the spreadsheet to Kahoot">
             <button class="media-trigger" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Kahoot upload screenshot">
               <img src="assets/kahoot-spreadsheet-upload.png" width="954" height="799" alt="In the Kahoot editor, select Add, then Import, then Import spreadsheet." loading="lazy">
@@ -855,7 +869,7 @@
             <section class="panel hosting-workflow" aria-labelledby="tesol-cloudflare-flow">
               <h3 class="demo-heading" id="tesol-cloudflare-flow"><a href="#tesol-github-setup">GitHub and Cloudflare</a></h3>
               <p class="hosting-flow">GitHub → Cloudflare → Live site</p>
-              <p>More setup up front. Cloudflare can publish updates automatically when you save changes to GitHub.</p>
+              <p>More setup up front. For a simple site, ongoing updates are usually free within Cloudflare’s free-plan limits.</p>
             </section>
           </div>
           <p class="slide-source"><a href="https://docs.netlify.com/deploy/deploy-types/production-deploy/">Netlify deploys</a> · <a href="https://developers.cloudflare.com/workers/ci-cd/builds/limits-and-pricing/">Cloudflare build limits</a></p>
