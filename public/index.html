@@ -162,6 +162,16 @@
     .skill-mention svg {
       width: 1em; height: 1em; vertical-align: -.14em; fill: none; stroke: currentColor;
     }
+    .tesol-capture .demo-preview { min-height: 5.75rem; }
+    .tesol-capture:not(:has(.demo-preview img, .demo-preview video)) [data-expand-demo] { display: none; }
+    .demo-prompt-context {
+      display: block; width: min(86%, 34rem); height: 1.65rem; margin-bottom: .8rem;
+      background: linear-gradient(#c4c9c8, #c4c9c8) left top / 100% .45rem no-repeat,
+                  linear-gradient(#c4c9c8, #c4c9c8) left bottom / 67% .45rem no-repeat;
+      filter: blur(2px);
+    }
+    .hosting-workflow { display: grid; align-content: start; gap: .6rem; padding: 16px 20px; }
+    .hosting-flow { font-weight: 600; }
     .keystrokes { margin-block: .2em; }
     .keystrokes kbd {
       display: inline-block; padding: .15em .45em; border: 1px solid var(--border); border-radius: 5px;
@@ -509,7 +519,345 @@
       </article>
       <article class="slide" data-section-start id="tesol-self-study" aria-labelledby="tesol-title" hidden>
         <h2 id="tesol-title" tabindex="-1">Build a TESOL Self-Study Site</h2>
-        <!-- Add the presentation content and interactive demos here. -->
+        <div class="slide-content">
+          <p><a href="downloads/build-a-tesol-self-study-site.zip" download>Download the skill ZIP</a></p>
+        </div>
+      </article>
+      <article class="slide" id="tesol-convert-materials" aria-labelledby="tesol-convert-materials-title" hidden>
+        <h2 id="tesol-convert-materials-title" tabindex="-1">What the website builder does</h2>
+        <div class="slide-content">
+          <p>Turns worksheets, scans, quizzes, audio, and video into interactive self-study. Checks extracted text, keys, and media against the originals.</p>
+          <p>Builds single activities, practice test collections, vocabulary reviews, and unit-based courses.</p>
+          <div class="demo-grid">
+            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-practice-original">
+              <figcaption>
+                <strong>Original practice test</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Original practice test">Expand</button>
+              </figcaption>
+              <div class="demo-preview">
+                <!-- Add the screenshot here. -->
+              </div>
+            </figure>
+            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-practice-website">
+              <figcaption>
+                <strong>Practice test website</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Practice test website">Expand</button>
+              </figcaption>
+              <div class="demo-preview">
+                <!-- Add the screenshot here. -->
+              </div>
+            </figure>
+          </div>
+        </div>
+      </article>
+      <article class="slide" id="tesol-add-interactions" aria-labelledby="tesol-add-interactions-title" hidden>
+        <h2 id="tesol-add-interactions-title" tabindex="-1">Add interactions</h2>
+        <div class="slide-content">
+          <p>Adds reading views, audio players, timers, flashcards, and answer feedback as needed.</p>
+          <div class="demo-grid">
+            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-reading-view">
+              <figcaption>
+                <strong>Reading view</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Reading view">Expand</button>
+              </figcaption>
+              <div class="demo-preview">
+                <!-- Add the screenshot here. -->
+              </div>
+            </figure>
+            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-audio-player">
+              <figcaption>
+                <strong>Audio player</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Audio player">Expand</button>
+              </figcaption>
+              <div class="demo-preview">
+                <!-- Add the screenshot here. -->
+              </div>
+            </figure>
+            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-flashcard-animation">
+              <figcaption>
+                <strong>Flashcard animation</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Flashcard animation">Expand</button>
+              </figcaption>
+              <div class="demo-preview">
+                <!-- Add a thumbnail image and a template containing a video with controls. -->
+              </div>
+            </figure>
+          </div>
+        </div>
+      </article>
+      <article class="slide" id="tesol-course-templates" aria-labelledby="tesol-course-templates-title" hidden>
+        <h2 id="tesol-course-templates-title" tabindex="-1">Match the course template</h2>
+        <div class="slide-content">
+          <p>Applies the 010, 020, or 021 theme, with a consistent header, responsive layout, and KFUPM branding.</p>
+          <div class="demo-grid">
+            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-010-theme">
+              <figcaption>
+                <strong>010 template</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand 010 template">Expand</button>
+              </figcaption>
+              <div class="demo-preview">
+                <!-- Add the screenshot here. -->
+              </div>
+            </figure>
+            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-020-theme">
+              <figcaption>
+                <strong>020 template</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand 020 template">Expand</button>
+              </figcaption>
+              <div class="demo-preview">
+                <!-- Add the screenshot here. -->
+              </div>
+            </figure>
+            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-021-theme">
+              <figcaption>
+                <strong>021 template</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand 021 template">Expand</button>
+              </figcaption>
+              <div class="demo-preview">
+                <!-- Add the screenshot here. -->
+              </div>
+            </figure>
+          </div>
+        </div>
+      </article>
+      <article class="slide" id="tesol-learner-copy" aria-labelledby="tesol-learner-copy-title" hidden>
+        <h2 id="tesol-learner-copy-title" tabindex="-1">Keep the copy students need</h2>
+        <div class="slide-content">
+          <p>Removes decorative and promotional copy. Keeps task directions, navigation, and feedback.</p>
+          <div class="demo-grid">
+            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-decorative-copy">
+              <figcaption>
+                <strong>With decorative copy</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand example with decorative copy">Expand</button>
+              </figcaption>
+              <div class="demo-preview">
+                <!-- Add the screenshot here. -->
+              </div>
+            </figure>
+            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-concise-copy">
+              <figcaption>
+                <strong>With task directions and navigation</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand example with task directions and navigation">Expand</button>
+              </figcaption>
+              <div class="demo-preview">
+                <!-- Add the screenshot here. -->
+              </div>
+            </figure>
+          </div>
+        </div>
+      </article>
+      <article class="slide" id="tesol-convert-activity" aria-labelledby="tesol-convert-activity-title" hidden>
+        <h2 id="tesol-convert-activity-title" tabindex="-1">How to convert an activity</h2>
+        <div class="slide-content">
+          <p>Attach the original activity and answer key. Type <kbd>@</kbd> and select <strong>Build a TESOL Self-Study Site</strong>.</p>
+          <blockquote class="demo-prompt">
+            <p>Using <span class="skill-mention"><svg aria-hidden="true" focusable="false"><use href="#skill-icon"></use></svg>&nbsp;Build a TESOL Self-Study Site</span>, turn this ENGL 020 practice test into a self-study website. Keep the questions and answer choices in the original order and check the key against the source.</p>
+            <span class="demo-prompt-chrome" aria-hidden="true">
+              <span class="demo-prompt-attachment">+</span>
+              <span class="demo-prompt-send">↑</span>
+            </span>
+          </blockquote>
+          <div class="demo-grid">
+            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-020-original">
+              <figcaption>
+                <strong>Dan’s original ENGL 020 practice test</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Dan’s original ENGL 020 practice test">Expand</button>
+              </figcaption>
+              <div class="demo-preview">
+                <!-- Add the screenshot here. -->
+              </div>
+            </figure>
+            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-020-initial-prompt">
+              <figcaption>
+                <strong>Original build prompt</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Original build prompt">Expand</button>
+              </figcaption>
+              <div class="demo-preview">
+                <!-- Add the screenshot here. -->
+              </div>
+            </figure>
+          </div>
+        </div>
+      </article>
+      <article class="slide" id="tesol-refine-activity" aria-labelledby="tesol-refine-activity-title" hidden>
+        <h2 id="tesol-refine-activity-title" tabindex="-1">Revise and check the site</h2>
+        <div class="slide-content">
+          <blockquote class="demo-prompt">
+            <span class="demo-prompt-context" aria-hidden="true"></span>
+            <p>Add Test Mode, with all answers shown after submission, and Flashcard Mode, with one question at a time.</p>
+            <span class="demo-prompt-chrome" aria-hidden="true">
+              <span class="demo-prompt-attachment">+</span>
+              <span class="demo-prompt-send">↑</span>
+            </span>
+          </blockquote>
+          <div class="demo-grid">
+            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-020-follow-up">
+              <figcaption>
+                <strong>Follow-up commands</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Follow-up commands">Expand</button>
+              </figcaption>
+              <div class="demo-preview">
+                <!-- Add the screenshot here. -->
+              </div>
+            </figure>
+            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-020-final-product">
+              <figcaption>
+                <strong>Finished practice site</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Finished practice site">Expand</button>
+              </figcaption>
+              <div class="demo-preview">
+                <!-- Add the screenshot here. -->
+              </div>
+            </figure>
+          </div>
+          <p class="slide-source"><a href="https://020-final-exam-practice-test.kfupm-pep.workers.dev/">Open the ENGL 020 practice site</a> · <a href="https://github.com/michaeldeckerkfupm/020-final-exam-practice-test">View the GitHub repository</a></p>
+        </div>
+      </article>
+      <article class="slide" id="tesol-hosting" aria-labelledby="tesol-hosting-title" hidden>
+        <h2 id="tesol-hosting-title" tabindex="-1">Getting your website on the internet</h2>
+        <div class="slide-content">
+          <div class="demo-grid hosting-workflows">
+            <section class="panel hosting-workflow" aria-labelledby="tesol-netlify-flow">
+              <h3 class="demo-heading" id="tesol-netlify-flow">Netlify</h3>
+              <p class="hosting-flow">ZIP → Netlify Drop → Live site</p>
+              <p>Quick setup. Upload a fresh copy for each update. Production deploys can use up free-plan credits.</p>
+            </section>
+            <section class="panel hosting-workflow" aria-labelledby="tesol-cloudflare-flow">
+              <h3 class="demo-heading" id="tesol-cloudflare-flow">GitHub and Cloudflare</h3>
+              <p class="hosting-flow">GitHub → Cloudflare → Live site</p>
+              <p>More setup. Commits to the production branch can deploy automatically. Static hosting is free within Cloudflare’s build limits. Workers can add features such as AI.</p>
+            </section>
+          </div>
+          <p class="slide-source"><a href="https://docs.netlify.com/deploy/deploy-types/production-deploy/">Netlify deploys</a> · <a href="https://developers.cloudflare.com/workers/ci-cd/builds/limits-and-pricing/">Cloudflare build limits</a></p>
+        </div>
+      </article>
+      <article class="slide" id="tesol-netlify-package" aria-labelledby="tesol-netlify-package-title" hidden>
+        <h2 id="tesol-netlify-package-title" tabindex="-1">Package for Netlify</h2>
+        <div class="slide-content">
+          <p>Sign in to Netlify. Add this line to the end of your build prompt.</p>
+          <blockquote class="demo-prompt">
+            <span class="demo-prompt-context" aria-hidden="true"></span>
+            <p>Package for Netlify.</p>
+            <span class="demo-prompt-chrome" aria-hidden="true">
+              <span class="demo-prompt-attachment">+</span>
+              <span class="demo-prompt-send">↑</span>
+            </span>
+          </blockquote>
+        </div>
+      </article>
+      <article class="slide" id="tesol-netlify-publish" aria-labelledby="tesol-netlify-publish-title" hidden>
+        <h2 id="tesol-netlify-publish-title" tabindex="-1">Publish on Netlify</h2>
+        <div class="slide-content">
+          <ol>
+            <li>Download the ZIP. Drop the ZIP or extracted folder containing <code>index.html</code> into <a href="https://app.netlify.com/drop">Netlify Drop</a>.</li>
+            <li>In Project Overview, customize the project name. Use <code>gptskills-demo</code> if available.</li>
+            <li>Open the Netlify link in a private browser window to verify that students can access it.</li>
+          </ol>
+          <div class="demo-grid">
+            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-netlify-drop">
+              <figcaption>
+                <strong>Netlify Drop screen recording</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Netlify Drop screen recording">Expand</button>
+              </figcaption>
+              <div class="demo-preview">
+                <!-- Add a thumbnail image and a template containing a video with controls. -->
+              </div>
+            </figure>
+            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-netlify-settings">
+              <figcaption>
+                <strong>Netlify project name and link</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Netlify project name and link">Expand</button>
+              </figcaption>
+              <div class="demo-preview">
+                <!-- Add the screenshot here. -->
+              </div>
+            </figure>
+          </div>
+        </div>
+      </article>
+      <article class="slide" id="tesol-github-setup" aria-labelledby="tesol-github-setup-title" hidden>
+        <h2 id="tesol-github-setup-title" tabindex="-1">Set up GitHub and Cloudflare</h2>
+        <div class="slide-content">
+          <ol>
+            <li>Create GitHub and Cloudflare accounts. Create a GitHub repository with <code>main</code> as its default branch.</li>
+            <li>In ChatGPT, open <strong>Plugins</strong> and connect GitHub and Cloudflare.</li>
+            <li>Ask ChatGPT to put the site files on <code>main</code>. Give it the repository URL.</li>
+          </ol>
+          <div class="demo-grid">
+            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-demo-repository">
+              <figcaption>
+                <strong>Demo GitHub repository</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Demo GitHub repository">Expand</button>
+              </figcaption>
+              <div class="demo-preview">
+                <!-- Add the screenshot here. -->
+              </div>
+            </figure>
+            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-github-plugin">
+              <figcaption>
+                <strong>GitHub plugin</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand GitHub plugin">Expand</button>
+              </figcaption>
+              <div class="demo-preview">
+                <!-- Add the screenshot here. -->
+              </div>
+            </figure>
+            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-cloudflare-plugin">
+              <figcaption>
+                <strong>Cloudflare plugin</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Cloudflare plugin">Expand</button>
+              </figcaption>
+              <div class="demo-preview">
+                <!-- Add the screenshot here. -->
+              </div>
+            </figure>
+          </div>
+        </div>
+      </article>
+      <article class="slide" id="tesol-cloudflare-publish" aria-labelledby="tesol-cloudflare-publish-title" hidden>
+        <h2 id="tesol-cloudflare-publish-title" tabindex="-1">Connect the repository to Cloudflare</h2>
+        <div class="slide-content">
+          <ol>
+            <li>For Workers, go to <strong>Workers &amp; Pages → Create application → Import an existing Git repository</strong>.</li>
+            <li>For Pages, choose <strong>Continue to Pages</strong> on the creation screen, then import the repository.</li>
+            <li>Authorize GitHub, select the repository and <code>main</code>, and use the publish folder from your package. Deploy and open the URL Cloudflare gives you.</li>
+          </ol>
+          <div class="demo-grid">
+            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-cloudflare-creation">
+              <figcaption>
+                <strong>Cloudflare setup screen recording</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Cloudflare setup screen recording">Expand</button>
+              </figcaption>
+              <div class="demo-preview">
+                <!-- Add a thumbnail image and a template containing a video with controls. -->
+              </div>
+            </figure>
+          </div>
+          <p class="slide-source"><a href="https://developers.cloudflare.com/workers/get-started/dashboard/">Workers setup</a> · <a href="https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/">Pages setup</a></p>
+        </div>
+      </article>
+      <article class="slide" id="tesol-publish-updates" aria-labelledby="tesol-publish-updates-title" hidden>
+        <h2 id="tesol-publish-updates-title" tabindex="-1">Publish updates from ChatGPT</h2>
+        <div class="slide-content">
+          <p>Give ChatGPT the repository link and Cloudflare URL. To publish an edit, append the commit instruction to your change request.</p>
+          <blockquote class="demo-prompt">
+            <p>Upload this site to my GitHub repository [repository URL]. It deploys to [Cloudflare URL].</p>
+            <span class="demo-prompt-chrome" aria-hidden="true">
+              <span class="demo-prompt-attachment">+</span>
+              <span class="demo-prompt-send">↑</span>
+            </span>
+          </blockquote>
+          <blockquote class="demo-prompt">
+            <span class="demo-prompt-context" aria-hidden="true"></span>
+            <p>Then, commit to main.</p>
+            <span class="demo-prompt-chrome" aria-hidden="true">
+              <span class="demo-prompt-attachment">+</span>
+              <span class="demo-prompt-send">↑</span>
+            </span>
+          </blockquote>
+          <p>Check the Cloudflare deployment, then open the live site to confirm the change.</p>
+          <p class="slide-source"><a href="https://github.com/michaeldeckerkfupm/gptskills-pd">This presentation’s GitHub repository</a> · <a href="https://gptskills-pd.kfupm-pep.workers.dev/">This presentation on Cloudflare</a></p>
+        </div>
       </article>
       <nav class="manual-bottom" id="manual-bottom" aria-label="Manual navigation" hidden>
         <a class="control primary" id="manual-continue" href="#home">Back to home</a>
@@ -590,7 +938,9 @@
       const expandButton = slot.querySelector('[data-expand-demo]');
       expandButton.focus({ preventScroll: true });
       demoTitle.textContent = slot.querySelector('figcaption strong').textContent;
-      demoBody.replaceChildren(slot.querySelector('.demo-preview').cloneNode(true));
+      const preview = slot.querySelector('.demo-preview');
+      const video = preview.querySelector('template');
+      demoBody.replaceChildren((video?.content ?? preview).cloneNode(true));
       demoDialog.showModal();
     });
     qrDialog.addEventListener('close', () => {
