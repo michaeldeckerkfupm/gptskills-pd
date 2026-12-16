@@ -141,6 +141,23 @@
     }
     .manual-view .feature-group .slide { padding-block: 14px; }
     .manual-view .feature-group h3 { font-size: clamp(1.2rem, 2.4vw, 1.5rem); }
+    .slide-content .website-list {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+      gap: 12px; list-style: none; padding: 0;
+    }
+    .website-list > li + li { margin: 0; }
+    .website-card {
+      display: grid; grid-template-rows: 1fr auto auto; gap: 10px; height: 100%;
+      margin: 0; padding: 14px; text-align: center; font-size: 1rem;
+    }
+    .website-card figcaption { display: grid; place-items: start center; }
+    .website-qr { text-align: center; overflow-wrap: anywhere; }
+    .website-card .website-qr img {
+      display: block; width: min(100%, 8rem); height: auto; margin: 0 auto 8px;
+    }
+    .website-card .control { justify-self: center; }
+    .demo-dialog:has(.website-qr) { width: min(30rem, calc(100% - 32px)); }
+    .demo-dialog .website-qr img { width: min(100%, 21rem); margin: 0 auto 12px; }
     .walkthrough-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     @media (max-width: 670px) {
       .walkthrough-grid { grid-template-columns: 1fr; }
@@ -543,6 +560,78 @@
           <p><a href="downloads/build-a-tesol-self-study-site.zip" download>Download the skill ZIP</a></p>
         </div>
       </article>
+      <article class="slide" id="tesol-websites" aria-labelledby="tesol-websites-title" hidden>
+        <h2 id="tesol-websites-title" tabindex="-1">Websites Built Using This Tool</h2>
+        <div class="slide-content">
+          <ul class="website-list" role="list">
+            <li>
+              <figure class="panel website-card screenshot-slot">
+                <figcaption><strong>ENGL 010 Supplemental Materials</strong></figcaption>
+                <div class="demo-preview website-qr">
+                  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACAElEQVR4nO2ZMY7cMAxFH1cCtpRvkKPQNxvkZvJR9gZ0GUDGT0HPdpldJMVYyLCzf6Ev+fOTok08iuPtIQwv/IXPjpuZ2Xos22FmywYbu5lZvQi/r/AiKQAH9HEDKi7pKvy+xHer+dQEW91vgNl6GX7fwktQ99UWp/18xvr/ih/LpkCxAeMJ6/8djqQiKRyg9RIMvITn+/Fsft/BDzNbKOHl4wb+HsBmZlfh9zD0GeEKaBqtl/u7y59/6qcPHBh4kUbro/WJ+I/WaR184OAlHJD6LPqvMPZbeo5i+7WgoO7rVfg9DEklXOqSaF13/6FNcf5Iogm8qCu8hJcAfLQp/DP1r3LugkwB8BLMxD8owYASKADSgqbgD05TiXQezypcNA1/SWfPEHDXD/Ocf5awTF6aFEh9tHnq15m2Zy6MpvwWE+UvTVJPzWcKax790/rIC+PZvPXcziz8Bz5O8z+VnxV5Fv1k80aT4rSd01En4T8gS3BRl7IXnal+lXCFKzzbnuQ/V/3KEpD5C57t0Cz6AfLyMrIRjc8rzBz8z/lD6+lCwD0Xrs//Dc7529hXIMvuYXYszDL/zKitVzZbGLsNnH0dl+L3h8iGoYQPsv/kvMvMkb8VoImdIo4fOiqHUQLlFPHZ/L6D5/ytspXY3tVH64etle0q/B6Fvf7fvfD/GP8N/brgUwG1EqMAAAAASUVORK5CYII=" width="246" height="246" alt="QR code for ENGL 010 Supplemental Materials">
+                  <p><a href="https://010-supplements.kfupm-pep.workers.dev/">010-supplements.kfupm-pep.workers.dev</a></p>
+                </div>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Enlarge QR code for ENGL 010 Supplemental Materials">Enlarge QR code</button>
+              </figure>
+            </li>
+            <li>
+              <figure class="panel website-card screenshot-slot">
+                <figcaption><strong>ENGL 010 Final Exam Vocabulary Flashcards</strong></figcaption>
+                <div class="demo-preview website-qr">
+                  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQ4AAAEOAQAAAABQysQIAAACOElEQVR4nO2aQW4jMQwES5GBHOkf5CmanwX+mfIU/4BzDECj90BNstjLLuAgWQIe6GB7+sAG1WRTchN/eW5Pf0PAA/KAPCCttda2W9va+Q2At9O+nfbWWjt9dyz3Q5DUJfmI/G7qPrrTfeSr+J/C/VfI3k5wMgXour2/XIIBtLZ9fyxfCdm3Lt1e5vP1tZ2JH43layB2SflgFzmnH43lDsinjrCJzdRR2FRVHSGlaxjd/1gARRnlg0lOMGB0zY/fKzLqDowwYbNrhs0AOTCqMtIMU9cEgoHNJS7NqoycOHKEzTBJs2vKq+qoHxnpmtLMzbbqXj1GCXm7te12hn1rZ+S08xv7K3v7gVjuhWStm2ETCFN3dMiqro7kBGlNZzajo9vOgrsOScEyCQFdypoAdJVlZLP7kJMLRq5ettalqetS5ih1hE05VXV0SAlTHNkJ1iYsycgJE4xsTGGSjy7V9d6pnVUHbLnWTFbRXRcgLf8DkHXPFruSjA4ii5RJTnfq9qPfEjSCEYxkVLcfpTvtElncbJKFzivq6Ak4QdflvW1hM/bt+brJ6Zrv5++P5X7IMU04kSYhP2iNsUV3XUpGxwKUjMr2oy7B8nVpfrCZb4syyqf7Z77So1K2HwEfk3j3IR+f5/k1Ga0zVbIH6ePkoWaOnmDdTaxTuz3vktqttX4te3/k5CQeaXtsHjW8bK1LRseEDiOHvrrz0brjyxHJl/+hco6AjD9MkaTWh4o5ao9/aDwgD8jdkF+wKokKadRgQwAAAABJRU5ErkJggg==" width="270" height="270" alt="QR code for ENGL 010 Final Exam Vocabulary Flashcards">
+                  <p><a href="https://kfupm-pep-010-final-exam-vocab-review.kfupm-pep.workers.dev/">kfupm-pep-010-final-exam-vocab-review.kfupm-pep.workers.dev</a></p>
+                </div>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Enlarge QR code for ENGL 010 Final Exam Vocabulary Flashcards">Enlarge QR code</button>
+              </figure>
+            </li>
+            <li>
+              <figure class="panel website-card screenshot-slot">
+                <figcaption><strong>ENGL 020 Final Exam Practice Test</strong></figcaption>
+                <div class="demo-preview website-qr">
+                  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAAB70lEQVR4nO2ZTW4bMQxGnyoDXtI36FFooAfL1eSj9AAB6GUAGl8X1MRdFG4WQTpCLczCFhfzLPHjn5t4tG7fHprhaX/aV7YjlQIck6QeYEMB0KX813wf4e+Swns9kgKF1/7u+b8BXNsB3k6X2wm4YOMArZ13w/dgHd4/HXX5kdxOcXh9+br3fx7/W6PD8bXlwb/u/Z9iN+X8egGOQYI0dsP3F/uttXbiGM71BRw4cGmt7YXv4dK2ukbXAFfcN3cff6iYn5B4Bf80KTxtrBA/kYQNbPQAu+evxBfiv5+81Eu565x/D09TD9eWfIG0sYr/a6sc+hY50wbr8JfnpwlcGmnChrQMv8Lr6eGKqeLSwiL8lIRLvDnTsa/Cj2krmEcPku0uFuFPG12jh3eNxAGFY0vU/7N/SRxT2sDUw9/daQl+hUsjQVO2I/GuZfIXJgXlQrBFnnXqh65RxUPi1blTEl6Ev067LiJNU8uxzPwhTfPwNern1HWswt81qn+caTcAFoqfW/+lHnOnl6gX4Qeq7Z36tZnLVuGv+dvsfMPBu1SmNfiDqnZm5QnAIvHnbm/tnNeWpgOOjbfv2hffn9d9/tZfT12XhgNcz/p5zh3wfdz/KwVU5zVnEQv4z+/z/yqePeG9nd89f3v+f/e0/8f2X/D6DFsQm09OAAAAAElFTkSuQmCC" width="246" height="246" alt="QR code for ENGL 020 Final Exam Practice Test">
+                  <p><a href="https://020-final-exam-practice-test.kfupm-pep.workers.dev/">020-final-exam-practice-test.kfupm-pep.workers.dev</a></p>
+                </div>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Enlarge QR code for ENGL 020 Final Exam Practice Test">Enlarge QR code</button>
+              </figure>
+            </li>
+            <li>
+              <figure class="panel website-card screenshot-slot">
+                <figcaption><strong>ENGL 021 Final Exam Practice Test</strong></figcaption>
+                <div class="demo-preview website-qr">
+                  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAAB20lEQVR4nO2ZQarbQBBEn34bvBzfIEdpQw4WcrPxUXKAD+2loT+VRUt2Vk4IH8dNPGghVIspzXSValqLuDc+3u7C8MJfeGccqRTgDJlkAWMqAEzKf83vT/ibpHALFG6SAoXX86fn/wZwXnZwOfhyAE6MuYNlOT4Nvztjd73b6/Q1+TjE7v3b4+b/PP6XBYP9+5I7f9z8n4IPJTAmnIB9kCDNp+F3b1z9x+LXC/r4Tw3ANMEVt4ct+FuQkGM1/xxSeI7ZZf3BGVOa11dQkHgb/kMW5BBDkqyU22f9raqlyj5QOJBjdql/ledsQpBmjkkf/lU8OQReKig5dOFf669whhRc5dCFf0KOCeU5M+tzjHfhzygJS4EFia870oR/hR8FZftA1VIb/5QSL8/Z9mK10xb867SVoFW2s4TQZf0ZUrhp2vrlkqRG+cE0K7YlXid3SsJN+K8RAgfPodoIizb5/1owub1ObUcX/qZZFppr+Ado5J9bCa1n3nJU+uQHAKrn4AoY08KtT36r/htga/h3kwrqwT+otLMmTwCa+M8NX5Zjnpcc2uGMefmi5+L3W3x8t9januej/TjmY+f/K/xW/4nn1oiw6OSfAFTPzcG3XlCL/L+8/t+98P8Y/wlLVgiYcKETgQAAAABJRU5ErkJggg==" width="246" height="246" alt="QR code for ENGL 021 Final Exam Practice Test">
+                  <p><a href="https://021-final-exam-practice-test.kfupm-pep.workers.dev/">021-final-exam-practice-test.kfupm-pep.workers.dev</a></p>
+                </div>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Enlarge QR code for ENGL 021 Final Exam Practice Test">Enlarge QR code</button>
+              </figure>
+            </li>
+            <li>
+              <figure class="panel website-card screenshot-slot">
+                <figcaption><strong>ENGL 020 Integrated Materials (work in progress)</strong></figcaption>
+                <div class="demo-preview website-qr">
+                  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAAB9ElEQVR4nO2ZwYrcMBBEX6cFOcqQD5L/bMmfaT5l/6B9XGhTOcizCSHMDlnIWGT64IProHKrVCrJJm7V/uUmDE/8ic+Om5nZui8XoGxWuLCZmZWT8PsId0kBULhQxfYCTdJZ+H2Ib1agbCvbmrAvFDBbT8PvPrx2qvYFxeUh438ez82+xqVAPmb8v8ALQBUb0EoKWm4N0MAeze8efDezBX9d2dayrQUKFzM7C7+bpWu5pGgejdrfX+aj+d2Dl83M1jdb94W3Bb2+jDdn4XezJGXtVHk0qjwAFCTNJ+g/Y5/yaFkFZJWkpHkwg36QlECVJKoUjaqsYp7+D7d3dQ+gKcjaqX0W/oNwVrl6ArUnSPPwl/zXntOgZe2z6N+juXpWKZA6tY9PmIV/ViVH/6ndA1d3aRb9DOaKBg1wdZjJ/11d0bJ2BVS55Ooe8+hnSL32vK7fMQXT9D9QHKdIRVO0cZaZpf8eDOc8lF+7R5tJ/z9XrqSRHLo0j/9L77bven9Opv8xETkiHDDP/qurbEaEPtZCTNN/YJAfKSLBY6b8P06+I3Zy3Xknyj8eeBzJwQ87YpL8/9v91Zqb7QuS2NZ/Pv6ncI9Wai80BWaWtDwVvz/Xz/u3t4JD8n1fyG9h5+B3v/8MzzmuUGqf5Pxlz/93T/w/xn8Abo7UNXTvdCcAAAAASUVORK5CYII=" width="246" height="246" alt="QR code for ENGL 020 Integrated Materials (work in progress)">
+                  <p><a href="https://020-integrated-materials.kfupm-pep.workers.dev/">020-integrated-materials.kfupm-pep.workers.dev</a></p>
+                </div>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Enlarge QR code for ENGL 020 Integrated Materials (work in progress)">Enlarge QR code</button>
+              </figure>
+            </li>
+          </ul>
+        </div>
+      </article>
+      <article class="slide" id="tesol-student-response" aria-labelledby="tesol-student-response-title" hidden>
+        <h2 id="tesol-student-response-title" tabindex="-1">Strong student response</h2>
+        <div class="slide-content">
+          <p>Students and teachers accessed these sites <strong>almost 95,000 times</strong> in the 30 days leading up to the final exam.</p>
+          <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-traffic-stats">
+            <figcaption>
+              <strong>Traffic Stats</strong>
+              <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Traffic Stats">Expand</button>
+            </figcaption>
+            <div class="demo-preview">
+              <!-- Add the screenshot here. -->
+            </div>
+          </figure>
+        </div>
+      </article>
       <section class="feature-group" id="tesol-features" aria-labelledby="tesol-features-title" hidden>
         <h2 id="tesol-features-title">What it does</h2>
         <article class="slide" id="tesol-convert-materials" aria-labelledby="tesol-convert-materials-title" hidden>
@@ -640,21 +729,6 @@
                 </div>
               </figure>
             </div>
-          </div>
-        </article>
-        <article class="slide" id="tesol-student-response" aria-labelledby="tesol-student-response-title" hidden>
-          <h3 id="tesol-student-response-title" tabindex="-1">Strong student response</h3>
-          <div class="slide-content">
-            <p>Students and teachers accessed these sites <strong>almost 95,000 times</strong> in the 30 days leading up to the final exam.</p>
-            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-traffic-stats">
-              <figcaption>
-                <strong>Traffic Stats</strong>
-                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Traffic Stats">Expand</button>
-              </figcaption>
-              <div class="demo-preview">
-                <!-- Add the screenshot here. -->
-              </div>
-            </figure>
           </div>
         </article>
         <article class="slide" id="tesol-learner-copy" aria-labelledby="tesol-learner-copy-title" hidden>
