@@ -867,8 +867,8 @@
               <p>Quick setup. Upload a fresh copy for each update. Production deploys can use up free-plan credits.</p>
             </section>
             <section class="panel hosting-workflow" aria-labelledby="tesol-cloudflare-flow">
-              <h3 class="demo-heading" id="tesol-cloudflare-flow"><a href="#tesol-github-setup">GitHub and Cloudflare</a></h3>
-              <p class="hosting-flow">GitHub → Cloudflare → Live site</p>
+              <h3 class="demo-heading" id="tesol-cloudflare-flow"><a href="#tesol-github-setup">GitHub and Cloudflare Workers</a></h3>
+              <p class="hosting-flow">GitHub → Cloudflare Workers → Live site</p>
               <p>More setup up front. For a simple site, ongoing updates are usually free within Cloudflare’s free-plan limits.</p>
             </section>
           </div>
@@ -922,7 +922,7 @@
         </article>
       </section>
       <section class="slide-group" id="tesol-github-cloudflare" aria-labelledby="tesol-github-cloudflare-title" hidden>
-        <h2 id="tesol-github-cloudflare-title">GitHub and Cloudflare</h2>
+        <h2 id="tesol-github-cloudflare-title">GitHub and Cloudflare Workers</h2>
         <article class="slide" id="tesol-github-setup" aria-labelledby="tesol-github-setup-title" hidden>
           <h3 id="tesol-github-setup-title" tabindex="-1">1. Put the site on GitHub</h3>
           <div class="slide-content">
@@ -931,7 +931,7 @@
               <li>Give Codex access to the repository and ask it to save the finished site files there.</li>
             </ol>
             <p class="manual-only">A repository is where GitHub stores your site files. For an existing site, give Codex the current repository link. Give Codex permission to save changes there.</p>
-            <p class="manual-only">For a new site, choose Workers or Pages before asking Codex to save the files. For Workers, give Codex the name you’ll use in Cloudflare and ask it to include the setup file that tells Cloudflare where your website files are.</p>
+            <p class="manual-only">For a new site, tell Codex to prepare it for Cloudflare Workers. Give Codex the name you’ll use in Cloudflare and ask it to include the setup file that tells Cloudflare where your website files are.</p>
             <div class="demo-grid">
               <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-demo-repository">
                 <figcaption>
@@ -955,15 +955,12 @@
           </div>
         </article>
         <article class="slide" id="tesol-cloudflare-publish" aria-labelledby="tesol-cloudflare-publish-title" hidden>
-          <h3 id="tesol-cloudflare-publish-title" tabindex="-1">2. Connect and deploy on Cloudflare</h3>
+          <h3 id="tesol-cloudflare-publish-title" tabindex="-1">2. Publish with Cloudflare Workers</h3>
           <div class="slide-content">
-            <p>In Cloudflare, open <strong>Workers &amp; Pages → Create application</strong>. Connect GitHub, choose your site’s repository, and publish. Copy the live link.</p>
+            <p>In Cloudflare, open <strong>Workers &amp; Pages → Create application</strong>. Select <strong>GitHub</strong>, choose your site’s repository, and select <strong>Save and Deploy</strong>. Copy the live link ending in <code>workers.dev</code>.</p>
             <div class="manual-only">
-              <p>Use your current Cloudflare project if the site is already online. For a new site, allow Cloudflare to access the repository when GitHub asks. Choose the branch that should publish to your live site. In the demo, that’s <code>main</code>.</p>
-              <ul>
-                <li><strong>Workers.</strong> Select GitHub in the setup screen. Use the same Worker name you gave Codex. For a plain site, leave <strong>Build command</strong> blank and keep <code>npx wrangler deploy</code> in <strong>Deploy command</strong>.</li>
-                <li><strong>Pages.</strong> Choose the Pages setup and import your GitHub repository. For a plain site, leave <strong>Build command</strong> blank. Set <strong>Build output directory</strong> to the folder with <code>index.html</code>. Enter <code>.</code> if it’s in the top folder.</li>
-              </ul>
+              <p>If the site is already online on Workers, use its current Worker. For a new site, allow Cloudflare to access the repository when GitHub asks. Use the same Worker name you gave Codex and choose the branch that publishes to your site. In the demo, that’s <code>main</code>.</p>
+              <p>For a simple site built with HTML, CSS, and JavaScript, leave <strong>Build command</strong> blank and keep <code>npx wrangler deploy</code> in <strong>Deploy command</strong>.</p>
             </div>
             <div class="demo-grid">
               <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-cloudflare-creation">
@@ -985,7 +982,8 @@
                 </div>
               </figure>
             </div>
-            <p class="slide-source"><a href="https://developers.cloudflare.com/workers/ci-cd/builds/">Workers setup</a> · <a href="https://developers.cloudflare.com/pages/get-started/git-integration/">Pages setup</a></p>
+            <p class="slide-source"><a href="https://developers.cloudflare.com/workers/ci-cd/builds/">Workers setup</a></p>
+            <p class="manual-only">You can also use <a href="https://developers.cloudflare.com/pages/get-started/git-integration/">Cloudflare Pages</a>. Its setup is a little different, and its default URLs end in <code>pages.dev</code>.</p>
           </div>
         </article>
         <article class="slide" id="tesol-publish-updates" aria-labelledby="tesol-publish-updates-title" hidden>
