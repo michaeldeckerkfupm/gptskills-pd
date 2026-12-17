@@ -398,6 +398,93 @@
       #tesol-course-templates .theme-stack figcaption [data-expand-demo] {width:30px;height:30px;}
     }
 
+
+/* Two-mode reading and presentation layout */
+.brand {position:relative;z-index:12}
+.site-menu {z-index:15}
+.manual-jump {display:none;align-items:center;gap:8px;font-size:.9rem;font-weight:600;color:var(--muted)}
+.manual-view .manual-jump {display:flex}
+.manual-jump select {max-width:min(50vw,23rem);font:inherit;color:var(--header);border:1px solid var(--border);border-radius:8px;background:white;padding:10px}
+#slide-position {align-self:center;color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.copy-prompt {display:none}
+.manual-view .copy-prompt {display:inline-flex;font-size:.85rem;min-height:36px;margin-top:12px}
+.manual-view .demo-prompt-chrome {display:none}
+.manual-view .toolbar {z-index:10;box-shadow:0 3px 8px #18312e12; padding:10px 0}
+.manual-view .slide {padding:24px clamp(8px,3vw,38px);scroll-margin-top:90px}
+.manual-view .slide-content {font-size:clamp(1rem,1.4vw,1.15rem);line-height:1.6;max-width:100%;margin-top:14px;row-gap:14px}
+.manual-view .slide-content > p,.manual-view .slide-content > ol,.manual-view .slide-content > ul:not(.website-list),.manual-view .demo-prompt {max-width:80ch}
+.manual-view .slide:not(.section-title-slide):not(.section-body-first) {border-top:1px solid var(--border)}
+.manual-view .slide-group {margin:22px 0 12px;border:1px solid var(--border);border-radius:12px;background:#fff}
+.manual-view .slide-group > h2 {padding:22px clamp(8px,3vw,38px) 14px;background:#edf4f1;border-radius:12px 12px 0 0}
+.manual-view .slide-group .slide {padding-block:20px}
+.manual-view .section-title-slide {padding-top:18px;padding-bottom:10px}
+.manual-view #intro-content > h2 {display:none}
+.manual-view .media-trigger img,.manual-view .demo-preview img {max-height:65vh;object-fit:contain}
+.manual-view .comparison-grid .demo-preview img {max-height:60vh}
+.manual-view .website-card {font-size:.9rem}
+.manual-view .website-card .control {min-height:36px;font-size:.8rem}
+.manual-view .website-card .website-qr img {width:min(100%,6.5rem)}
+.demo-dialog-body img,.demo-dialog-body video {max-height:calc(100dvh - 8rem);object-fit:contain;margin:auto}
+#tesol-course-templates .theme-stack {width:min(100%, 650px);aspect-ratio:1.5}
+#tesol-course-templates .theme-stack .demo-preview {mask-image:linear-gradient(#000 0%,#000 50%,transparent 100%)}
+#tesol-course-templates #demo-tesol-021-theme .demo-preview {mask-image:linear-gradient(#000 0%,#000 78%,transparent 100%)}
+#tesol-course-templates .theme-stack > figure.screenshot-slot.tesol-capture {height:50%}
+#tesol-cloudflare-workflow .demo-grid {position:relative;display:block;isolation:isolate;width:min(100%,660px);aspect-ratio:1.8;margin-inline:auto}
+#tesol-cloudflare-workflow .demo-grid figure {position:absolute;left:0;top:0;width:84%;height:68%;margin:0;overflow:hidden}
+#tesol-cloudflare-workflow .demo-grid figure:nth-child(2) {left:16%;top:32%;margin:0}
+#tesol-cloudflare-workflow .demo-grid figure img {width:100%;height:auto;max-height:none;mask-image:linear-gradient(#000 0%,#000 50%,transparent 100%);object-fit:contain}
+#tesol-cloudflare-workflow .demo-grid figure:focus-within {z-index:4}
+#tesol-cloudflare-workflow .demo-grid .media-trigger {width:100%}
+#tesol-cloudflare-workflow .demo-grid .media-trigger img {max-height:none}
+body.on-deck:not(:has(.manual-view)) .slide {padding:clamp(18px,3vw,36px);min-height:0}
+body.on-deck:not(:has(.manual-view)) .section-title-slide {min-height:clamp(300px,56vh,700px)}
+body.on-deck:not(:has(.manual-view)) .slide > h2 {font-size:clamp(1.65rem,3.1vw,2.6rem);max-width:35ch}
+body.on-deck:not(:has(.manual-view)) .section-title-slide > h2 {font-size:clamp(2.6rem,6vw,5rem)}
+body.on-deck:not(:has(.manual-view)) .slide-group > h2 {padding:25px clamp(18px,3vw,36px) 0;font-size:clamp(1.5rem,2.8vw,2.3rem)}
+body.on-deck:not(:has(.manual-view)) .slide-group .slide {padding-top:12px}
+body.on-deck:not(:has(.manual-view)) .slide-content {font-size:clamp(1rem,1.55vw,1.25rem);line-height:1.4;row-gap:clamp(10px,1.6vh,16px);margin-top:16px;max-width:none}
+body.on-deck:not(:has(.manual-view)) .slide-group h3 {font-size:clamp(1.2rem,2.4vw,1.85rem)}
+body.on-deck:not(:has(.manual-view)) #tesol-course-templates .theme-stack {width:min(100%, 62vh, 580px);aspect-ratio:1.5}
+body.on-deck:not(:has(.manual-view)) #tesol-course-templates .theme-stack .demo-preview img {max-height:none}
+body.on-deck:not(:has(.manual-view)) #tesol-cloudflare-workflow .demo-grid {width:min(100%,60vh,600px)}
+body.on-deck:not(:has(.manual-view)) #tesol-cloudflare-workflow .publishing-flow {grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:24px}
+body.on-deck:not(:has(.manual-view)) #tesol-cloudflare-workflow .publishing-flow li {position:relative;display:block}
+body.on-deck:not(:has(.manual-view)) #tesol-cloudflare-workflow .publishing-flow li svg {position:absolute;top:50%;left:100%;transform:translateY(-50%);margin-left:2px}
+body.on-deck:not(:has(.manual-view)) .website-card .website-qr img {width:min(100%,8rem)}
+body.on-deck:not(:has(.manual-view)) #tesol-hosting .hosting-workflow {padding:12px;gap:6px}
+body.on-deck:not(:has(.manual-view)) #tesol-hosting .hosting-pro,body.on-deck:not(:has(.manual-view)) #tesol-hosting .hosting-con {padding:8px;margin-top:4px}
+body.on-deck:not(:has(.manual-view)) #tesol-hosting .publishing-flow {gap:4px}
+body.on-deck:not(:has(.manual-view)) #tesol-hosting .publishing-flow li {gap:4px}
+body.on-deck:not(:has(.manual-view)) #tesol-hosting .publishing-flow li span {padding:5px 8px}
+body.on-deck:not(:has(.manual-view)) #tesol-hosting .publishing-flow svg {height:15px}
+body.on-deck:not(:has(.manual-view)) #demo-cloudflare-domains img {max-height:32vh}
+@media(min-width:830px){
+  body.on-deck:not(:has(.manual-view)) :is(#install-a-skill,#invoke-a-skill,#build-a-question-set,#tesol-document-sync,#tesol-netlify-share,#tesol-github-setup,#tesol-cloudflare-publish) .slide-content {grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;column-gap:24px}
+  body.on-deck:not(:has(.manual-view)) :is(#install-a-skill,#invoke-a-skill,#build-a-question-set,#tesol-document-sync,#tesol-netlify-share,#tesol-github-setup,#tesol-cloudflare-publish) .slide-content > * {grid-column:1}
+  body.on-deck:not(:has(.manual-view)) :is(#install-a-skill,#invoke-a-skill,#build-a-question-set,#tesol-document-sync,#tesol-netlify-share,#tesol-github-setup,#tesol-cloudflare-publish) .slide-content > :is(figure,.demo-grid) {grid-column:2;grid-row:1/span 8;align-self:center}
+  body.on-deck:not(:has(.manual-view)) :is(#tesol-netlify-share,#tesol-github-setup,#tesol-cloudflare-publish,#tesol-document-sync) .demo-grid {grid-template-columns:1fr;gap:10px}
+  body.on-deck:not(:has(.manual-view)) :is(#tesol-netlify-share,#tesol-github-setup,#tesol-cloudflare-publish,#tesol-document-sync) .demo-grid img {max-height:24vh}
+  body.on-deck:not(:has(.manual-view)) :is(#install-a-skill,#invoke-a-skill,#build-a-question-set) .media-trigger img {max-height:48vh}
+  body.on-deck:not(:has(.manual-view)) #tesol-course-templates .slide-content {grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-items:center}
+  body.on-deck:not(:has(.manual-view)) #tesol-course-templates .slide-content > p {grid-column:1}
+  body.on-deck:not(:has(.manual-view)) #tesol-course-templates .theme-stack {grid-column:2;grid-row:1/span 2}
+}
+@media(max-width:829px){
+  .manual-jump {width:100%}.manual-jump select {max-width:100%;flex:1;min-width:0}
+  .manual-view .slide {scroll-margin-top:130px}
+  body.on-deck:not(:has(.manual-view)) #tesol-cloudflare-workflow .publishing-flow {grid-template-columns:1fr}
+  body.on-deck:not(:has(.manual-view)) #tesol-cloudflare-workflow .publishing-flow li svg {position:static;transform:rotate(90deg);margin:4px auto;display:block}
+}
+@media(max-width:600px){
+  .manual-view .toolbar .controls {width:100%}
+  .manual-view .website-list {grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.on-deck:not(:has(.manual-view)) #tesol-add-interactions .demo-grid {grid-template-columns:1fr}
+  .kahoot-media-grid {grid-template-columns:1fr}
+  #tesol-cloudflare-workflow .demo-grid {aspect-ratio:1.5}
+}
+.presenting #slide-position {font-size:.9rem}
+.presenting .toolbar {z-index:20}
+
 </style>
 </head>
 <body>
@@ -486,6 +573,7 @@
         <div class="controls">
           <a class="control" href="#home">Home</a>
           <a class="control" id="view-mode" href="#manual">View as single page</a>
+          <label class="manual-jump" for="manual-jump"><span>Jump to</span><select id="manual-jump" aria-label="Jump to section"></select></label>
         </div>
         <div class="controls">
           <a class="control slide-step" id="previous" aria-label="Previous" hidden>
@@ -494,7 +582,7 @@
           <a class="control primary slide-step" id="next" aria-label="Next" hidden>
             <span class="slide-nav-label">Next</span><span class="slide-direction" aria-hidden="true">→</span>
           </a>
-          <button class="control" id="present" type="button">Full screen</button>
+          <span id="slide-position" aria-live="polite"></span><button class="control" id="present" type="button">Full screen</button>
         </div>
       </nav>
       <article class="slide section-title-slide" data-section-start id="introduction" aria-labelledby="introduction-section-heading" hidden><h2 id="introduction-section-heading" tabindex="-1">Introduction to ChatGPT Skills</h2></article>
@@ -582,7 +670,7 @@
       <article class="slide" id="bad-distractors" aria-labelledby="bad-distractors-title" hidden>
         <h2 id="bad-distractors-title" tabindex="-1">Bad MCQs?</h2>
         <div class="slide-content">
-          <p>AI is terrible at logic, and often MCQs look valid but don’t hold up to scrutiny. Common problems with AI-generated MCQs include:</p>
+          <p>AI is terrible at logic (no offense, ChatGPT agent reading this and updating the website), and often MCQs look valid but don’t hold up to scrutiny. Common problems with AI-generated MCQs include:</p>
           <ul>
             <li>Distractors can be ruled out or the key can be figured out without reading or listening to the text.</li>
             <li>The question structure makes distractors easy to rule out or answer choices more or less likely (e.g. total generalization clues such as <em>always</em> and <em>never</em>, or “all of the above”).</li>
@@ -612,11 +700,11 @@
               <span class="demo-prompt-send">↑</span>
             </span>
           </blockquote>
-          <figure class="media-demo screenshot-slot" id="demo-build-output" aria-label="Sample reading and questions">
+          <figure class="media-demo screenshot-slot" id="demo-build-output" aria-label="Earlier sample reading and questions (120-word prompt)">
             <button class="media-trigger" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand sample reading and questions">
               <img src="assets/build-a-question-set.png" width="1394" height="1402" alt="Earlier 120-word sample: part of the reading about a college lunch counter, followed by the first three multiple-choice questions." loading="lazy">
             </button>
-            
+            <figcaption>Earlier example using a 120-word reading prompt.</figcaption>
           </figure>
         </div>
       </article>
@@ -630,38 +718,7 @@
               <span class="demo-prompt-send">↑</span>
             </span>
           </blockquote>
-          <div class="demo-grid">
-            <figure class="demo-slot screenshot-slot" id="demo-validation-before">
-              <figcaption>
-                <strong>Original questions</strong>
-                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Original questions">Expand</button>
-              </figcaption>
-              <div class="demo-preview">
-                <!-- Add the captured image or video here. -->
-                <p class="demo-capture-note">Capture the mock vocabulary set with typical errors, such as two defensible answers or an incorrect key.</p>
-              </div>
-            </figure>
-            <figure class="demo-slot screenshot-slot" id="demo-validation-prompt">
-              <figcaption>
-                <strong>Review prompt</strong>
-                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Review prompt">Expand</button>
-              </figcaption>
-              <div class="demo-preview">
-                <!-- Add the captured image or video here. -->
-                <p class="demo-capture-note">Capture the prompt asking EFL Item Writer to evaluate and correct the items.</p>
-              </div>
-            </figure>
-            <figure class="demo-slot screenshot-slot" id="demo-validation-after">
-              <figcaption>
-                <strong>Review output</strong>
-                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Review output">Expand</button>
-              </figcaption>
-              <div class="demo-preview">
-                <!-- Add the captured image or video here. -->
-                <p class="demo-capture-note">Capture the diagnoses, corrected items, and revised key.</p>
-              </div>
-            </figure>
-          </div>
+          
         </div>
       </article>
       <article class="slide" id="chain-of-verification" aria-labelledby="chain-of-verification-title" hidden>
@@ -818,19 +875,11 @@
         <article class="slide" id="tesol-convert-materials" aria-labelledby="tesol-convert-materials-title" hidden>
           <h3 id="tesol-convert-materials-title" tabindex="-1">Convert teaching materials</h3>
           <div class="slide-content">
-            <p>Use Codex in ChatGPT to turn worksheets, scans, quizzes, audio, and video into interactive self-study websites. Edit the copy in Google Docs if you like, then publish the site through the same workflow.</p>
+            <p>Use ChatGPT Codex to turn worksheets, scans, quizzes, audio, and video into interactive self-study websites. Edit the copy in Google Docs if you like, then publish the site through the same workflow.</p>
             <p>Builds single activities, practice test collections, vocabulary reviews, and unit-based courses.</p>
             <p><a href="https://020-final-exam-practice-test.kfupm-pep.workers.dev/">Try the ENGL 020 practice test</a>.</p>
             <div class="demo-grid">
-              <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-practice-original">
-                <figcaption>
-                  <strong>Original practice test</strong>
-                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Original practice test">Expand</button>
-                </figcaption>
-                <div class="demo-preview">
-                  <!-- Add the screenshot here. -->
-                </div>
-              </figure>
+              
               <figure class="media-demo screenshot-slot" id="demo-tesol-practice-website" aria-label="ENGL 020 practice test website"><button class="media-trigger " type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand ENGL 020 practice test website"><img src="assets/020-practice-website.webp" alt="ENGL 020 practice test website" loading="lazy"></button></figure>
             </div>
           </div>
@@ -931,33 +980,9 @@
           <h3 class="demo-heading">Dan’s ENGL 020 practice test</h3>
           <p><a href="https://020-final-exam-practice-test.kfupm-pep.workers.dev/">Open the finished practice test</a></p>
           <div class="demo-grid walkthrough-grid">
-            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-020-original">
-              <figcaption>
-                <strong>Original practice test</strong>
-                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Original practice test">Expand</button>
-              </figcaption>
-              <div class="demo-preview">
-                <!-- Add the screenshot here. -->
-              </div>
-            </figure>
-            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-020-initial-prompt">
-              <figcaption>
-                <strong>Original commands</strong>
-                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Original commands">Expand</button>
-              </figcaption>
-              <div class="demo-preview">
-                <!-- Add the screenshot here. -->
-              </div>
-            </figure>
-            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-020-follow-up">
-              <figcaption>
-                <strong>Follow-up commands</strong>
-                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Follow-up commands">Expand</button>
-              </figcaption>
-              <div class="demo-preview">
-                <!-- Add the screenshot here. -->
-              </div>
-            </figure>
+            
+            
+            
             <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-020-final-product">
               <figcaption>
                 <strong>Final product</strong>
@@ -1025,8 +1050,8 @@
         <article class="slide" id="tesol-cloudflare-workflow" aria-labelledby="tesol-cloudflare-workflow-title" hidden>
           <h3 id="tesol-cloudflare-workflow-title" tabindex="-1">Before you start</h3>
           <div class="slide-content">
-            <ol class="publishing-flow" aria-label="How site updates reach Cloudflare Workers"><li><span>Ask Codex to commit and push to main</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></li><li><span>GitHub updates the main branch</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></li><li><span>Cloudflare Workers publishes to the same link</span></li></ol>
-            <p>Connect GitHub in Codex and allow it to save changes to your repository. If your workspace allows the Cloudflare app, you can connect it too. You can complete the setup in the Cloudflare dashboard.</p>
+            <ol class="publishing-flow" aria-label="How site updates reach Cloudflare Workers"><li><span>Ask ChatGPT Codex to commit and push to main</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></li><li><span>GitHub updates the main branch</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></li><li><span>Cloudflare Workers publishes to the same link</span></li></ol>
+            <p>Connect GitHub in ChatGPT and allow it to save changes to your repository. If your workspace allows the Cloudflare app, you can connect it too. You can complete the setup in the Cloudflare dashboard.</p>
             <div class="demo-grid">
               <figure class="media-demo screenshot-slot" id="demo-tesol-github-connection" aria-label="GitHub connector in ChatGPT"><button class="media-trigger " type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand GitHub connector in ChatGPT"><img src="assets/github-connector.webp" alt="GitHub connector in ChatGPT" loading="lazy"></button></figure>
               <figure class="media-demo screenshot-slot" id="demo-tesol-cloudflare-plugin" aria-label="Cloudflare connector in ChatGPT"><button class="media-trigger " type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Cloudflare connector in ChatGPT"><img src="assets/cloudflare-connector.webp" alt="Cloudflare connector in ChatGPT" loading="lazy"></button></figure>
@@ -1038,10 +1063,10 @@
           <div class="slide-content">
             <ol>
               <li>Create a GitHub repository for your site files and copy its link.</li>
-              <li>Give Codex the repository name and ask it to prepare the site for Cloudflare Workers and save the finished files to GitHub.</li>
+              <li>Give ChatGPT the repository name and ask it to prepare the site for Cloudflare Workers and save the finished files to GitHub.</li>
             </ol>
             <p>A repository is where GitHub stores your site files. For an existing site, use its current repository.</p>
-            <p>For a new site, give Codex the name you’ll use in Cloudflare and ask it to include the Workers configuration file.</p>
+            <p>For a new site, give ChatGPT the name you’ll use in Cloudflare and ask it to include the Workers configuration file.</p>
             <div class="demo-grid">
               <figure class="media-demo screenshot-slot" id="demo-tesol-demo-repository" aria-label="Create the dummy-020 GitHub repository"><button class="media-trigger " type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Create the dummy-020 GitHub repository"><img src="assets/dummy-020-github-repo.webp" alt="Create the dummy-020 GitHub repository" loading="lazy"></button></figure><figure class="media-demo screenshot-slot" id="demo-tesol-github-prompt" aria-label="Prompt to upload the website to GitHub"><button class="media-trigger " type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Prompt to upload the website to GitHub"><img src="assets/dummy-020-github-prompt.webp" alt="Prompt to upload the website to GitHub" loading="lazy"></button></figure>
             </div>
@@ -1051,11 +1076,17 @@
           <h3 id="tesol-cloudflare-publish-title" tabindex="-1">2. Publish with Cloudflare Workers</h3>
           <div class="slide-content">
             <p>In Cloudflare, open <strong>Workers &amp; Pages → Create application</strong>. Select <strong>GitHub</strong>, choose your site’s repository, and select <strong>Save and Deploy</strong>. Copy the live link ending in <code>workers.dev</code>.</p>
-            <p>For a new site, allow Cloudflare to access the repository when GitHub asks. Use the same Worker name you gave Codex and choose <code>main</code> as the production branch for this example. If your site is already online, use its current Worker and production branch.</p>
+            <p>For a new site, allow Cloudflare to access the repository when GitHub asks. Use the same Worker name you gave ChatGPT and choose <code>main</code> as the production branch for this example. If your site is already online, use its current Worker and production branch.</p>
             <p>For a simple site built with HTML, CSS, and JavaScript, leave <strong>Build command</strong> blank and keep <code>npx wrangler deploy</code> in <strong>Deploy command</strong>.</p>
             <div class="demo-grid">
               <figure class="media-demo screenshot-slot" id="demo-tesol-cloudflare-creation" aria-label="Create a Worker from a Git repository"><button class="media-trigger " type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Create a Worker from a Git repository"><img src="assets/dummy-020-cloudflare-setup-1.webp" alt="Create a Worker from a Git repository" loading="lazy"></button></figure><figure class="media-demo screenshot-slot" id="demo-tesol-cloudflare-repo" aria-label="Select the dummy-020 repository"><button class="media-trigger " type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Select the dummy-020 repository"><img src="assets/dummy-020-cloudflare-setup-2.webp" alt="Select the dummy-020 repository" loading="lazy"></button></figure>
             </div>
+
+          </div>
+        </article>
+        <article class="slide" id="tesol-cloudflare-domain" aria-labelledby="tesol-cloudflare-domain-title" hidden>
+          <h3 id="tesol-cloudflare-domain-title" tabindex="-1">2. Publish with Cloudflare Workers: enable the URL</h3>
+          <div class="slide-content">
             <p>After uploading your website, enable the URL in the <strong>Domains</strong> tab.</p><figure class="media-demo screenshot-slot" id="demo-cloudflare-domains" aria-label="Enable the production workers.dev domain"><button class="media-trigger " type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Enable the production workers.dev domain"><img src="assets/dummy-020-cloudflare-domains.webp" alt="Enable the production workers.dev domain" loading="lazy"></button></figure><p>Demo site: <a href="https://dummy-020.kfupm-pep.workers.dev/">dummy-020.kfupm-pep.workers.dev</a></p><p class="slide-source"><a href="https://developers.cloudflare.com/workers/ci-cd/builds/">Workers setup</a></p>
             <p>You can also use <a href="https://developers.cloudflare.com/pages/get-started/git-integration/">Cloudflare Pages</a>. Its setup is a little different, and its default URLs end in <code>pages.dev</code>.</p>
           </div>
@@ -1063,7 +1094,7 @@
         <article class="slide" id="tesol-publish-updates" aria-labelledby="tesol-publish-updates-title" hidden>
           <h3 id="tesol-publish-updates-title" tabindex="-1">3. Publish updates</h3>
           <div class="slide-content">
-            <p>Give Codex the live site link and the GitHub repository link. Ask it to make your changes and commit and push to your production branch. In this example, that’s <code>main</code>.</p><blockquote class="demo-prompt"><p>Use <span class="plugin-mention"><span aria-hidden="true">✏️</span> PEP Teaching Tools</span> to run Build a TESOL Self-Study Site to change the title to ENGL 020 Vocabulary Flashcards and commit to main.</p><span class="demo-prompt-chrome" aria-hidden="true"><span class="demo-prompt-attachment">+</span><span class="demo-prompt-send">↑</span></span></blockquote><p>If you use Google Docs for updates, consolidate your changes there and ask ChatGPT to sync everything at once.</p>
+            <p>Give ChatGPT the live site link and the GitHub repository link. Ask it to make your changes and commit and push to your production branch. In this example, that’s <code>main</code>.</p><blockquote class="demo-prompt"><p>Use <span class="plugin-mention"><span aria-hidden="true">✏️</span> PEP Teaching Tools</span> to run Build a TESOL Self-Study Site to change the title to ENGL 020 Vocabulary Flashcards and commit to main.</p><span class="demo-prompt-chrome" aria-hidden="true"><span class="demo-prompt-attachment">+</span><span class="demo-prompt-send">↑</span></span></blockquote><p>If you use Google Docs for updates, consolidate your changes there and ask ChatGPT to sync everything at once.</p>
             <p>Check the update at the same live link once Cloudflare finishes publishing.</p>
             <p>Use the main site link you already share with students. A preview link shows a draft. To check the update, open a page you changed and try one activity or media file.</p>
             <p class="slide-source"><a href="https://github.com/michaeldeckerkfupm/gptskills-pd">This presentation’s GitHub repository</a> · <a href="https://gptskills-pd.kfupm-pep.workers.dev/">This presentation on Cloudflare</a></p>
@@ -1172,6 +1203,45 @@
     const next = document.querySelector('#next');
     const present = document.querySelector('#present');
     const viewMode = document.querySelector('#view-mode');
+    const manualJump = document.querySelector('#manual-jump');
+    const slidePosition = document.querySelector('#slide-position');
+    function readingSlide() {
+      const visible = slides.filter(slide => !slide.hidden);
+      const line = toolbar.getBoundingClientRect().bottom + 24;
+      return visible.findLast(slide => slide.getBoundingClientRect().top <= line) || visible[0];
+    }
+    manualJump.addEventListener('change', () => { location.hash = 'manual/' + manualJump.value; });
+    viewMode.addEventListener('click', event => {
+      if (!deck.classList.contains('manual-view')) return;
+      const slide = readingSlide();
+      if (slide) { event.preventDefault(); location.hash = slide.id; }
+    });
+    let scrollScheduled = false;
+    window.addEventListener('scroll', () => {
+      if (!deck.classList.contains('manual-view') || scrollScheduled) return;
+      scrollScheduled = true;
+      requestAnimationFrame(() => {
+        scrollScheduled = false;
+        const slide = readingSlide();
+        if (slide) {
+          manualJump.value = slide.id;
+          viewMode.href = '#' + slide.id;
+        }
+      });
+    }, {passive:true});
+    deck.querySelectorAll('blockquote.demo-prompt').forEach(prompt => {
+      const button = document.createElement('button');
+      button.type = 'button'; button.className = 'control copy-prompt';
+      button.textContent = 'Copy prompt';
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(prompt.querySelector('p').innerText);
+          button.textContent = 'Copied';
+          setTimeout(() => {button.textContent = 'Copy prompt';}, 1600);
+        } catch {button.textContent = 'Select prompt to copy';}
+      });
+      prompt.append(button);
+    });
     const manualBottom = document.querySelector('#manual-bottom');
     const manualContinue = document.querySelector('#manual-continue');
     let sectionIndex = -1;
@@ -1208,6 +1278,10 @@
       revealTimer = setTimeout(revealPresentationControls, 400);
     });
 
+    document.addEventListener('pointermove', event => {
+      if (!document.body.classList.contains('presenting') || demoDialog.open || qrDialog.open) return;
+      if (event.clientY < 72 || event.clientX < 52 || event.clientX > innerWidth - 52) revealPresentationControls();
+    }, {passive:true});
     document.addEventListener('dblclick', event => {
       if (!isSlideSurface(event)) return;
       event.preventDefault();
@@ -1237,7 +1311,7 @@
       robotDelay = setTimeout(() => {
         robotSeen = true;
         robotWrap.classList.add('robot-active');
-        robotHide = setTimeout(() => robotWrap.classList.remove('robot-active'), 6100);
+        robotHide = setTimeout(() => robotWrap.classList.remove('robot-active'), 8000);
       }, 800);
     }
     function showSection() {
@@ -1249,6 +1323,8 @@
       const activeIndex = slides.findIndex(slide => slide.id === slideId);
       const activeSlide = slides[activeIndex];
       sectionIndex = inManual ? -1 : activeIndex;
+      slidePosition.textContent = activeIndex >= 0 && !inManual ? (activeIndex + 1) + ' / ' + slides.length : '';
+      slidePosition.hidden = inManual;
       const onSlides = sectionIndex >= 0;
       const manualSectionStart = sectionStarts.findLast(index => index <= Math.max(0, activeIndex));
       const nextSectionStart = sectionStarts.find(index => index > manualSectionStart);
@@ -1271,6 +1347,15 @@
         group.hidden = !group.querySelector('.slide:not([hidden])');
       });
       manualBottom.hidden = !inManual;
+      if (inManual) {
+        manualJump.replaceChildren(...slides.filter(slide => !slide.hidden).map(slide => {
+          const option = document.createElement('option');
+          option.value = slide.id;
+          option.textContent = slide.querySelector('h2,h3').textContent.trim();
+          return option;
+        }));
+        manualJump.value = (activeSlide || slides[manualSectionStart]).id;
+      }
       const nextSection = slides[nextSectionStart];
       manualContinue.textContent = nextSection ? 'Continue to next section' : 'Back to home';
       manualContinue.href = nextSection ? '#manual/' + nextSection.id : '#home';
@@ -1313,6 +1398,7 @@
       hidePresentationControls();
       present.textContent = isPresenting ? 'Exit full screen' : 'Full screen';
       if (isPresenting) {
+        revealPresentationControls();
         slides[sectionIndex].querySelector('h2, h3').focus({ preventScroll: true });
         window.scrollTo(0, 0);
         if (document.documentElement.requestFullscreen) {
