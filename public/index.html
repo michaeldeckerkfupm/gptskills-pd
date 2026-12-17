@@ -300,6 +300,27 @@
     .comparison-grid figure { display:flex; flex-direction:column-reverse; }
     .comparison-grid .demo-preview img { width:100%; aspect-ratio:16/9; object-fit:cover; object-position:top; }
     @media(max-width:600px) { .comparison-grid {grid-template-columns: 1fr;} }
+    /* Presentation updates from editing document */
+    .section-title-slide { min-height:clamp(320px,56vh,700px); display:grid; place-items:center; text-align:center; }
+    .section-title-slide h2 { font-size:clamp(2.6rem,6vw,5rem); }
+    .manual-view .section-title-slide { min-height:0; padding-block:1.5rem .75rem; justify-items:start; text-align:left; }
+    .manual-view .section-title-slide h2 { font-size:clamp(1.6rem,3vw,2.2rem); }
+    .slide:not(.section-title-slide) .slide-content { row-gap:clamp(14px,2.2vh,26px); }
+    .manual-view .slide-content { row-gap:14px; }
+    .screenshot-slot:not(.website-card) img { filter:drop-shadow(0 5px 10px #00000025); }
+    .screenshot-slot.tesol-capture:has(img) { border:0; background:none; padding:0; position:relative; }
+    .screenshot-slot.tesol-capture:has(img) figcaption { position:static; width:auto; height:auto; clip-path:none; overflow:visible; }
+    .screenshot-slot.tesol-capture:has(img) figcaption strong { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+    .screenshot-slot.tesol-capture:has(img) [data-expand-demo] { position:absolute; top:10px; right:10px; z-index:4; border:0; width:40px; height:40px; min-width:0; padding:0; background:#fffB; box-shadow:0 2px 6px #0002; font-size:0; border-radius:8px; }
+    .screenshot-slot.tesol-capture:has(img) [data-expand-demo]::after { content:"⛶"; font-size:25px; line-height:1; color:#18312e; }
+    .comparison-grid figure { display:block; }
+    .theme-stack { width:min(calc(100% - 56px), 540px); aspect-ratio:1.06; transform:translateX(-18px); }
+    .theme-stack .tesol-capture:nth-child(2) {left:18px;}
+    .theme-stack .tesol-capture:nth-child(3) {left:36px;}
+    .theme-stack .tesol-capture:has(img) figcaption {position:static;}
+    .theme-stack .tesol-capture:has(img) figcaption [data-expand-demo] {top:4px;right:4px;}
+    .hosting-pro,.hosting-con {display:block; padding:12px; border-radius:8px; margin-top:8px; background:#e6f3ee; border-left:4px solid #287265;}
+    .hosting-con {background:#fff2df; border-color:#a74815;}
     </style>
 </head>
 <body>
@@ -399,7 +420,8 @@
           <button class="control" id="present" type="button">Full screen</button>
         </div>
       </nav>
-      <article class="slide" data-section-start id="introduction" aria-labelledby="introduction-title" hidden>
+      <article class="slide section-title-slide" data-section-start id="introduction" aria-labelledby="introduction-section-heading" hidden><h2 id="introduction-section-heading" tabindex="-1">Introduction to ChatGPT Skills</h2></article>
+      <article class="slide section-body-first" id="intro-content" aria-labelledby="introduction-title" hidden>
         <h2 id="introduction-title" tabindex="-1">Introduction to ChatGPT Skills</h2>
         <div class="slide-content">
           <p>A skill is a reusable workflow for ChatGPT. It can package instructions, examples, templates, and code.</p>
@@ -416,6 +438,8 @@
             <li>Describe a recurring task and the rules you want ChatGPT to follow.</li>
             <li>It's okay if it doesn't work out the first time. You can fold repeated corrections back into the skill for continuous improvement.</li>
           </ol>
+          <p><em>KFUPM has disabled Skills in university-provided ChatGPT Edu accounts but has left Plugins largely enabled. You can do something similar by creating Plugins instead.</em></p>
+          <p>To get around this restriction, I have bundled the skills for both of today’s PD sessions into a single plugin and modified the workflows and instructions for plugins. Skills are simpler to use since you don’t have to invoke both the plugin and the skill. I have included unbundled download links for those as well.</p>
         </div>
       </article>
       <article class="slide" id="install-a-skill" aria-labelledby="install-a-skill-title" hidden>
@@ -460,40 +484,42 @@
             <video src="assets/plugin-invoke.mp4" controls playsinline preload="metadata" aria-label="Select PEP Teaching Tools from the @ menu"></video>
           </template>
           </figure>
+          <p><em>If you are using the standalone skills, type @ followed by E-F-L for EFL Item Writer, or @ followed by W-E-B for the Website Builder, and select the skill from the menu. For example: “Use ✏️ EFL Item Writer and generate 40 vocab MCQs from…”</em></p>
         </div>
       </article>
-      <article class="slide" data-section-start id="efl-item-writer" aria-labelledby="efl-item-writer-title" hidden>
+      <article class="slide section-title-slide" data-section-start id="efl-item-writer" aria-labelledby="efl-item-writer-section-heading" hidden><h2 id="efl-item-writer-section-heading" tabindex="-1">EFL Item Writer</h2></article>
+      <article class="slide section-body-first" id="efl-item-writer-content" aria-labelledby="efl-item-writer-title" hidden>
         <h2 id="efl-item-writer-title" tabindex="-1">What the EFL Item Writer does</h2>
         <div class="slide-content">
           <ul>
             <li>Plans which skills, units, and language points to test and how many questions each gets.</li>
-            <li>Writes vocabulary and grammar gap-fills, reading and listening questions, and speaking and writing prompts.</li>
-            <li>Checks each answer against the source and looks for choices that could also be correct.</li>
+            <li>Writes vocabulary and grammar gap-fills, reading and listening texts and questions, and speaking and writing prompts.</li>
+            <li>Checks each answer against the source and looks for bad distractors and MCQ issues.</li>
             <li>Checks language level, clues that give away answers, and cultural appropriateness (PARSNIP).</li>
             <li>Reviews whole sets for gaps, repeated questions, and predictable answer patterns.</li>
-            <li>Builds parallel versions and prepares classroom practice and Kahoot spreadsheets.</li>
+            <li>Builds parallel and shuffled versions for paper-based testing.</li><li>Builds Kahoot!-ready spreadsheets.</li>
           </ul>
           <p><a href="#invoke-a-skill">See how to use the plugin</a></p>
         </div>
       </article>
       <article class="slide" id="bad-distractors" aria-labelledby="bad-distractors-title" hidden>
-        <h2 id="bad-distractors-title" tabindex="-1">What makes a bad distractor?</h2>
+        <h2 id="bad-distractors-title" tabindex="-1">Bad MCQs?</h2>
         <div class="slide-content">
-          <p>A distractor is a wrong answer choice. It should sound possible until the student checks the text or uses the language being tested.</p>
+          <p>AI often makes errors in reasoning (no offense to the ChatGPT agent updating this website), and MCQs can look valid but not hold up to scrutiny. Common problems with AI-generated MCQs include:</p>
           <ul>
-            <li>It’s easy to rule out without reading.</li>
-            <li>It could also be correct, or it means the same thing as the key.</li>
-            <li>Its grammar, length, or wording gives the answer away.</li>
+            <li>Distractors can be ruled out or the key can be figured out without reading or listening to the text.</li>
+            <li>The question structure makes distractors easy to rule out or answer choices more or less likely (e.g. total generalization clues such as <em>always</em> and <em>never</em>, or “all of the above”).</li>
+            <li>Grammar, length, or wording gives the key away.</li>
+            <li>Distractors could also be plausibly correct or mean the same thing as the key.</li>
           </ul>
-          <p>If the key is “when the counter ran out of food,” “when there was no food left” gives the item two correct answers. “When the café got busy” is plausible, but the passage gives a different reason.</p>
         </div>
       </article>
       <article class="slide" id="item-writing-quality" aria-labelledby="item-writing-quality-title" hidden>
-        <h2 id="item-writing-quality-title" tabindex="-1">What the skill adds to a basic ChatGPT prompt</h2>
+        <h2 id="item-writing-quality-title" tabindex="-1">How the Skill Prevents Bad MCQs</h2>
         <div class="slide-content">
           <p>A basic prompt asks for questions and a key. EFL Item Writer also follows a repeatable set of checks.</p>
           <ul>
-            <li>Find evidence in the source for each answer.</li>
+            <li>Find evidence in the source (text or audio script) for each answer.</li>
             <li>Check that each wrong choice is plausible and clearly wrong.</li>
             <li>Read across the set for repeated targets, unintended clues, and uneven difficulty.</li>
           </ul>
@@ -503,15 +529,15 @@
         <h2 id="build-a-question-set-title" tabindex="-1">Build a question set</h2>
         <div class="slide-content">
           <blockquote class="demo-prompt">
-            <p>Use <span class="plugin-mention"><span aria-hidden="true">✏️</span> PEP Teaching Tools</span> to run EFL Item Writer and write a 120-word B1 reading text aligned with the grammar, vocabulary, and theme in <em>Life Intermediate</em> Unit 5. Write 10 TOEFL-style comprehension checking questions and an answer key.</p>
+            <p>Use <span class="plugin-mention"><span aria-hidden="true">✏️</span> PEP Teaching Tools</span> to run EFL Item Writer and write a 250-word B1 reading text aligned with the grammar, vocabulary, and theme in <em>Life Intermediate</em> Unit 5. Write 10 TOEFL-style comprehension checking questions and an answer key.</p>
             <span class="demo-prompt-chrome" aria-hidden="true">
               <span class="demo-prompt-attachment">+</span>
               <span class="demo-prompt-send">↑</span>
             </span>
           </blockquote>
-          <figure class="media-demo screenshot-slot" id="demo-build-output" aria-label="Sample reading and questions">
+          <figure class="media-demo screenshot-slot" id="demo-build-output" aria-label="Earlier sample reading and questions (120-word version)">
             <button class="media-trigger" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand sample reading and questions">
-              <img src="assets/build-a-question-set.png" width="1394" height="1402" alt="Part of the sample reading about a college lunch counter, followed by the first three multiple-choice questions." loading="lazy">
+              <img src="assets/build-a-question-set.png" width="1394" height="1402" alt="Earlier 120-word sample: part of the reading about a college lunch counter, followed by the first three multiple-choice questions." loading="lazy">
             </button>
           </figure>
         </div>
@@ -622,7 +648,8 @@
           <p>Treat generated material as a starting point. Check it against what students were taught, verify every key, and rework the assessment before giving it to students.</p>
         </div>
       </article>
-      <article class="slide" data-section-start id="tesol-self-study" aria-labelledby="tesol-title" hidden>
+      <article class="slide section-title-slide" data-section-start id="tesol-self-study" aria-labelledby="tesol-self-study-section-heading" hidden><h2 id="tesol-self-study-section-heading" tabindex="-1">Website Builder</h2></article>
+      <article class="slide section-body-first" id="tesol-self-study-content" aria-labelledby="tesol-title" hidden>
         <h2 id="tesol-title" tabindex="-1">Build a TESOL Self-Study Site</h2>
         <div class="slide-content">
           <p><a href="downloads/pep-teaching-tools.zip" download>Download the PEP Teaching Tools plugin</a></p>
@@ -898,12 +925,12 @@
             <section class="panel hosting-workflow" aria-labelledby="tesol-netlify-flow">
               <h3 class="demo-heading" id="tesol-netlify-flow"><a href="#tesol-netlify-package">Netlify</a></h3>
               <ol class="publishing-flow" aria-label="Netlify publishing flow"><li><span>Unzip the site</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></li><li><span>Upload to Netlify Drop</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></li><li><span>Share the live link</span></li></ol>
-              <p>Quick setup. Upload a fresh copy for each update. Production deploys can use up free-plan credits.</p>
+              <p><span class="hosting-pro"><strong>Advantages:</strong> Quick setup.</span><span class="hosting-con"><strong>Limitations:</strong> Upload a fresh copy for each update; production deploys can use up free-plan credits.</span></p>
             </section>
             <section class="panel hosting-workflow" aria-labelledby="tesol-cloudflare-flow">
               <h3 class="demo-heading" id="tesol-cloudflare-flow"><a href="#tesol-cloudflare-workflow">GitHub and Cloudflare Workers</a></h3>
               <ol class="publishing-flow" aria-label="Cloudflare Workers publishing flow"><li><span>Save the site to GitHub</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></li><li><span>Deploy with Cloudflare Workers</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></li><li><span>Share the live link</span></li></ol>
-              <p>More setup up front. For a simple site, ongoing updates are generally within Cloudflare’s free-plan limits. Cloudflare also offers AI services with free usage allowances that can be integrated into websites.</p>
+              <p><span class="hosting-pro"><strong>Advantages:</strong> Ongoing updates are generally within Cloudflare’s free-plan limits; AI services with free usage allowances can be integrated into websites.</span><span class="hosting-con"><strong>Limitations:</strong> More setup up front.</span></p>
             </section>
           </div>
           <p class="slide-source"><a href="https://docs.netlify.com/deploy/deploy-types/production-deploy/">Netlify deploys</a> · <a href="https://developers.cloudflare.com/workers/ci-cd/builds/limits-and-pricing/">Cloudflare build limits</a></p>
