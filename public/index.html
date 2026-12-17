@@ -367,7 +367,38 @@
     body.on-deck:not(:has(.manual-view)) #tesol-add-interactions .demo-grid {grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;}
     body.on-deck:not(:has(.manual-view)) #tesol-add-interactions .media-trigger img {height:min(31vh,310px);max-width:100%;object-fit:contain;}
     @media(max-width:600px){body.on-deck:not(:has(.manual-view)) #tesol-add-interactions .demo-grid{grid-template-columns:repeat(3,minmax(0,1fr));}.kahoot-media-grid .media-trigger img{height:auto;max-height:29vh;}}
-    </style>
+    
+    /* Theme examples intentionally overlap. The specific selector prevents the
+       generic screenshot-card rules from converting the stack into a column. */
+    #tesol-course-templates .theme-stack {
+      position:relative; display:block; isolation:isolate;
+      width:min(100%, 650px); aspect-ratio:1.26; margin-inline:auto;
+      transform:none; min-width:0;
+    }
+    #tesol-course-templates .theme-stack > figure.screenshot-slot.tesol-capture {
+      position:absolute; top:0; left:0; z-index:1;
+      width:84%; height:50%; min-height:0;
+      margin:0; padding:0; border:0; background:transparent; border-radius:0;
+      display:block; overflow:visible;
+    }
+    #tesol-course-templates .theme-stack > figure:nth-child(2) { top:25%; left:8%; z-index:2; }
+    #tesol-course-templates .theme-stack > figure:nth-child(3) { top:50%; left:16%; z-index:3; }
+    #tesol-course-templates .theme-stack .demo-preview {
+      height:100%; min-height:0; overflow:hidden;
+      mask-image:linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
+    }
+    #tesol-course-templates .theme-stack .demo-preview img {
+      display:block; width:100%; height:auto; max-height:none; object-fit:contain;
+      margin:0; mask-image:none;
+    }
+    #tesol-course-templates .theme-stack figcaption [data-expand-demo] {top:4px; right:4px;}
+    #tesol-course-templates .theme-stack > figure:focus-within {z-index:5;}
+    @media(max-width:600px) {
+      #tesol-course-templates .theme-stack {width:100%;aspect-ratio:1.17;}
+      #tesol-course-templates .theme-stack figcaption [data-expand-demo] {width:30px;height:30px;}
+    }
+
+</style>
 </head>
 <body>
   <header class="brand">
