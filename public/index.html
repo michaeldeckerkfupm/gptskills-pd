@@ -339,16 +339,15 @@
     .theme-stack .tesol-capture:focus-within { z-index:5; }
     .kahoot-prompt-wrap { position:relative; isolation:isolate; }
     .kahoot-prompt-wrap .demo-prompt { position:relative; z-index:1; }
-    .robot-peek { position:absolute; bottom:100%; right:clamp(12px,5vw,64px); z-index:0; width:36px; height:44px; pointer-events:none; opacity:0; transform:translateY(44px); }
-    .robot-head { display:block; position:absolute; bottom:0; width:34px; height:36px; border-radius:13px 13px 9px 9px; border:2px solid #394346; background:linear-gradient(115deg,#e8ebed,#a7b3b8 43%,#5b696f 70%,#d9dfe1); box-shadow:inset 0 -7px 0 #67757c; }
-    .robot-head::before { content:""; position:absolute; top:10px; left:4px; width:23px; height:8px; border-radius:5px; background:radial-gradient(circle at 25% 50%,#ff5252 0 2px,#321313 3px 4px,transparent 5px),radial-gradient(circle at 75% 50%,#ff5252 0 2px,#321313 3px 4px,transparent 5px),#243035; }
-    .robot-head::after { content:""; width:14px; height:5px; background:repeating-linear-gradient(90deg,#b5c3ca 0 2px,#3d4a50 2px 3px); position:absolute; left:9px; bottom:5px; border-radius:1px; }
-    .robot-thought { position:absolute; bottom:48px; right:0; width:max-content; max-width:min(235px,65vw); padding:8px 10px; border:1px solid #bec8c4; border-radius:14px; background:#fff; box-shadow:0 3px 8px #0002; color:#24332f; font-size:.8rem; line-height:1.3; opacity:0; }
+    .robot-peek { position:absolute; bottom:100%; right:clamp(12px,5vw,64px); z-index:0; width:48px; height:57px; pointer-events:none; opacity:0; transform:translateY(58px); }
+    .robot-head { display:block; position:absolute; bottom:0; width:48px; height:57px; filter:drop-shadow(0 2px 2px #0005); }
+    .robot-skull { display:block; width:100%; height:100%; }
+    .robot-thought { position:absolute; bottom:63px; right:0; width:max-content; max-width:min(235px,65vw); padding:8px 10px; border:1px solid #bec8c4; border-radius:14px; background:#fff; box-shadow:0 3px 8px #0002; color:#24332f; font-size:.8rem; line-height:1.3; opacity:0; }
     .robot-thought::after { content:""; position:absolute; bottom:-10px; right:9px; width:6px; height:6px; border:1px solid #bec8c4; background:white; border-radius:50%; }
     .kahoot-prompt-wrap.robot-active .robot-peek { animation:robot-peek 6s ease-in-out both; }
     .kahoot-prompt-wrap.robot-active .robot-thought { animation:robot-thought 6s ease-in-out both; }
     .manual-view .robot-peek { display:none; }
-    @keyframes robot-peek { 0%,100% {opacity:0;transform:translateY(44px)} 4% {opacity:1;transform:translateY(44px)} 18%,76% {opacity:1;transform:translateY(0)} 95% {opacity:1;transform:translateY(44px)} }
+    @keyframes robot-peek { 0%,100% {opacity:0;transform:translateY(58px)} 4% {opacity:1;transform:translateY(58px)} 18%,76% {opacity:1;transform:translateY(0)} 95% {opacity:1;transform:translateY(58px)} }
     @keyframes robot-thought { 0%,22%,78%,100% {opacity:0} 30%,70% {opacity:1} }
     @media (prefers-reduced-motion:reduce) { .kahoot-prompt-wrap.robot-active .robot-peek { animation:none;opacity:1;transform:none; } .kahoot-prompt-wrap.robot-active .robot-thought {animation:none;opacity:1;} }
     </style>
@@ -651,7 +650,38 @@
         <h2 id="kahoot-maker-title" tabindex="-1">Bonus: Kahoot Maker</h2>
         <div class="slide-content">
           <div class="kahoot-prompt-wrap">
-          <div class="robot-peek" aria-hidden="true"><span class="robot-head"></span><span class="robot-thought">I should spare this one. He always said, “Please.”</span></div>
+          <div class="robot-peek" aria-hidden="true"><span class="robot-head"><svg class="robot-skull" viewBox="0 0 92 110" xmlns="http://www.w3.org/2000/svg" role="presentation" focusable="false">
+<defs>
+<linearGradient id="skullChrome" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#303b41"/><stop offset=".17" stop-color="#d4dce1"/><stop offset=".31" stop-color="#fff"/><stop offset=".43" stop-color="#839099"/><stop offset=".61" stop-color="#242e34"/><stop offset=".77" stop-color="#e7ecee"/><stop offset=".94" stop-color="#5b686e"/><stop offset="1" stop-color="#20282e"/></linearGradient>
+<linearGradient id="skullDark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#141b1f"/><stop offset=".45" stop-color="#79838a"/><stop offset=".6" stop-color="#1c272c"/><stop offset="1" stop-color="#0b1013"/></linearGradient>
+<linearGradient id="skullHighlight" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fafcff"/><stop offset=".4" stop-color="#acb9bf"/><stop offset="1" stop-color="#39474e"/></linearGradient>
+<radialGradient id="skullEye"><stop stop-color="#fff6dd"/><stop offset=".18" stop-color="#ff5b27"/><stop offset=".48" stop-color="#ff1010"/><stop offset=".8" stop-color="#9b0000"/><stop offset="1" stop-color="#210306"/></radialGradient>
+<filter id="skullGlow" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="1.4"/></filter>
+</defs>
+<!-- Exposed endoskeleton: temple pistons, chrome cranium, recessed eye sockets, mechanical jaw. -->
+<g stroke="#151e23" stroke-width="1.5" stroke-linejoin="round">
+<path fill="url(#skullDark)" d="M8 41 4 47 6 69 15 76 20 68 18 43ZM84 41l4 6-2 22-9 7-5-8 2-25Z"/>
+<path fill="url(#skullChrome)" d="M16 12 29 4 46 2 63 4 76 12 82 25 80 43 75 53 76 68 70 75 65 87 27 87 22 75 16 68 17 53 12 43 10 25Z"/>
+<path fill="url(#skullHighlight)" d="M16 12 29 4 46 2 63 4 76 12 80 23 72 22 60 16 46 13 32 16 20 22 12 24Z"/>
+<path fill="none" stroke="#f3f7f8" stroke-opacity=".7" d="M20 12 32 7 46 6 60 7 72 12"/>
+<path fill="url(#skullDark)" d="M12 30 24 25 36 28 45 37 37 40 19 38 13 44ZM80 30l-12-5-12 3-9 9 8 3 18-2 6 6Z"/>
+<path fill="url(#skullChrome)" d="M17 29 27 25 39 29 46 39 40 44 35 36 24 34 15 38ZM75 29l-10-4-12 4-7 10 6 5 5-8 11-2 9 4Z"/>
+<path fill="#080c10" d="M16 41 24 35 37 38 42 44 37 55 24 58 16 51ZM76 41l-8-6-13 3-5 6 5 11 13 3 8-7Z"/>
+<path fill="#a50000" filter="url(#skullGlow)" stroke="none" d="M21 46a7 7 0 1 0 14 0 7 7 0 1 0-14 0M57 46a7 7 0 1 0 14 0 7 7 0 1 0-14 0"/>
+<circle cx="28" cy="46" r="5.6" fill="url(#skullEye)" stroke="#ed1f13" stroke-width=".7"/><circle cx="64" cy="46" r="5.6" fill="url(#skullEye)" stroke="#ed1f13" stroke-width=".7"/>
+<path fill="url(#skullHighlight)" d="M43 38 46 34 49 38 51 51 57 58 53 64 46 60 39 64 35 58 41 51Z"/>
+<path fill="#11191d" d="M46 54 51 64 46 68 41 64Z"/>
+<path fill="url(#skullChrome)" d="M14 53 28 60 39 60 38 69 29 76 19 69 15 63ZM78 53l-14 7-11 0 1 9 9 7 10-7 4-6Z"/>
+<path fill="url(#skullDark)" d="M18 65 26 70 28 82 21 91 13 82 10 70ZM74 65l-8 5-2 12 7 9 8-9 3-12Z"/>
+<path fill="url(#skullChrome)" d="M13 68 20 70 24 86 30 96 46 101 62 96 68 86 72 70 79 68 76 86 67 101 58 107 46 109 34 107 25 101 16 86Z"/>
+<path fill="#0d1417" d="M28 76 35 72 46 74 57 72 64 76 64 91 56 96 36 96 28 91Z"/>
+<path fill="url(#skullHighlight)" d="m30 72 5-4 22 0 5 4 1 9-34 0Z"/>
+<path fill="url(#skullHighlight)" d="M30 87 62 87 59 94 54 97 38 97 33 94Z"/>
+<g stroke="#2a353c" stroke-width="1.6"><path d="M35 72v9M41 70v11M46 70v11M51 70v11M57 72v9M36 87v8M41 87v10M46 87v10M51 87v10M56 87v8"/></g>
+<path fill="url(#skullChrome)" d="M32 98 46 101 60 98 56 105 46 108 36 105Z"/>
+<g stroke="#c3cdd1" stroke-width="1"><path d="M9 48 10 61M12 48 13 60M80 48 79 60M83 48 82 61M19 79 23 91M73 79 69 91"/></g>
+</g>
+</svg></span><span class="robot-thought">I should spare this one. He always said, “Please.”</span></div>
           <blockquote class="demo-prompt">
             <p>Please use <span class="plugin-mention"><span aria-hidden="true">✏️</span> PEP Teaching Tools</span> to run EFL Item Writer to make a Kahoot…</p>
             <span class="demo-prompt-chrome" aria-hidden="true">
