@@ -359,6 +359,14 @@
     #demo-kahoot-chat img {max-height:58vh;object-fit:contain;}
     .ai-disclosure {margin-left:auto;text-align:right;}
     @media(max-width:600px){.ai-disclosure{margin-left:0;text-align:left;}}
+    
+    .kahoot-media-grid { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; }
+    .kahoot-media-grid .media-trigger img {width:auto;height:min(34vh,340px);max-width:100%;object-fit:contain;}
+    body.on-deck:not(:has(.manual-view)) .demo-grid .media-trigger img,
+    body.on-deck:not(:has(.manual-view)) .demo-grid .demo-preview img {max-height:32vh;object-fit:contain;}
+    body.on-deck:not(:has(.manual-view)) #tesol-add-interactions .demo-grid {grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;}
+    body.on-deck:not(:has(.manual-view)) #tesol-add-interactions .media-trigger img {height:min(31vh,310px);max-width:100%;object-fit:contain;}
+    @media(max-width:600px){body.on-deck:not(:has(.manual-view)) #tesol-add-interactions .demo-grid{grid-template-columns:repeat(3,minmax(0,1fr));}.kahoot-media-grid .media-trigger img{height:auto;max-height:29vh;}}
     </style>
 </head>
 <body>
@@ -668,12 +676,11 @@
             </span>
           </blockquote>
           </div>
-          <p>In Kahoot, choose <strong>Add → Import → Import spreadsheet</strong> and upload the file.</p><figure class="media-demo screenshot-slot" id="demo-kahoot-chat" aria-label="Final exam vocabulary Kahoot question set chat"><button class="media-trigger " type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Final exam vocabulary Kahoot question set chat"><img src="assets/kahoot-final-chat.webp" alt="Final exam vocabulary Kahoot question set chat" loading="lazy"></button></figure>
-          <figure class="media-demo screenshot-slot" id="demo-kahoot" aria-label="Upload the spreadsheet to Kahoot">
+          <p>In Kahoot, choose <strong>Add → Import → Import spreadsheet</strong> and upload the file.</p><div class="demo-grid kahoot-media-grid"><figure class="media-demo screenshot-slot" id="demo-kahoot-chat" aria-label="Final exam vocabulary Kahoot question set chat"><button class="media-trigger " type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Final exam vocabulary Kahoot question set chat"><img src="assets/kahoot-final-chat.webp" alt="Final exam vocabulary Kahoot question set chat" loading="lazy"></button></figure><figure class="media-demo screenshot-slot" id="demo-kahoot" aria-label="Upload the spreadsheet to Kahoot">
             <button class="media-trigger" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Kahoot upload screenshot">
               <img src="assets/kahoot-spreadsheet-upload.png" width="954" height="799" alt="In the Kahoot editor, select Add, then Import, then Import spreadsheet." loading="lazy">
             </button>
-          </figure>
+          </figure></div>
           <p class="slide-source"><a href="https://support.kahoot.com/hc/en-us/articles/115002812547-How-to-import-questions-from-a-spreadsheet-to-your-kahoot">Kahoot spreadsheet import guide</a></p>
         </div>
       </article>
@@ -793,13 +800,7 @@
                   <!-- Add the screenshot here. -->
                 </div>
               </figure>
-              <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-practice-website">
-                <figcaption>
-                  <strong>Practice test website</strong>
-                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Practice test website">Expand</button>
-                </figcaption>
-                <div class="demo-preview"><img src="assets/020-theme.webp" alt="ENGL 020 practice test landing page" loading="lazy"></div>
-              </figure>
+              <figure class="media-demo screenshot-slot" id="demo-tesol-practice-website" aria-label="ENGL 020 practice test website"><button class="media-trigger " type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand ENGL 020 practice test website"><img src="assets/020-practice-website.webp" alt="ENGL 020 practice test website" loading="lazy"></button></figure>
             </div>
           </div>
         </article>
@@ -807,35 +808,11 @@
           <h3 id="tesol-add-interactions-title" tabindex="-1">Add interactions</h3>
           <div class="slide-content">
             <p>Adds reading views, audio players, timers, flashcards, and answer feedback as needed.</p>
-            <p>Open <a href="https://010-supplements.kfupm-pep.workers.dev/">the supplemental materials</a> for reading and listening examples, or try <a href="https://kfupm-pep-010-final-exam-vocab-review.kfupm-pep.workers.dev/">the vocabulary flashcards</a>.</p>
+            <p>See <a href="https://010-supplements.kfupm-pep.workers.dev/">the supplemental materials</a> for reading and listening examples, or try <a href="https://kfupm-pep-010-final-exam-vocab-review.kfupm-pep.workers.dev/">the vocabulary flashcards</a>.</p>
             <div class="demo-grid">
-              <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-reading-view">
-                <figcaption>
-                  <strong>Reading view</strong>
-                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Reading view">Expand</button>
-                </figcaption>
-                <div class="demo-preview">
-                  <!-- Add the screenshot here. -->
-                </div>
-              </figure>
-              <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-audio-player">
-                <figcaption>
-                  <strong>Audio player</strong>
-                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Audio player">Expand</button>
-                </figcaption>
-                <div class="demo-preview">
-                  <!-- Add the screenshot here. -->
-                </div>
-              </figure>
-              <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-flashcard-animation">
-                <figcaption>
-                  <strong>Flashcard animation</strong>
-                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Flashcard animation">Expand</button>
-                </figcaption>
-                <div class="demo-preview">
-                  <!-- Add a thumbnail image and a template containing a video with controls. -->
-                </div>
-              </figure>
+              <figure class="media-demo screenshot-slot" id="demo-tesol-reading-view" aria-label="Interactive reading view"><button class="media-trigger " type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Interactive reading view"><img src="assets/reading-view.webp" alt="Interactive reading view" loading="lazy"></button></figure>
+              <figure class="media-demo screenshot-slot" id="demo-tesol-audio-player" aria-label="Listening activity and audio player"><button class="media-trigger " type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Listening activity and audio player"><img src="assets/listening-view.webp" alt="Listening activity and audio player" loading="lazy"></button></figure>
+              <figure class="media-demo screenshot-slot" id="demo-tesol-flashcard-animation" aria-label="Vocabulary flashcard animation"><button class="media-trigger video-trigger" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Play Vocabulary flashcard animation"><img src="assets/flashcard-animation.webp" alt="Vocabulary flashcard animation" loading="lazy"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3v18l15-9z"/></svg></span></button><template><video src="assets/flashcard-animation.mp4" controls playsinline preload="metadata" aria-label="Vocabulary flashcard animation"></video></template></figure>
             </div>
           </div>
         </article>
