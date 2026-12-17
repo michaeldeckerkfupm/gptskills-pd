@@ -350,6 +350,15 @@
     @keyframes robot-peek { 0%,100% {opacity:0;transform:translateY(79px)} 4% {opacity:1;transform:translateY(79px)} 18%,76% {opacity:1;transform:translateY(0)} 95% {opacity:1;transform:translateY(79px)} }
     @keyframes robot-thought { 0%,22%,78%,100% {opacity:0} 30%,70% {opacity:1} }
     @media (prefers-reduced-motion:reduce) { .kahoot-prompt-wrap.robot-active .robot-peek { animation:none;opacity:1;transform:none; } .kahoot-prompt-wrap.robot-active .robot-thought {animation:none;opacity:1;} }
+    
+    #tesol-cloudflare-workflow .demo-grid {display:grid; grid-template-columns:1fr; max-width:740px; gap:0; margin-inline:auto;}
+    #tesol-cloudflare-workflow .demo-grid figure:first-child img {mask-image:linear-gradient(#000 50%,transparent 100%);}
+    #tesol-cloudflare-workflow .demo-grid figure:nth-child(2) {margin-top:-8%;position:relative;}
+    #tesol-cloudflare-workflow .demo-grid figure:nth-child(2) img {mask-image:linear-gradient(#000 50%,transparent 100%);}
+    #tesol-netlify-share .demo-grid, #tesol-github-setup .demo-grid, #tesol-cloudflare-publish .demo-grid {align-items:start;}
+    #demo-kahoot-chat img {max-height:58vh;object-fit:contain;}
+    .ai-disclosure {margin-left:auto;text-align:right;}
+    @media(max-width:600px){.ai-disclosure{margin-left:0;text-align:left;}}
     </style>
 </head>
 <body>
@@ -534,7 +543,7 @@
       <article class="slide" id="bad-distractors" aria-labelledby="bad-distractors-title" hidden>
         <h2 id="bad-distractors-title" tabindex="-1">Bad MCQs?</h2>
         <div class="slide-content">
-          <p>AI often makes errors in reasoning, and MCQs can look valid but not hold up to scrutiny. Common problems with AI-generated MCQs include:</p>
+          <p>AI is terrible at logic, and often MCQs look valid but don’t hold up to scrutiny. Common problems with AI-generated MCQs include:</p>
           <ul>
             <li>Distractors can be ruled out or the key can be figured out without reading or listening to the text.</li>
             <li>The question structure makes distractors easy to rule out or answer choices more or less likely (e.g. total generalization clues such as <em>always</em> and <em>never</em>, or “all of the above”).</li>
@@ -564,11 +573,11 @@
               <span class="demo-prompt-send">↑</span>
             </span>
           </blockquote>
-          <figure class="media-demo screenshot-slot" id="demo-build-output" aria-label="Earlier sample reading and questions (120-word version)">
+          <figure class="media-demo screenshot-slot" id="demo-build-output" aria-label="Sample reading and questions">
             <button class="media-trigger" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand sample reading and questions">
               <img src="assets/build-a-question-set.png" width="1394" height="1402" alt="Earlier 120-word sample: part of the reading about a college lunch counter, followed by the first three multiple-choice questions." loading="lazy">
             </button>
-            <figcaption>Earlier sample using a 120-word text.</figcaption>
+            
           </figure>
         </div>
       </article>
@@ -659,7 +668,7 @@
             </span>
           </blockquote>
           </div>
-          <p>In Kahoot, choose <strong>Add → Import → Import spreadsheet</strong> and upload the file.</p>
+          <p>In Kahoot, choose <strong>Add → Import → Import spreadsheet</strong> and upload the file.</p><figure class="media-demo screenshot-slot" id="demo-kahoot-chat" aria-label="Final exam vocabulary Kahoot question set chat"><button class="media-trigger " type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Final exam vocabulary Kahoot question set chat"><img src="assets/kahoot-final-chat.webp" alt="Final exam vocabulary Kahoot question set chat" loading="lazy"></button></figure>
           <figure class="media-demo screenshot-slot" id="demo-kahoot" aria-label="Upload the spreadsheet to Kahoot">
             <button class="media-trigger" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Kahoot upload screenshot">
               <img src="assets/kahoot-spreadsheet-upload.png" width="954" height="799" alt="In the Kahoot editor, select Add, then Import, then Import spreadsheet." loading="lazy">
@@ -669,7 +678,7 @@
         </div>
       </article>
       <article class="slide" id="teacher-review" aria-labelledby="teacher-review-title" hidden>
-        <h2 id="teacher-review-title" tabindex="-1">You’re the expert</h2>
+        <h2 id="teacher-review-title" tabindex="-1">AI isn’t the expert. You are!</h2>
         <div class="slide-content">
           <figure class="media-demo screenshot-slot" id="demo-ai-quote" aria-label="A post about which tasks AI should handle">
             <button class="media-trigger" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand the AI quote">
@@ -678,7 +687,7 @@
           </figure>
           <p>Use AI for repetitive drafting and checking so you have more time for lesson planning and design.</p>
           
-          <p>Treat generated material as a starting point. Check it against what students were taught, verify every key, and rework the assessment before giving it to students.</p>
+          <p>Treat generated material as a starting point. Check it, verify correct answers, and rework everything before giving it to students.</p>
         </div>
       </article>
       <article class="slide section-title-slide" data-section-start id="tesol-self-study" aria-labelledby="tesol-self-study-section-heading" hidden><h2 id="tesol-self-study-section-heading" tabindex="-1">Website Builder</h2></article>
@@ -958,12 +967,12 @@
             <section class="panel hosting-workflow" aria-labelledby="tesol-netlify-flow">
               <h3 class="demo-heading" id="tesol-netlify-flow"><a href="#tesol-netlify-package">Netlify</a></h3>
               <ol class="publishing-flow" aria-label="Netlify publishing flow"><li><span>Unzip the site</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></li><li><span>Upload to Netlify Drop</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></li><li><span>Share the live link</span></li></ol>
-              <p><span class="hosting-pro"><strong>Advantages:</strong> Quick setup.</span><span class="hosting-con"><strong>Limitations:</strong> Upload a fresh copy for each update; production deploys can use up free-plan credits.</span></p>
+              <p><span class="hosting-pro"><strong>Advantages:</strong> Quick setup</span><span class="hosting-con"><strong>Limitations:</strong> Upload a fresh copy for each update<br>Production deploys can use up free-plan credits</span></p>
             </section>
             <section class="panel hosting-workflow" aria-labelledby="tesol-cloudflare-flow">
               <h3 class="demo-heading" id="tesol-cloudflare-flow"><a href="#tesol-cloudflare-workflow">GitHub and Cloudflare Workers</a></h3>
               <ol class="publishing-flow" aria-label="Cloudflare Workers publishing flow"><li><span>Save the site to GitHub</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></li><li><span>Deploy with Cloudflare Workers</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></li><li><span>Share the live link</span></li></ol>
-              <p><span class="hosting-pro"><strong>Advantages:</strong> Ongoing updates are generally within Cloudflare’s free-plan limits; AI services with free usage allowances can be integrated into websites.</span><span class="hosting-con"><strong>Limitations:</strong> More setup up front.</span></p>
+              <p><span class="hosting-pro"><strong>Advantages:</strong> Ongoing updates are generally within Cloudflare’s free-plan limits<br>AI services with free usage allowances can be integrated into websites</span><span class="hosting-con"><strong>Limitations:</strong> More setup up front</span></p>
             </section>
           </div>
           <p class="slide-source"><a href="https://docs.netlify.com/deploy/deploy-types/production-deploy/">Netlify deploys</a> · <a href="https://developers.cloudflare.com/workers/ci-cd/builds/limits-and-pricing/">Cloudflare build limits</a></p>
@@ -977,13 +986,7 @@
           <div class="slide-content">
             <p>Ask ChatGPT to package the finished site for Netlify. Download the ZIP and extract the complete folder containing <code>index.html</code>.</p>
             <div class="demo-grid">
-              <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-netlify-preview">
-                <figcaption>
-                  <strong>Demo website preview in ChatGPT</strong>
-                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Demo website preview in ChatGPT">Expand</button>
-                </figcaption>
-                <div class="demo-preview"></div>
-              </figure>
+              <figure class="media-demo screenshot-slot" id="demo-tesol-netlify-preview" aria-label="Blank ENGL020 demonstration site"><button class="media-trigger " type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Blank ENGL020 demonstration site"><img src="assets/dummy-020-preview.webp" alt="Blank ENGL020 demonstration site" loading="lazy"></button></figure>
             </div>
           </div>
         </article>
@@ -992,15 +995,7 @@
           <div class="slide-content">
             <p>Create a Netlify account or sign in. Drag the folder into <a href="https://app.netlify.com/drop">Netlify Drop</a>. Netlify gives you a live URL.</p>
             <div class="demo-grid">
-              <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-netlify-drop">
-                <figcaption>
-                  <strong>Netlify Drop demo recording</strong>
-                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Netlify Drop screen recording">Expand</button>
-                </figcaption>
-                <div class="demo-preview">
-                  <!-- Add a thumbnail image and a template containing a video with controls. -->
-                </div>
-              </figure>
+              <figure class="media-demo screenshot-slot" id="demo-tesol-netlify-drop" aria-label="Netlify Drop upload recording"><button class="media-trigger video-trigger" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Play Netlify Drop upload recording"><img src="assets/netlify-upload.webp" alt="Netlify Drop upload recording" loading="lazy"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3v18l15-9z"/></svg></span></button><template><video src="assets/netlify-upload.mp4" controls playsinline preload="metadata" aria-label="Netlify Drop upload recording"></video></template></figure>
             </div>
           </div>
         </article>
@@ -1010,17 +1005,9 @@
             <p>After Netlify publishes the site, select <strong>Make public</strong> if the site is private. Open the link in a private browser window before sharing it.</p>
             <p>To check visibility, open <strong>Project configuration → General → Visitor access → Project visibility</strong> and set the production site to <strong>Public</strong>.</p>
             <p><strong>Update the same site.</strong> Ask ChatGPT for a fresh Netlify ZIP. Unzip it and drop the folder in your existing project’s <strong>Deploys</strong> tab to keep the same link.</p>
-            <p class="slide-source"><a href="https://docs.netlify.com/manage/security/secure-access-to-sites/project-visibility/">Netlify project visibility</a></p>
+            <p>Demo site: <a href="https://dummy-020.netlify.app/">dummy-020.netlify.app</a></p><p class="slide-source"><a href="https://docs.netlify.com/manage/security/secure-access-to-sites/project-visibility/">Netlify project visibility</a></p>
             <div class="demo-grid">
-              <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-netlify-settings">
-                <figcaption>
-                  <strong>Naming the Netlify project and making it public</strong>
-                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Netlify project name and link">Expand</button>
-                </figcaption>
-                <div class="demo-preview">
-                  <!-- Add the screenshot here. -->
-                </div>
-              </figure>
+              <figure class="media-demo screenshot-slot" id="demo-tesol-netlify-settings" aria-label="Set Netlify production visibility to public"><button class="media-trigger " type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Set Netlify production visibility to public"><img src="assets/dummy-020-make-public.webp" alt="Set Netlify production visibility to public" loading="lazy"></button></figure><figure class="media-demo screenshot-slot" id="demo-tesol-netlify-name" aria-label="Name the Netlify project dummy-020"><button class="media-trigger " type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Name the Netlify project dummy-020"><img src="assets/dummy-020-netlify-name.webp" alt="Name the Netlify project dummy-020" loading="lazy"></button></figure>
             </div>
           </div>
         </article>
@@ -1033,20 +1020,8 @@
             <ol class="publishing-flow" aria-label="How site updates reach Cloudflare Workers"><li><span>Ask Codex to commit and push to main</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></li><li><span>GitHub updates the main branch</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></li><li><span>Cloudflare Workers publishes to the same link</span></li></ol>
             <p>Connect GitHub in Codex and allow it to save changes to your repository. If your workspace allows the Cloudflare app, you can connect it too. You can complete the setup in the Cloudflare dashboard.</p>
             <div class="demo-grid">
-              <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-github-connection">
-                <figcaption>
-                  <strong>GitHub connection in Codex</strong>
-                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand GitHub connection in Codex">Expand</button>
-                </figcaption>
-                <div class="demo-preview"></div>
-              </figure>
-              <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-cloudflare-plugin">
-                <figcaption>
-                  <strong>Cloudflare app in ChatGPT</strong>
-                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Cloudflare app in ChatGPT">Expand</button>
-                </figcaption>
-                <div class="demo-preview"></div>
-              </figure>
+              <figure class="media-demo screenshot-slot" id="demo-tesol-github-connection" aria-label="GitHub connector in ChatGPT"><button class="media-trigger " type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand GitHub connector in ChatGPT"><img src="assets/github-connector.webp" alt="GitHub connector in ChatGPT" loading="lazy"></button></figure>
+              <figure class="media-demo screenshot-slot" id="demo-tesol-cloudflare-plugin" aria-label="Cloudflare connector in ChatGPT"><button class="media-trigger " type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Cloudflare connector in ChatGPT"><img src="assets/cloudflare-connector.webp" alt="Cloudflare connector in ChatGPT" loading="lazy"></button></figure>
             </div>
           </div>
         </article>
@@ -1055,20 +1030,12 @@
           <div class="slide-content">
             <ol>
               <li>Create a GitHub repository for your site files and copy its link.</li>
-              <li>Give Codex the repository link and ask it to prepare the site for Cloudflare Workers and save the finished files to GitHub.</li>
+              <li>Give Codex the repository name and ask it to prepare the site for Cloudflare Workers and save the finished files to GitHub.</li>
             </ol>
             <p>A repository is where GitHub stores your site files. For an existing site, use its current repository.</p>
             <p>For a new site, give Codex the name you’ll use in Cloudflare and ask it to include the Workers configuration file.</p>
             <div class="demo-grid">
-              <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-demo-repository">
-                <figcaption>
-                  <strong>Demo GitHub repository</strong>
-                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Demo GitHub repository">Expand</button>
-                </figcaption>
-                <div class="demo-preview">
-                  <!-- Add the screenshot here. -->
-                </div>
-              </figure>
+              <figure class="media-demo screenshot-slot" id="demo-tesol-demo-repository" aria-label="Create the dummy-020 GitHub repository"><button class="media-trigger " type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Create the dummy-020 GitHub repository"><img src="assets/dummy-020-github-repo.webp" alt="Create the dummy-020 GitHub repository" loading="lazy"></button></figure><figure class="media-demo screenshot-slot" id="demo-tesol-github-prompt" aria-label="Prompt to upload the website to GitHub"><button class="media-trigger " type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Prompt to upload the website to GitHub"><img src="assets/dummy-020-github-prompt.webp" alt="Prompt to upload the website to GitHub" loading="lazy"></button></figure>
             </div>
           </div>
         </article>
@@ -1079,24 +1046,16 @@
             <p>For a new site, allow Cloudflare to access the repository when GitHub asks. Use the same Worker name you gave Codex and choose <code>main</code> as the production branch for this example. If your site is already online, use its current Worker and production branch.</p>
             <p>For a simple site built with HTML, CSS, and JavaScript, leave <strong>Build command</strong> blank and keep <code>npx wrangler deploy</code> in <strong>Deploy command</strong>.</p>
             <div class="demo-grid">
-              <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-cloudflare-creation">
-                <figcaption>
-                  <strong>Cloudflare setup screenshot</strong>
-                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Cloudflare setup screenshot">Expand</button>
-                </figcaption>
-                <div class="demo-preview">
-                  <!-- Add a thumbnail image and a template containing a video with controls. -->
-                </div>
-              </figure>
+              <figure class="media-demo screenshot-slot" id="demo-tesol-cloudflare-creation" aria-label="Create a Worker from a Git repository"><button class="media-trigger " type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Create a Worker from a Git repository"><img src="assets/dummy-020-cloudflare-setup-1.webp" alt="Create a Worker from a Git repository" loading="lazy"></button></figure><figure class="media-demo screenshot-slot" id="demo-tesol-cloudflare-repo" aria-label="Select the dummy-020 repository"><button class="media-trigger " type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Select the dummy-020 repository"><img src="assets/dummy-020-cloudflare-setup-2.webp" alt="Select the dummy-020 repository" loading="lazy"></button></figure>
             </div>
-            <p class="slide-source"><a href="https://developers.cloudflare.com/workers/ci-cd/builds/">Workers setup</a></p>
+            <p>After uploading your website, enable the URL in the <strong>Domains</strong> tab.</p><figure class="media-demo screenshot-slot" id="demo-cloudflare-domains" aria-label="Enable the production workers.dev domain"><button class="media-trigger " type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Enable the production workers.dev domain"><img src="assets/dummy-020-cloudflare-domains.webp" alt="Enable the production workers.dev domain" loading="lazy"></button></figure><p>Demo site: <a href="https://dummy-020.kfupm-pep.workers.dev/">dummy-020.kfupm-pep.workers.dev</a></p><p class="slide-source"><a href="https://developers.cloudflare.com/workers/ci-cd/builds/">Workers setup</a></p>
             <p>You can also use <a href="https://developers.cloudflare.com/pages/get-started/git-integration/">Cloudflare Pages</a>. Its setup is a little different, and its default URLs end in <code>pages.dev</code>.</p>
           </div>
         </article>
         <article class="slide" id="tesol-publish-updates" aria-labelledby="tesol-publish-updates-title" hidden>
           <h3 id="tesol-publish-updates-title" tabindex="-1">3. Publish updates</h3>
           <div class="slide-content">
-            <p>Give Codex the live site link and the GitHub repository link. Ask it to make your changes and commit and push to your production branch. In this example, that’s <code>main</code>.</p>
+            <p>Give Codex the live site link and the GitHub repository link. Ask it to make your changes and commit and push to your production branch. In this example, that’s <code>main</code>.</p><blockquote class="demo-prompt"><p>Use <span class="plugin-mention"><span aria-hidden="true">✏️</span> PEP Teaching Tools</span> to run Build a TESOL Self-Study Site to change the title to ENGL 020 Vocabulary Flashcards and commit to main.</p><span class="demo-prompt-chrome" aria-hidden="true"><span class="demo-prompt-attachment">+</span><span class="demo-prompt-send">↑</span></span></blockquote><p>If you use Google Docs for updates, consolidate your changes there and ask ChatGPT to sync everything at once.</p>
             <p>Check the update at the same live link once Cloudflare finishes publishing.</p>
             <p>Use the main site link you already share with students. A preview link shows a draft. To check the update, open a page you changed and try one activity or media file.</p>
             <p class="slide-source"><a href="https://github.com/michaeldeckerkfupm/gptskills-pd">This presentation’s GitHub repository</a> · <a href="https://gptskills-pd.kfupm-pep.workers.dev/">This presentation on Cloudflare</a></p>
@@ -1135,7 +1094,7 @@
         CC BY-SA 4.0
       </a>
       <span>Michael Decker (<a href="mailto:michael.decker@kfupm.edu.sa">michael.decker@kfupm.edu.sa</a>)</span>
-      <span>This project made extensive use of artificial intelligence.</span>
+      <span class="ai-disclosure">This project makes extensive use of artificial intelligence (obviously…)</span>
     </div>
   </footer>
   <script>
