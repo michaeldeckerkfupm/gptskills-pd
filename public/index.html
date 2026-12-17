@@ -339,15 +339,15 @@
     .theme-stack .tesol-capture:focus-within { z-index:5; }
     .kahoot-prompt-wrap { position:relative; isolation:isolate; }
     .kahoot-prompt-wrap .demo-prompt { position:relative; z-index:1; }
-    .robot-peek { position:absolute; bottom:100%; right:clamp(12px,5vw,64px); z-index:0; width:48px; height:66px; pointer-events:none; opacity:0; transform:translateY(67px); }
-    .robot-head { display:block; position:absolute; bottom:0; width:48px; height:66px; overflow:hidden; filter:drop-shadow(0 2px 2px #0005); }
-    .robot-skull { position:absolute; width:116px; height:auto; max-width:none; left:50%; top:-10px; transform:translateX(-50%); clip-path:polygon(44% 11%,56% 11%,60% 13%,63% 18%,63% 21%,65% 24%,65% 38%,64% 49%,63% 54%,65% 65%,58% 76%,56% 83%,44% 83%,42% 77%,35% 65%,37% 54%,35% 49%,35% 24%,37% 21%,37% 18%,40% 13%); }
-    .robot-thought { position:absolute; bottom:72px; right:0; width:max-content; max-width:min(235px,65vw); padding:8px 10px; border:1px solid #bec8c4; border-radius:14px; background:#fff; box-shadow:0 3px 8px #0002; color:#24332f; font-size:.8rem; line-height:1.3; opacity:0; }
-    .robot-thought::after { content:""; position:absolute; bottom:-10px; right:9px; width:6px; height:6px; border:1px solid #bec8c4; background:white; border-radius:50%; }
+    .robot-peek { position:absolute; bottom:100%; right:clamp(12px,5vw,64px); z-index:0; width:116px; height:78px; pointer-events:none; opacity:0; transform:translateY(79px); }
+    .robot-head { display:block; position:absolute; bottom:0; width:116px; height:78px; overflow:hidden; filter:drop-shadow(0 2px 2px #0005); }
+    .robot-skull { position:absolute; width:116px; height:auto; max-width:none; left:50%; top:-10px; transform:translateX(-50%); clip-path:polygon(44% 11%,56% 11%,60% 13%,63% 18%,63% 21%,65% 24%,65% 38%,64% 49%,63% 54%,65% 65%,68% 69%,74% 72%,80% 71%,89% 71%,98% 74%,100% 75%,100% 100%,0% 100%,0% 75%,2% 74%,11% 71%,20% 71%,26% 72%,32% 69%,35% 65%,37% 54%,35% 49%,35% 24%,37% 21%,37% 18%,40% 13%); }
+    .robot-thought { position:absolute; bottom:84px; right:30px; width:max-content; max-width:min(235px,65vw); padding:8px 10px; border:1px solid #bec8c4; border-radius:14px; background:#fff; box-shadow:0 3px 8px #0002; color:#24332f; font-size:.8rem; line-height:1.3; opacity:0; }
+    .robot-thought::after { content:""; position:absolute; bottom:-10px; right:25px; width:6px; height:6px; border:1px solid #bec8c4; background:white; border-radius:50%; }
     .kahoot-prompt-wrap.robot-active .robot-peek { animation:robot-peek 6s ease-in-out both; }
     .kahoot-prompt-wrap.robot-active .robot-thought { animation:robot-thought 6s ease-in-out both; }
     .manual-view .robot-peek { display:none; }
-    @keyframes robot-peek { 0%,100% {opacity:0;transform:translateY(67px)} 4% {opacity:1;transform:translateY(67px)} 18%,76% {opacity:1;transform:translateY(0)} 95% {opacity:1;transform:translateY(67px)} }
+    @keyframes robot-peek { 0%,100% {opacity:0;transform:translateY(79px)} 4% {opacity:1;transform:translateY(79px)} 18%,76% {opacity:1;transform:translateY(0)} 95% {opacity:1;transform:translateY(79px)} }
     @keyframes robot-thought { 0%,22%,78%,100% {opacity:0} 30%,70% {opacity:1} }
     @media (prefers-reduced-motion:reduce) { .kahoot-prompt-wrap.robot-active .robot-peek { animation:none;opacity:1;transform:none; } .kahoot-prompt-wrap.robot-active .robot-thought {animation:none;opacity:1;} }
     </style>
