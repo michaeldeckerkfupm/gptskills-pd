@@ -236,10 +236,15 @@
     #demo-install img, #demo-invoke img, #demo-kahoot img { max-height: 34vh; }
     .demo-dialog-body video { max-height: calc(100dvh - 8rem); }
     #tesol-features .demo-grid:not(:has(img, video)),
+    #tesol-document-sync .demo-grid:not(:has(img, video)),
     #tesol-netlify .demo-grid:not(:has(img, video)),
     #tesol-github-cloudflare .demo-grid:not(:has(img, video)) { display: none; }
     .hosting-workflow { display: grid; align-content: start; gap: .6rem; padding: 16px 20px; }
-    .hosting-flow { font-weight: 600; }
+    .slide-content .publishing-flow { display: grid; gap: 8px; padding: 0; margin: 0; list-style: none; }
+    .publishing-flow li { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 0; }
+    .publishing-flow li span { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; text-align: center; font-weight: 650; }
+    .publishing-flow svg { width: 21px; height: 21px; color: var(--accent); transform: rotate(90deg); }
+    #demo-ai-quote img { max-height: 36vh; }
     .keystrokes { margin-block: .2em; }
     .keystrokes kbd + kbd { margin-inline-start: .15em; }
     .keystrokes kbd {
@@ -329,7 +334,7 @@
       <nav class="grid" aria-label="Sections">
         <a class="panel card" href="#introduction"><strong>Introduction to ChatGPT Skills</strong></a>
         <a class="panel card" href="#efl-item-writer"><strong>EFL Item Writer</strong></a>
-        <a class="panel card" href="#tesol-self-study"><strong>Build a TESOL Self-Study Site</strong></a>
+        <a class="panel card" href="#tesol-self-study"><strong>Website Builder</strong></a>
       </nav>
     </section>
 
@@ -591,9 +596,14 @@
         </div>
       </article>
       <article class="slide" id="teacher-review" aria-labelledby="teacher-review-title" hidden>
-        <h2 id="teacher-review-title" tabindex="-1">The teacher makes the final call</h2>
+        <h2 id="teacher-review-title" tabindex="-1">You’re the expert</h2>
         <div class="slide-content">
           <p>Use AI for repetitive drafting and checking so you have more time for lesson planning and design.</p>
+          <figure class="media-demo screenshot-slot" id="demo-ai-quote" aria-label="A post about which tasks AI should handle">
+            <button class="media-trigger" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand the AI quote">
+              <img src="assets/ai-quote.png" width="585" height="334" alt="Stuart Neill’s post argues that AI should take on tedious tasks so people have time for creative work. It quotes Joanna Maciejewska’s example of wanting help with laundry and dishes so she can write and make art." loading="lazy">
+            </button>
+          </figure>
           <p>Treat generated material as a starting point. Check it against what students were taught, verify every key, and rework the assessment before giving it to students.</p>
         </div>
       </article>
@@ -685,7 +695,7 @@
         <article class="slide" id="tesol-convert-materials" aria-labelledby="tesol-convert-materials-title" hidden>
           <h3 id="tesol-convert-materials-title" tabindex="-1">Convert teaching materials</h3>
           <div class="slide-content">
-            <p>Turns worksheets, scans, quizzes, audio, and video into interactive self-study. Checks the text, answer keys, and media against the originals.</p>
+            <p>Use Codex in ChatGPT to turn worksheets, scans, quizzes, audio, and video into interactive self-study websites. Edit the copy in Google Docs if you like, then publish the site through the same workflow.</p>
             <p>Builds single activities, practice test collections, vocabulary reviews, and unit-based courses.</p>
             <p><a href="https://020-final-exam-practice-test.kfupm-pep.workers.dev/">Try the ENGL 020 practice test</a>.</p>
             <div class="demo-grid">
@@ -809,6 +819,31 @@
           </div>
         </article>
       </section>
+      <article class="slide" id="tesol-document-sync" aria-labelledby="tesol-document-sync-title" hidden>
+        <h2 id="tesol-document-sync-title" tabindex="-1">Easy edits with Google Drive (optional)</h2>
+        <div class="slide-content">
+          <p>Connect Google Drive in ChatGPT and share the links to your editing document and Images folder. You can edit the document directly whenever you want.</p>
+          <p>Put instructions for ChatGPT in square brackets. For a new or replacement image or recording, add the file to Images and write its filename under the right section.</p>
+          <p>When you’re ready, ask ChatGPT to sync and publish. It checks the document and Images folder for changes, then brings the site up to date. Edits you request in chat also go back into the editing document.</p>
+          <div class="demo-grid">
+            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-drive-app">
+              <figcaption>
+                <strong>Google Drive app in ChatGPT</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Google Drive app in ChatGPT">Expand</button>
+              </figcaption>
+              <div class="demo-preview"></div>
+            </figure>
+            <figure class="demo-slot screenshot-slot tesol-capture" id="demo-drive-project">
+              <figcaption>
+                <strong>Google Drive folder for this presentation</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Google Drive folder for this presentation">Expand</button>
+              </figcaption>
+              <div class="demo-preview"></div>
+            </figure>
+          </div>
+          <p class="slide-source"><a href="https://help.openai.com/en/articles/10929079-google-drive-app-and-setup-in-chatgpt">Google Drive setup</a></p>
+        </div>
+      </article>
       <article class="slide" id="tesol-convert-activity" aria-labelledby="tesol-convert-activity-title" hidden>
         <h2 id="tesol-convert-activity-title" tabindex="-1">How it works</h2>
         <div class="slide-content">
@@ -860,43 +895,44 @@
           <div class="demo-grid hosting-workflows">
             <section class="panel hosting-workflow" aria-labelledby="tesol-netlify-flow">
               <h3 class="demo-heading" id="tesol-netlify-flow"><a href="#tesol-netlify-package">Netlify</a></h3>
-              <p class="hosting-flow">Unzip → Netlify Drop → Live site</p>
+              <ol class="publishing-flow" aria-label="Netlify publishing flow"><li><span>Unzip the site</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></li><li><span>Upload to Netlify Drop</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></li><li><span>Share the live link</span></li></ol>
               <p>Quick setup. Upload a fresh copy for each update. Production deploys can use up free-plan credits.</p>
             </section>
             <section class="panel hosting-workflow" aria-labelledby="tesol-cloudflare-flow">
-              <h3 class="demo-heading" id="tesol-cloudflare-flow"><a href="#tesol-github-setup">GitHub and Cloudflare Workers</a></h3>
-              <p class="hosting-flow">GitHub → Cloudflare Workers → Live site</p>
+              <h3 class="demo-heading" id="tesol-cloudflare-flow"><a href="#tesol-cloudflare-workflow">GitHub and Cloudflare Workers</a></h3>
+              <ol class="publishing-flow" aria-label="Cloudflare Workers publishing flow"><li><span>Save the site to GitHub</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></li><li><span>Deploy with Cloudflare Workers</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></li><li><span>Share the live link</span></li></ol>
               <p>More setup up front. For a simple site, ongoing updates are usually free within Cloudflare’s free-plan limits.</p>
             </section>
           </div>
           <p class="slide-source"><a href="https://docs.netlify.com/deploy/deploy-types/production-deploy/">Netlify deploys</a> · <a href="https://developers.cloudflare.com/workers/ci-cd/builds/limits-and-pricing/">Cloudflare build limits</a></p>
         </div>
       </article>
-      <article class="slide" id="tesol-document-sync" aria-labelledby="tesol-document-sync-title" hidden>
-        <h2 id="tesol-document-sync-title" tabindex="-1">Connect Google Drive for website edits (optional)</h2>
-        <div class="slide-content">
-          <p>Connect Google Drive in ChatGPT and share the links to your editing document and Images folder. You can edit the document directly whenever you want.</p>
-          <p>Put instructions for ChatGPT in square brackets. For a new or replacement image or recording, add the file to Images and write its filename under the right section.</p>
-          <p>When you’re ready, ask ChatGPT to sync and publish. It checks the document and Images folder for changes, then brings the site up to date. Edits you request in chat also go back into the editing document.</p>
-          <p class="slide-source"><a href="https://help.openai.com/en/articles/10929079-google-drive-app-and-setup-in-chatgpt">Google Drive setup</a></p>
-        </div>
-      </article>
+
       <section class="slide-group" id="tesol-netlify" aria-labelledby="tesol-netlify-title" hidden>
         <h2 id="tesol-netlify-title">Netlify</h2>
         <article class="slide" id="tesol-netlify-package" aria-labelledby="tesol-netlify-package-title" hidden>
           <h3 id="tesol-netlify-package-title" tabindex="-1">1. Prepare the ZIP</h3>
           <div class="slide-content">
             <p>Ask ChatGPT to package the finished site for Netlify. Download the ZIP and extract the complete folder containing <code>index.html</code>.</p>
+            <div class="demo-grid">
+              <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-netlify-preview">
+                <figcaption>
+                  <strong>Demo website preview in ChatGPT</strong>
+                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Demo website preview in ChatGPT">Expand</button>
+                </figcaption>
+                <div class="demo-preview"></div>
+              </figure>
+            </div>
           </div>
         </article>
         <article class="slide" id="tesol-netlify-publish" aria-labelledby="tesol-netlify-publish-title" hidden>
           <h3 id="tesol-netlify-publish-title" tabindex="-1">2. Upload to Netlify Drop</h3>
           <div class="slide-content">
-            <p>Sign in and drag that folder into <a href="https://app.netlify.com/drop">Netlify Drop</a>. Netlify gives you a live URL.</p>
+            <p>Create a Netlify account or sign in. Drag the folder into <a href="https://app.netlify.com/drop">Netlify Drop</a>. Netlify gives you a live URL.</p>
             <div class="demo-grid">
               <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-netlify-drop">
                 <figcaption>
-                  <strong>Netlify Drop screen recording</strong>
+                  <strong>Netlify Drop demo recording</strong>
                   <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Netlify Drop screen recording">Expand</button>
                 </figcaption>
                 <div class="demo-preview">
@@ -916,7 +952,7 @@
             <div class="demo-grid">
               <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-netlify-settings">
                 <figcaption>
-                  <strong>Netlify project name and link</strong>
+                  <strong>Naming the Netlify project and making it public</strong>
                   <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Netlify project name and link">Expand</button>
                 </figcaption>
                 <div class="demo-preview">
@@ -929,29 +965,43 @@
       </section>
       <section class="slide-group" id="tesol-github-cloudflare" aria-labelledby="tesol-github-cloudflare-title" hidden>
         <h2 id="tesol-github-cloudflare-title">GitHub and Cloudflare Workers</h2>
+        <article class="slide" id="tesol-cloudflare-workflow" aria-labelledby="tesol-cloudflare-workflow-title" hidden>
+          <h3 id="tesol-cloudflare-workflow-title" tabindex="-1">Before you start</h3>
+          <div class="slide-content">
+            <ol class="publishing-flow" aria-label="How site updates reach Cloudflare Workers"><li><span>Ask Codex to commit and push to main</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></li><li><span>GitHub updates the main branch</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></li><li><span>Cloudflare Workers publishes to the same link</span></li></ol>
+            <p>Connect GitHub in Codex and allow it to save changes to your repository. If your workspace allows the Cloudflare app, you can connect it too. You can complete the setup in the Cloudflare dashboard.</p>
+            <div class="demo-grid">
+              <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-github-connection">
+                <figcaption>
+                  <strong>GitHub connection in Codex</strong>
+                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand GitHub connection in Codex">Expand</button>
+                </figcaption>
+                <div class="demo-preview"></div>
+              </figure>
+              <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-cloudflare-plugin">
+                <figcaption>
+                  <strong>Cloudflare app in ChatGPT</strong>
+                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Cloudflare app in ChatGPT">Expand</button>
+                </figcaption>
+                <div class="demo-preview"></div>
+              </figure>
+            </div>
+          </div>
+        </article>
         <article class="slide" id="tesol-github-setup" aria-labelledby="tesol-github-setup-title" hidden>
           <h3 id="tesol-github-setup-title" tabindex="-1">1. Put the site on GitHub</h3>
           <div class="slide-content">
             <ol>
               <li>Create a GitHub repository for your site files and copy its link.</li>
-              <li>Give Codex access to the repository and ask it to save the finished site files there.</li>
+              <li>Give Codex the repository link and ask it to prepare the site for Cloudflare Workers and save the finished files to GitHub.</li>
             </ol>
-            <p>A repository is where GitHub stores your site files. For an existing site, give Codex the current repository link. Give Codex permission to save changes there.</p>
-            <p>For a new site, tell Codex to prepare it for Cloudflare Workers. Give Codex the name you’ll use in Cloudflare and ask it to include the setup file that tells Cloudflare where your website files are.</p>
+            <p>A repository is where GitHub stores your site files. For an existing site, use its current repository.</p>
+            <p>For a new site, give Codex the name you’ll use in Cloudflare and ask it to include the Workers configuration file.</p>
             <div class="demo-grid">
               <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-demo-repository">
                 <figcaption>
                   <strong>Demo GitHub repository</strong>
                   <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Demo GitHub repository">Expand</button>
-                </figcaption>
-                <div class="demo-preview">
-                  <!-- Add the screenshot here. -->
-                </div>
-              </figure>
-              <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-github-plugin">
-                <figcaption>
-                  <strong>GitHub plugin</strong>
-                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand GitHub plugin">Expand</button>
                 </figcaption>
                 <div class="demo-preview">
                   <!-- Add the screenshot here. -->
@@ -964,25 +1014,16 @@
           <h3 id="tesol-cloudflare-publish-title" tabindex="-1">2. Publish with Cloudflare Workers</h3>
           <div class="slide-content">
             <p>In Cloudflare, open <strong>Workers &amp; Pages → Create application</strong>. Select <strong>GitHub</strong>, choose your site’s repository, and select <strong>Save and Deploy</strong>. Copy the live link ending in <code>workers.dev</code>.</p>
-            <p>If the site is already online on Workers, use its current Worker. For a new site, allow Cloudflare to access the repository when GitHub asks. Use the same Worker name you gave Codex and choose the branch that publishes to your site. In the demo, that’s <code>main</code>.</p>
+            <p>For a new site, allow Cloudflare to access the repository when GitHub asks. Use the same Worker name you gave Codex and choose <code>main</code> as the production branch for this example. If your site is already online, use its current Worker and production branch.</p>
             <p>For a simple site built with HTML, CSS, and JavaScript, leave <strong>Build command</strong> blank and keep <code>npx wrangler deploy</code> in <strong>Deploy command</strong>.</p>
             <div class="demo-grid">
               <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-cloudflare-creation">
                 <figcaption>
-                  <strong>Cloudflare setup screen recording</strong>
-                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Cloudflare setup screen recording">Expand</button>
+                  <strong>Cloudflare setup screenshot</strong>
+                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Cloudflare setup screenshot">Expand</button>
                 </figcaption>
                 <div class="demo-preview">
                   <!-- Add a thumbnail image and a template containing a video with controls. -->
-                </div>
-              </figure>
-              <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-cloudflare-plugin">
-                <figcaption>
-                  <strong>Cloudflare plugin</strong>
-                  <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Cloudflare plugin">Expand</button>
-                </figcaption>
-                <div class="demo-preview">
-                  <!-- Add the screenshot here. -->
                 </div>
               </figure>
             </div>
@@ -993,7 +1034,7 @@
         <article class="slide" id="tesol-publish-updates" aria-labelledby="tesol-publish-updates-title" hidden>
           <h3 id="tesol-publish-updates-title" tabindex="-1">3. Publish updates</h3>
           <div class="slide-content">
-            <p>Give Codex the GitHub link and the live site link. Ask it to make your changes and save them to the branch linked to your live site.</p>
+            <p>Give Codex the live site link and the GitHub repository link. Ask it to make your changes and commit and push to your production branch. In this example, that’s <code>main</code>.</p>
             <p>Check the update at the same live link once Cloudflare finishes publishing.</p>
             <p>Use the main site link you already share with students. A preview link shows a draft. To check the update, open a page you changed and try one activity or media file.</p>
             <p class="slide-source"><a href="https://github.com/michaeldeckerkfupm/gptskills-pd">This presentation’s GitHub repository</a> · <a href="https://gptskills-pd.kfupm-pep.workers.dev/">This presentation on Cloudflare</a></p>
