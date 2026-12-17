@@ -321,6 +321,22 @@
     .theme-stack .tesol-capture:has(img) figcaption [data-expand-demo] {top:4px;right:4px;}
     .hosting-pro,.hosting-con {display:block; padding:12px; border-radius:8px; margin-top:8px; background:#e6f3ee; border-left:4px solid #287265;}
     .hosting-con {background:#fff2df; border-color:#a74815;}
+    /* Keep screenshots centered and distinguish their expand control from video playback. */
+    .media-demo { width:fit-content; max-width:100%; margin-inline:auto; }
+    .media-trigger:not(.video-trigger)::after {
+      content:""; position:absolute; top:10px; right:10px; width:40px; height:40px;
+      border-radius:8px; background:#fffd url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2318312e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3H3v6m0-6 6 6m6-6h6v6m0-6-6 6M3 15v6h6m-6 0 6-6m12 0v6h-6m6 0-6-6'/%3E%3C/svg%3E") center/24px no-repeat;
+      box-shadow:0 2px 6px #0002; pointer-events:none;
+    }
+    .screenshot-slot.tesol-capture:has(img) [data-expand-demo]::after {
+      content:""; display:block; width:24px; height:24px; margin:auto;
+      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2318312e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3H3v6m0-6 6 6m6-6h6v6m0-6-6 6M3 15v6h6m-6 0 6-6m12 0v6h-6m6 0-6-6'/%3E%3C/svg%3E") center/contain no-repeat;
+    }
+    .comparison-grid .demo-preview img { aspect-ratio:auto; object-fit:contain; height:auto; max-height:52vh; }
+    #teacher-review .slide-content { row-gap:clamp(22px,4vh,48px); }
+    .manual-view #teacher-review .slide-content { row-gap:16px; }
+    #demo-build-output figcaption { margin-top:10px; text-align:center; font-size:.82rem; color:var(--muted); }
+    .theme-stack .tesol-capture:focus-within { z-index:5; }
     </style>
 </head>
 <body>
@@ -505,7 +521,7 @@
       <article class="slide" id="bad-distractors" aria-labelledby="bad-distractors-title" hidden>
         <h2 id="bad-distractors-title" tabindex="-1">Bad MCQs?</h2>
         <div class="slide-content">
-          <p>AI often makes errors in reasoning (no offense to the ChatGPT agent updating this website), and MCQs can look valid but not hold up to scrutiny. Common problems with AI-generated MCQs include:</p>
+          <p>AI often makes errors in reasoning, and MCQs can look valid but not hold up to scrutiny. Common problems with AI-generated MCQs include:</p>
           <ul>
             <li>Distractors can be ruled out or the key can be figured out without reading or listening to the text.</li>
             <li>The question structure makes distractors easy to rule out or answer choices more or less likely (e.g. total generalization clues such as <em>always</em> and <em>never</em>, or “all of the above”).</li>
@@ -539,6 +555,7 @@
             <button class="media-trigger" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand sample reading and questions">
               <img src="assets/build-a-question-set.png" width="1394" height="1402" alt="Earlier 120-word sample: part of the reading about a college lunch counter, followed by the first three multiple-choice questions." loading="lazy">
             </button>
+            <figcaption>Earlier sample using a 120-word text.</figcaption>
           </figure>
         </div>
       </article>
@@ -1102,6 +1119,7 @@
         CC BY-SA 4.0
       </a>
       <span>Michael Decker (<a href="mailto:michael.decker@kfupm.edu.sa">michael.decker@kfupm.edu.sa</a>)</span>
+      <span>This project made extensive use of artificial intelligence.</span>
     </div>
   </footer>
   <script>
@@ -1346,3 +1364,4 @@
   </script>
 </body>
 </html>
+
