@@ -286,7 +286,21 @@
       .brand h1 { grid-column: 1 / -1; grid-row: 2; }
       .header-controls { grid-column: 2; grid-row: 1; }
     }
-  </style>
+  /* Sync: comparison and stacked course-theme captures */
+    #tesol-websites-title { position: static; width:auto; height:auto; padding:0; margin:0; overflow: visible; clip-path:none; white-space:normal; }
+    .demo-preview img { margin-inline:auto; }
+    .theme-stack { position:relative; width:min(100%, 760px); margin-inline:auto; display:flex; flex-direction:column; isolation:isolate; }
+    .theme-stack .tesol-capture { position:relative; padding:0; border:0; background:transparent; border-radius:0; margin:0; width:100%; }
+    .theme-stack .tesol-capture + .tesol-capture { margin-top:-61%; }
+    .theme-stack .demo-preview img { width:100%; height:auto; mask-image:linear-gradient(to bottom, black 0%, black 40%, transparent 100%); }
+    .theme-stack figcaption { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
+    .theme-stack figcaption:focus-within { clip-path:none; width:auto; height:auto; overflow:visible; right:0; top:0; z-index:5; background:white; }
+    .theme-stack .tesol-capture:last-child { z-index:3; }
+    .comparison-grid { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
+    .comparison-grid figure { display:flex; flex-direction:column-reverse; }
+    .comparison-grid .demo-preview img { width:100%; object-fit:contain; object-position:top; }
+    @media(max-width:600px) { .comparison-grid {grid-template-columns: 1fr;} }
+    </style>
 </head>
 <body>
   <header class="brand">
@@ -547,14 +561,14 @@
         </div>
       </article>
       <article class="slide" id="chain-of-verification" aria-labelledby="chain-of-verification-title" hidden>
-        <h2 id="chain-of-verification-title" tabindex="-1">Build in Chain-of-Verification</h2>
+        <h2 id="chain-of-verification-title" tabindex="-1">Use Chain-of-Verification for Critical Tasks</h2>
         <div class="slide-content">
           <p><strong>Chain-of-Verification (CoVe)</strong> is a four-step prompting technique. Draft an answer, turn possible errors into specific verification questions, answer those questions independently, and revise using the findings.</p>
           <ol>
-            <li><strong>Draft.</strong> Use EFL Item Writer to write a 120-word B1 passage from the supplied <em>Life Intermediate</em> unit, with comprehension questions and a key.</li>
-            <li><strong>Plan the checks.</strong> Have the AI write verification questions about which unit targets appear in the passage and what evidence supports each answer.</li>
-            <li><strong>Verify.</strong> In a fresh chat, share the unit, the passage, the items, and the verification questions. Keep the draft key out of that chat. Ask for the answer to each item and the line that supports it.</li>
-            <li><strong>Revise.</strong> Compare those answers with the draft key, fix unsupported or ambiguous items, and recheck the revised set.</li>
+            <li><strong>Draft.</strong> Generate material using the EFL Item Writer skill.</li>
+            <li><strong>Plan the checks.</strong> Have the EFL Item Writer skill generate validation questions for CoVe.</li>
+            <li><strong>Verify.</strong> In a fresh chat, share the generated material, supporting documents like book PDFs or vocabulary lists, and the verification questions. Keep the draft key out of that chat. Ask for the answer to each item and the justification.</li>
+            <li><strong>Revise.</strong> Compare those responses with the draft key, fix unsupported or ambiguous items, address other issues raised by the CoVe check, and review the revised set.</li>
           </ol>
           <p class="slide-source">Dhuliawala et al., <cite>Chain-of-Verification Reduces Hallucination in Large Language Models</cite><br>
             <a href="https://arxiv.org/abs/2309.11495v1">Original arXiv preprint (September 2023)</a> ·
@@ -598,12 +612,13 @@
       <article class="slide" id="teacher-review" aria-labelledby="teacher-review-title" hidden>
         <h2 id="teacher-review-title" tabindex="-1">You’re the expert</h2>
         <div class="slide-content">
-          <p>Use AI for repetitive drafting and checking so you have more time for lesson planning and design.</p>
           <figure class="media-demo screenshot-slot" id="demo-ai-quote" aria-label="A post about which tasks AI should handle">
             <button class="media-trigger" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand the AI quote">
               <img src="assets/ai-quote.png" width="585" height="334" alt="Stuart Neill’s post argues that AI should take on tedious tasks so people have time for creative work. It quotes Joanna Maciejewska’s example of wanting help with laundry and dishes so she can write and make art." loading="lazy">
             </button>
           </figure>
+          <p>Use AI for repetitive drafting and checking so you have more time for lesson planning and design.</p>
+          
           <p>Treat generated material as a starting point. Check it against what students were taught, verify every key, and rework the assessment before giving it to students.</p>
         </div>
       </article>
@@ -677,12 +692,13 @@
               </figure>
             </li>
           </ul>
+          <p>This presentation was also built using this tool!</p>
         </div>
       </article>
       <article class="slide" id="tesol-student-response" aria-labelledby="tesol-student-response-title" hidden>
         <h2 id="tesol-student-response-title" tabindex="-1">Site traffic before the final exam</h2>
         <div class="slide-content">
-          <p>The sites shown in the chart recorded <strong>almost 95,000 web requests</strong> in the 30 days before the final exam.</p>
+          <p>There was a strong response from students. These websites recorded <strong>almost 95,000 web requests</strong> in the 30 days before the final exam.</p>
           <figure class="media-demo screenshot-slot" id="demo-tesol-traffic-stats" aria-label="Web requests by site">
             <button class="media-trigger" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand traffic chart">
               <img src="assets/traffic-stats.png" width="1015" height="664" alt="Cloudflare recorded 76,370 requests for 010 supplemental materials and 16,750 for 010 vocabulary review. The 020 practice test recorded about 1,110, AM vocabulary review recorded 300, and 020 integrated materials recorded 110." loading="lazy">
@@ -713,9 +729,7 @@
                   <strong>Practice test website</strong>
                   <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Practice test website">Expand</button>
                 </figcaption>
-                <div class="demo-preview">
-                  <!-- Add the screenshot here. -->
-                </div>
+                <div class="demo-preview"><img src="assets/020-theme.webp" alt="ENGL 020 practice test landing page" loading="lazy"></div>
               </figure>
             </div>
           </div>
@@ -759,61 +773,51 @@
         <article class="slide" id="tesol-course-templates" aria-labelledby="tesol-course-templates-title" hidden>
           <h3 id="tesol-course-templates-title" tabindex="-1">Match the course template</h3>
           <div class="slide-content">
-            <p>Applies the 010, 020, or 021 theme, with a consistent header and KFUPM branding. The layout adjusts to phones and computers.</p>
+            <p>Applies the 010, 020, or 021 theme, with a consistent color scheme, visual language, and KFUPM branding. The layout adjusts to phones and computers.</p>
             <p>See the layouts for <a href="https://010-supplements.kfupm-pep.workers.dev/">ENGL 010 (teal)</a>, <a href="https://020-final-exam-practice-test.kfupm-pep.workers.dev/">ENGL 020 (purple)</a>, and <a href="https://021-final-exam-practice-test.kfupm-pep.workers.dev/">ENGL 021 (warm orange)</a>.</p>
-            <div class="demo-grid">
+            <div class="theme-stack">
               <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-010-theme">
                 <figcaption>
                   <strong>010 template (teal)</strong>
                   <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand 010 template">Expand</button>
                 </figcaption>
-                <div class="demo-preview">
-                  <!-- Add the screenshot here. -->
-                </div>
+                <div class="demo-preview"><img src="assets/010-theme.webp" alt="ENGL 010 supplemental materials with teal header and pale green background" loading="lazy"></div>
               </figure>
               <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-020-theme">
                 <figcaption>
                   <strong>020 template (purple)</strong>
                   <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand 020 template">Expand</button>
                 </figcaption>
-                <div class="demo-preview">
-                  <!-- Add the screenshot here. -->
-                </div>
+                <div class="demo-preview"><img src="assets/020-theme.webp" alt="ENGL 020 practice test with purple header and pale lavender background" loading="lazy"></div>
               </figure>
               <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-021-theme">
                 <figcaption>
                   <strong>021 template (warm orange)</strong>
                   <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand 021 template">Expand</button>
                 </figcaption>
-                <div class="demo-preview">
-                  <!-- Add the screenshot here. -->
-                </div>
+                <div class="demo-preview"><img src="assets/021-theme.webp" alt="ENGL 021 practice test with warm orange header and cream background" loading="lazy"></div>
               </figure>
             </div>
           </div>
         </article>
         <article class="slide" id="tesol-learner-copy" aria-labelledby="tesol-learner-copy-title" hidden>
-          <h3 id="tesol-learner-copy-title" tabindex="-1">Keep the copy students need</h3>
+          <h3 id="tesol-learner-copy-title" tabindex="-1">Remove Decorative Language</h3>
           <div class="slide-content">
-            <p>Removes decorative and promotional copy. Keeps task directions, navigation, and feedback.</p>
-            <div class="demo-grid">
+            <p>AI is notorious for adding unnecessary slop. The skill removes decorative and promotional copy, keeping task directions, navigation, and feedback.</p>
+            <div class="demo-grid comparison-grid">
               <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-decorative-copy">
                 <figcaption>
                   <strong>With decorative copy</strong>
                   <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand example with decorative copy">Expand</button>
                 </figcaption>
-                <div class="demo-preview">
-                  <!-- Add the screenshot here. -->
-                </div>
+                <div class="demo-preview"><img src="assets/020-extra-copy.webp" alt="Generated example of a generic AI-designed exam practice website with promotional text" loading="lazy"></div>
               </figure>
               <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-concise-copy">
                 <figcaption>
-                  <strong>With task directions and navigation</strong>
+                  <strong>Actual 020 practice test</strong>
                   <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand example with task directions and navigation">Expand</button>
                 </figcaption>
-                <div class="demo-preview">
-                  <!-- Add the screenshot here. -->
-                </div>
+                <div class="demo-preview"><img src="assets/020-theme.webp" alt="Actual ENGL 020 practice test with concise instructions and KFUPM branding" loading="lazy"></div>
               </figure>
             </div>
           </div>
@@ -831,14 +835,14 @@
                 <strong>Google Drive app in ChatGPT</strong>
                 <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Google Drive app in ChatGPT">Expand</button>
               </figcaption>
-              <div class="demo-preview"></div>
+              <div class="demo-preview"><img src="assets/google-drive-plugin.webp" alt="Google Drive plugin in ChatGPT" loading="lazy"></div>
             </figure>
             <figure class="demo-slot screenshot-slot tesol-capture" id="demo-drive-project">
               <figcaption>
-                <strong>Google Drive folder for this presentation</strong>
-                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Google Drive folder for this presentation">Expand</button>
+                <strong>Google Docs editing copy for this presentation</strong>
+                <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Google Docs editing copy for this presentation">Expand</button>
               </figcaption>
-              <div class="demo-preview"></div>
+              <div class="demo-preview"><img src="assets/google-doc-editing.webp" alt="Editable Google Doc for this presentation" loading="lazy"></div>
             </figure>
           </div>
           <p class="slide-source"><a href="https://help.openai.com/en/articles/10929079-google-drive-app-and-setup-in-chatgpt">Google Drive setup</a></p>
@@ -882,9 +886,7 @@
                 <strong>Final product</strong>
                 <button class="control" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Final product">Expand</button>
               </figcaption>
-              <div class="demo-preview">
-                <!-- Add the screenshot here. -->
-              </div>
+              <div class="demo-preview"><img src="assets/020-theme.webp" alt="Finished ENGL 020 practice test landing page" loading="lazy"></div>
             </figure>
           </div>
         </div>
@@ -901,7 +903,7 @@
             <section class="panel hosting-workflow" aria-labelledby="tesol-cloudflare-flow">
               <h3 class="demo-heading" id="tesol-cloudflare-flow"><a href="#tesol-cloudflare-workflow">GitHub and Cloudflare Workers</a></h3>
               <ol class="publishing-flow" aria-label="Cloudflare Workers publishing flow"><li><span>Save the site to GitHub</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></li><li><span>Deploy with Cloudflare Workers</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></li><li><span>Share the live link</span></li></ol>
-              <p>More setup up front. For a simple site, ongoing updates are usually free within Cloudflare’s free-plan limits.</p>
+              <p>More setup up front. For a simple site, ongoing updates are generally within Cloudflare’s free-plan limits. Cloudflare also offers AI services with free usage allowances that can be integrated into websites.</p>
             </section>
           </div>
           <p class="slide-source"><a href="https://docs.netlify.com/deploy/deploy-types/production-deploy/">Netlify deploys</a> · <a href="https://developers.cloudflare.com/workers/ci-cd/builds/limits-and-pricing/">Cloudflare build limits</a></p>
