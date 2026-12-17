@@ -419,8 +419,8 @@
 .manual-view .slide-group .slide {padding-block:20px}
 .manual-view .section-title-slide {padding-top:18px;padding-bottom:10px}
 .manual-view #intro-content > h2 {display:none}
-.manual-view .media-trigger img,.manual-view .demo-preview img {max-height:65vh;object-fit:contain}
-.manual-view .comparison-grid .demo-preview img {max-height:60vh}
+.manual-view .media-trigger img,.manual-view .demo-preview img {max-height:70vh;object-fit:contain}
+.manual-view .comparison-grid .demo-preview img {max-height:66vh}
 .manual-view .website-card {font-size:.9rem}
 .manual-view .website-card .control {min-height:36px;font-size:.8rem}
 .manual-view .website-card .website-qr img {width:min(100%,6.5rem)}
@@ -457,14 +457,16 @@ body.on-deck:not(:has(.manual-view)) #tesol-hosting .publishing-flow {gap:4px}
 body.on-deck:not(:has(.manual-view)) #tesol-hosting .publishing-flow li {gap:4px}
 body.on-deck:not(:has(.manual-view)) #tesol-hosting .publishing-flow li span {padding:5px 8px}
 body.on-deck:not(:has(.manual-view)) #tesol-hosting .publishing-flow svg {height:15px}
-body.on-deck:not(:has(.manual-view)) #demo-cloudflare-domains img {max-height:32vh}
+body.on-deck:not(:has(.manual-view)) #demo-cloudflare-domains img {max-height:38vh}
 @media(min-width:830px){
+  body.on-deck:not(:has(.manual-view)) .demo-grid .media-trigger img,
+  body.on-deck:not(:has(.manual-view)) .demo-grid .demo-preview img {max-height:38vh}
   body.on-deck:not(:has(.manual-view)) :is(#install-a-skill,#invoke-a-skill,#build-a-question-set,#tesol-document-sync,#tesol-netlify-share,#tesol-github-setup,#tesol-cloudflare-publish) .slide-content {grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;column-gap:24px}
   body.on-deck:not(:has(.manual-view)) :is(#install-a-skill,#invoke-a-skill,#build-a-question-set,#tesol-document-sync,#tesol-netlify-share,#tesol-github-setup,#tesol-cloudflare-publish) .slide-content > * {grid-column:1}
   body.on-deck:not(:has(.manual-view)) :is(#install-a-skill,#invoke-a-skill,#build-a-question-set,#tesol-document-sync,#tesol-netlify-share,#tesol-github-setup,#tesol-cloudflare-publish) .slide-content > :is(figure,.demo-grid) {grid-column:2;grid-row:1/span 8;align-self:center}
   body.on-deck:not(:has(.manual-view)) :is(#tesol-netlify-share,#tesol-github-setup,#tesol-cloudflare-publish,#tesol-document-sync) .demo-grid {grid-template-columns:1fr;gap:10px}
-  body.on-deck:not(:has(.manual-view)) :is(#tesol-netlify-share,#tesol-github-setup,#tesol-cloudflare-publish,#tesol-document-sync) .demo-grid img {max-height:24vh}
-  body.on-deck:not(:has(.manual-view)) :is(#install-a-skill,#invoke-a-skill,#build-a-question-set) .media-trigger img {max-height:48vh}
+  body.on-deck:not(:has(.manual-view)) :is(#tesol-netlify-share,#tesol-github-setup,#tesol-cloudflare-publish,#tesol-document-sync) .demo-grid img {max-height:27vh}
+  body.on-deck:not(:has(.manual-view)) :is(#install-a-skill,#invoke-a-skill,#build-a-question-set) .media-trigger img {max-height:53vh}
   body.on-deck:not(:has(.manual-view)) #tesol-course-templates .slide-content {grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-items:center}
   body.on-deck:not(:has(.manual-view)) #tesol-course-templates .slide-content > p {grid-column:1}
   body.on-deck:not(:has(.manual-view)) #tesol-course-templates .theme-stack {grid-column:2;grid-row:1/span 2}
