@@ -337,6 +337,20 @@
     .manual-view #teacher-review .slide-content { row-gap:16px; }
     #demo-build-output figcaption { margin-top:10px; text-align:center; font-size:.82rem; color:var(--muted); }
     .theme-stack .tesol-capture:focus-within { z-index:5; }
+    .kahoot-prompt-wrap { position:relative; isolation:isolate; }
+    .kahoot-prompt-wrap .demo-prompt { position:relative; z-index:1; }
+    .robot-peek { position:absolute; bottom:100%; right:clamp(12px,5vw,64px); z-index:0; width:36px; height:44px; pointer-events:none; opacity:0; transform:translateY(44px); }
+    .robot-head { display:block; position:absolute; bottom:0; width:34px; height:36px; border-radius:13px 13px 9px 9px; border:2px solid #394346; background:linear-gradient(115deg,#e8ebed,#a7b3b8 43%,#5b696f 70%,#d9dfe1); box-shadow:inset 0 -7px 0 #67757c; }
+    .robot-head::before { content:""; position:absolute; top:10px; left:4px; width:23px; height:8px; border-radius:5px; background:radial-gradient(circle at 25% 50%,#ff5252 0 2px,#321313 3px 4px,transparent 5px),radial-gradient(circle at 75% 50%,#ff5252 0 2px,#321313 3px 4px,transparent 5px),#243035; }
+    .robot-head::after { content:""; width:14px; height:5px; background:repeating-linear-gradient(90deg,#b5c3ca 0 2px,#3d4a50 2px 3px); position:absolute; left:9px; bottom:5px; border-radius:1px; }
+    .robot-thought { position:absolute; bottom:48px; right:0; width:max-content; max-width:min(235px,65vw); padding:8px 10px; border:1px solid #bec8c4; border-radius:14px; background:#fff; box-shadow:0 3px 8px #0002; color:#24332f; font-size:.8rem; line-height:1.3; opacity:0; }
+    .robot-thought::after { content:""; position:absolute; bottom:-10px; right:9px; width:6px; height:6px; border:1px solid #bec8c4; background:white; border-radius:50%; }
+    .kahoot-prompt-wrap.robot-active .robot-peek { animation:robot-peek 6s ease-in-out both; }
+    .kahoot-prompt-wrap.robot-active .robot-thought { animation:robot-thought 6s ease-in-out both; }
+    .manual-view .robot-peek { display:none; }
+    @keyframes robot-peek { 0%,100% {opacity:0;transform:translateY(44px)} 4% {opacity:1;transform:translateY(44px)} 18%,76% {opacity:1;transform:translateY(0)} 95% {opacity:1;transform:translateY(44px)} }
+    @keyframes robot-thought { 0%,22%,78%,100% {opacity:0} 30%,70% {opacity:1} }
+    @media (prefers-reduced-motion:reduce) { .kahoot-prompt-wrap.robot-active .robot-peek { animation:none;opacity:1;transform:none; } .kahoot-prompt-wrap.robot-active .robot-thought {animation:none;opacity:1;} }
     </style>
 </head>
 <body>
@@ -636,13 +650,16 @@
       <article class="slide" id="kahoot-maker" aria-labelledby="kahoot-maker-title" hidden>
         <h2 id="kahoot-maker-title" tabindex="-1">Bonus: Kahoot Maker</h2>
         <div class="slide-content">
+          <div class="kahoot-prompt-wrap">
+          <div class="robot-peek" aria-hidden="true"><span class="robot-head"></span><span class="robot-thought">I should spare this one. He always said, “Please.”</span></div>
           <blockquote class="demo-prompt">
-            <p>Use <span class="plugin-mention"><span aria-hidden="true">✏️</span> PEP Teaching Tools</span> to run EFL Item Writer and turn my attached list of final-exam practice questions into a Kahoot. Use my answer key and export the questions in the Kahoot spreadsheet template as an <code>.xlsx</code> file.</p>
+            <p>Use <span class="plugin-mention"><span aria-hidden="true">✏️</span> PEP Teaching Tools</span> Please make a Kahoot…</p>
             <span class="demo-prompt-chrome" aria-hidden="true">
               <span class="demo-prompt-attachment">+</span>
               <span class="demo-prompt-send">↑</span>
             </span>
           </blockquote>
+          </div>
           <p>In Kahoot, choose <strong>Add → Import → Import spreadsheet</strong> and upload the file.</p>
           <figure class="media-demo screenshot-slot" id="demo-kahoot" aria-label="Upload the spreadsheet to Kahoot">
             <button class="media-trigger" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Kahoot upload screenshot">
@@ -1243,6 +1260,20 @@
       if (slide) link.href = '#' + slide.id;
     }
 
+    let robotSeen = false;
+    let robotDelay;
+    let robotHide;
+    const robotWrap = document.querySelector('.kahoot-prompt-wrap');
+    function updateRobot(inManual, slideId) {
+      clearTimeout(robotDelay); clearTimeout(robotHide);
+      robotWrap.classList.remove('robot-active');
+      if (inManual || slideId !== 'kahoot-maker' || robotSeen) return;
+      robotDelay = setTimeout(() => {
+        robotSeen = true;
+        robotWrap.classList.add('robot-active');
+        robotHide = setTimeout(() => robotWrap.classList.remove('robot-active'), 6100);
+      }, 800);
+    }
     function showSection() {
       hidePresentationControls();
       const target = location.hash.slice(1);
@@ -1263,6 +1294,7 @@
       deck.hidden = !inManual && !onSlides;
       document.body.classList.toggle('on-deck', !deck.hidden);
       deck.classList.toggle('manual-view', inManual);
+      updateRobot(inManual, slideId);
       headerMenu.open = false;
       slides.forEach((slide, index) => {
         slide.hidden = inManual
