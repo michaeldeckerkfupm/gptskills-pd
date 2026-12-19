@@ -487,6 +487,22 @@ body.on-deck:not(:has(.manual-view)) #demo-cloudflare-domains img {max-height:38
 .presenting #slide-position {font-size:.9rem}
 .presenting .toolbar {z-index:20}
 
+/* Fullscreen only: center the active slide as a whole; allow tall slides to scroll naturally. */
+html:fullscreen body.presenting.on-deck #deck:not(.manual-view) > :is(.slide,.slide-group):not([hidden]) {
+  display:grid;
+  align-content:center;
+  min-height:calc(100dvh - 24px);
+}
+html:fullscreen body.presenting.on-deck #deck:not(.manual-view) > .slide-group:not([hidden]) {
+  padding-block:clamp(18px,3vw,36px);
+}
+html:fullscreen body.presenting.on-deck #deck:not(.manual-view) > .slide-group > h2 {
+  padding-block:0;
+}
+html:fullscreen body.presenting.on-deck #deck:not(.manual-view) > .slide-group > .slide {
+  padding-block:12px 0;
+}
+
 </style>
 </head>
 <body>
