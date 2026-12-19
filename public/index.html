@@ -504,16 +504,26 @@ body.presenting.on-deck #deck:not(.manual-view) > .slide-group > .slide {
 }
 
 
-/* Keep flow boxes and arrows aligned in windowed, fullscreen, and manual views. */
-#tesol-cloudflare-workflow .publishing-flow {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;align-items:stretch}
-#tesol-cloudflare-workflow .publishing-flow li {position:relative;display:flex;min-width:0;align-items:stretch}
-#tesol-cloudflare-workflow .publishing-flow li span {flex:1;display:grid;place-items:center;box-sizing:border-box}
-#tesol-cloudflare-workflow .publishing-flow li svg {position:absolute;top:50%;left:100%;margin-left:2px;transform:translateY(-50%);}
-#tesol-hosting .hosting-workflow {min-width:0}
-#tesol-hosting .publishing-flow li span {box-sizing:border-box}
+/* Consistent publishing flow geometry in all modes. */
+#deck #tesol-cloudflare-workflow .publishing-flow {display:grid;max-width:none;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;align-items:stretch}
+#deck #tesol-cloudflare-workflow .publishing-flow li {position:relative;display:flex;flex-direction:column;min-width:0;align-items:stretch;margin:0;padding:0}
+#deck #tesol-cloudflare-workflow .publishing-flow li span {flex:1;display:grid;place-items:center;box-sizing:border-box}
+#deck #tesol-cloudflare-workflow .publishing-flow li svg {position:absolute;top:50%;left:100%;margin:0 0 0 2px;transform:translateY(-50%)}
+#deck #tesol-hosting .hosting-workflow {min-width:0}
+#deck #tesol-hosting .publishing-flow li {margin:0}
+#deck #tesol-hosting .publishing-flow li span {box-sizing:border-box}
+#deck #efl-item-writer-content .feature-groups {display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+#deck #efl-item-writer-content .feature-groups h3 {margin:0 0 6px}
+#deck #efl-item-writer-content .feature-groups ul {margin:0}
+#deck #efl-item-writer-content .feature-groups section:last-child {grid-column:1/-1}
+@media(min-width:721px){
+ body.on-deck:not(:has(.manual-view)) #deck #tesol-netlify-share .slide-content > .demo-grid {grid-row:1/span 3}
+ body.on-deck:not(:has(.manual-view)) #deck #tesol-netlify-share .slide-content > p:last-child {grid-column:1/-1;grid-row:4}
+}
 @media(max-width:720px){
- #tesol-cloudflare-workflow .publishing-flow {grid-template-columns:1fr;gap:8px}
- #tesol-cloudflare-workflow .publishing-flow li svg {position:static;transform:rotate(90deg);margin:0 auto}
+ #deck #tesol-cloudflare-workflow .publishing-flow {grid-template-columns:1fr;gap:8px}
+ #deck #tesol-cloudflare-workflow .publishing-flow li svg {position:static;transform:rotate(90deg);margin:0 auto}
+ #deck #efl-item-writer-content .feature-groups {grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -682,13 +692,13 @@ body.presenting.on-deck #deck:not(.manual-view) > .slide-group > .slide {
       <article class="slide section-body-first" id="efl-item-writer-content" aria-labelledby="efl-item-writer-title" hidden>
         <h2 id="efl-item-writer-title" tabindex="-1">What the EFL Item Writer does</h2>
         <div class="slide-content">
-<h3 class="demo-heading">Item Writing:</h3><ul><li>Aligns pacing guides, unit plans, CEFR level, and course learning outcomes to plan which skills, units, and language points to test and how many questions each gets.</li><li>Writes vocabulary and grammar MCQs and gap-fills, reading and listening texts and comprehension questions, speaking and writing prompts, and other assessment material.</li><li>Builds parallel and shuffled versions for paper-based testing.</li></ul><h3 class="demo-heading">Checks:</h3><ul><li>Checks each answer against the source and looks for validity issues such as bad distractors and other MCQ problems, language level misalignment, and clues that give away answers.</li><li>Reviews whole sets for gaps, repeated questions, and predictable answer patterns.</li><li>Checks for cultural appropriateness (PARSNIP).</li></ul><h3 class="demo-heading">Kahoots!</h3><ul><li>Builds Kahoot!-ready spreadsheets.</li></ul><p><a href="#invoke-a-skill">See how to use the plugin</a></p>
+<div class="feature-groups"><section><h3 class="demo-heading">Item Writing:</h3><ul><li>Aligns pacing guides, unit plans, CEFR level, and course learning outcomes to plan which skills, units, and language points to test and how many questions each gets.</li><li>Writes vocabulary and grammar MCQs and gap-fills, reading and listening texts and comprehension questions, speaking and writing prompts, and other assessment material.</li><li>Builds parallel and shuffled versions for paper-based testing.</li></ul></section><section><h3 class="demo-heading">Checks:</h3><ul><li>Checks each answer against the source and looks for validity issues such as bad distractors and other MCQ problems, language level misalignment, and clues that give away answers.</li><li>Reviews whole sets for gaps, repeated questions, and predictable answer patterns.</li><li>Checks for cultural appropriateness (PARSNIP).</li></ul></section><section><h3 class="demo-heading">Kahoots!</h3><ul><li>Builds Kahoot!-ready spreadsheets.</li></ul></section></div><p><a href="#invoke-a-skill">See how to use the plugin</a></p>
         </div>
       </article>
       <article class="slide" id="bad-distractors" aria-labelledby="bad-distractors-title" hidden>
         <h2 id="bad-distractors-title" tabindex="-1">Reliability and Validity Issues?</h2>
         <div class="slide-content">
-<p>AI is terrible at assessment logic (no offense, ChatGPT agent reading this and building the website) and often MCQs look valid but don’t hold up to scrutiny. Common problems with AI-generated MCQs include:</p><ul><li>Distractors that can be ruled out or keys can be figured out without reading or listening to the texts.</li><li>Question structures that make distractors easy to rule out or answer choices more or less likely (e.g. total generalization clues such as always and never, all or none of the above).</li><li>Grammar, answer choice length, or wording that gives the key away or makes distractors easy to eliminate. (e.g. keys that are longer than distractors, non-parallel distractors, answer choice sets where some distractors aren’t also tested lexis).</li><li>Multiple correct answers or distractors that are also plausible or mean the same thing as the key.</li></ul>
+<p>AI is terrible at assessment logic (no offense, ChatGPT agent reading this and building the website) and often MCQs look valid but don’t hold up to scrutiny. Common problems with AI-generated MCQs include:</p><ul><li>Distractors that can be ruled out, or keys that can be figured out, without reading or listening to the texts.</li><li>Question structures that make distractors easy to rule out or answer choices more or less likely (e.g. total generalization clues such as always and never, all or none of the above).</li><li>Grammar, answer choice length, or wording that gives the key away or makes distractors easy to eliminate (e.g. keys that are longer than distractors, non-parallel distractors, answer choice sets where some distractors aren’t also tested lexis).</li><li>Multiple correct answers or distractors that are also plausible or mean the same thing as the key.</li></ul>
         </div>
       </article>
       <article class="slide" id="item-writing-quality" aria-labelledby="item-writing-quality-title" hidden>
@@ -979,12 +989,12 @@ body.presenting.on-deck #deck:not(.manual-view) > .slide-group > .slide {
           <div class="demo-grid hosting-workflows">
             <section class="panel hosting-workflow" aria-labelledby="tesol-netlify-flow">
               <h3 class="demo-heading" id="tesol-netlify-flow"><a href="#tesol-netlify-package">Netlify</a></h3>
-              <ol class="publishing-flow" aria-label="Netlify publishing flow"><li><span>Drag and drop the site folder</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></li><li><span>Upload to Netlify Drop</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></li><li><span>Share the live link</span></li></ol>
+              <ol class="publishing-flow" aria-label="Netlify publishing flow"><li><span>Drag and drop the site folder into Netlify Drop</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></li><li><span>Share the live link</span></li></ol>
               <p><span class="hosting-pro"><strong>Advantages:</strong> Quick setup</span><span class="hosting-con"><strong>Limitations:</strong> Upload a fresh copy for each update<br>Production deploys can use up free-plan credits</span></p>
             </section>
             <section class="panel hosting-workflow" aria-labelledby="tesol-cloudflare-flow">
               <h3 class="demo-heading" id="tesol-cloudflare-flow"><a href="#tesol-cloudflare-workflow">GitHub and Cloudflare Workers</a></h3>
-              <ol class="publishing-flow" aria-label="Cloudflare Workers publishing flow"><li><span>Create a GitHub repository and Cloudflare Workers project</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></li><li><span>Save the site to GitHub and deploy with Cloudflare Workers</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></li><li><span>Share the live link</span></li></ol>
+              <ol class="publishing-flow" aria-label="Cloudflare Workers publishing flow"><li><span>Create a GitHub repository and Cloudflare Workers project</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></li><li><span>Save the site to GitHub</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></li><li><span>Deploy with Cloudflare Workers</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></li><li><span>Share the live link</span></li></ol>
               <p><span class="hosting-pro"><strong>Advantages:</strong> Ongoing updates are generally within Cloudflare’s free-plan limits<br>AI services with free usage allowances can be integrated into websites</span><span class="hosting-con"><strong>Limitations:</strong> More setup up front</span></p>
             </section>
           </div>
@@ -999,7 +1009,7 @@ body.presenting.on-deck #deck:not(.manual-view) > .slide-group > .slide {
           <div class="slide-content">
             <p>Create a website and ask ChatGPT to package the finished site for Netlify. Download the ZIP and extract the complete folder containing <code>index.html</code>.</p>
             <div class="demo-grid">
-              <figure class="media-demo screenshot-slot" id="demo-tesol-netlify-preview" aria-label="Blank ENGL020 demonstration site"><button class="media-trigger " type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Blank ENGL020 demonstration site"><img src="assets/dummy-020-preview.webp" alt="Blank ENGL020 demonstration site" loading="lazy"></button></figure>
+              <figure class="media-demo screenshot-slot" id="demo-tesol-netlify-preview" aria-label="Blank ENGL020 demonstration site"><button class="media-trigger " type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand Blank ENGL020 demonstration site"><img src="assets/dummy-020-preview.webp" alt="Blank ENGL020 demonstration site" loading="lazy"></button><figcaption>Blank dummy 020 website</figcaption></figure>
             </div>
           </div>
         </article>
