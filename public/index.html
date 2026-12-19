@@ -525,6 +525,23 @@ body.presenting.on-deck #deck:not(.manual-view) > .slide-group > .slide {
  #deck #tesol-cloudflare-workflow .publishing-flow li svg {position:static;transform:rotate(90deg);margin:0 auto}
  #deck #efl-item-writer-content .feature-groups {grid-template-columns:1fr}
 }
+/* Keep the chrome stationary in windowed slide mode. Long slides scroll within main. */
+body.on-deck:not(.presenting):not(:has(.manual-view)) {
+  height:100vh; height:100dvh; overflow:hidden;
+}
+body.on-deck:not(.presenting):not(:has(.manual-view)) > :is(.brand,footer) {
+  flex:0 0 auto;
+}
+body.on-deck:not(.presenting):not(:has(.manual-view)) > main {
+  flex:1 1 0; min-height:0; overflow-y:auto; scrollbar-gutter:stable both-edges;
+}
+body.on-deck:not(.presenting):not(:has(.manual-view)) #deck .toolbar {
+  position:sticky; top:0; z-index:10;
+  background:var(--slide-background); padding-block:8px;
+}
+body.on-deck:not(.presenting):not(:has(.manual-view)) #deck .slide-step[hidden] {
+  display:inline-flex !important; visibility:hidden;
+}
 </style>
 </head>
 <body>
@@ -629,7 +646,7 @@ body.presenting.on-deck #deck:not(.manual-view) > .slide-group > .slide {
       <article class="slide section-body-first" id="intro-content" aria-labelledby="introduction-title" hidden>
         <h2 id="introduction-title" tabindex="-1">Introduction to Skills and Plugins</h2>
         <div class="slide-content">
-          <p>ChatGPT has two tools for building add-on functionality: <strong>skills</strong> and <strong>plugins</strong>.</p><p>A <strong>skill</strong> is a reusable workflow for ChatGPT. It can package instructions, examples, templates, and code.</p><p>If you’ve used a custom GPT to standardize a task, a Skill lets you bring that kind of workflow into different chats and share it with colleagues.</p><p>A <strong>plugin</strong> is a bundle of different modules such as Skills, user interfaces, and connections to outside resources.</p><p><em>KFUPM IT admins have disabled skills for our ChatGPT Edu accounts, but plugins still work. I have circumvented this by bundling the two skills into a single plugin and adapting the instructions on this website, since plugins are invoked slightly differently than skills.</em></p><p><em>I have made the plugin and standalone skills <a href="#downloads">available for download</a> on this site since skills work on your personal accounts and explained the different invocation prompts.</em></p>
+          <p>ChatGPT has two tools for building add-on functionality: <strong>skills</strong> and <strong>plugins</strong>.</p><p>A <strong>skill</strong> is a reusable workflow for ChatGPT. It can package instructions, examples, templates, and code.</p><p>If you’ve used a custom GPT to standardize a task, a skill lets you bring that kind of workflow into different chats and share it with colleagues.</p><p>A <strong>plugin</strong> is a bundle of different modules such as skills, user interfaces, and connections to outside resources.</p><p><em>KFUPM IT admins have disabled skills for our ChatGPT Edu accounts, but plugins still work. The tools I have created are both skills, and I have bundled them into a single plugin to get around this restriction and adapted the instructions on this website to reflect that, since plugins are invoked slightly differently than skills.</em></p><p><em>I have made the plugin and standalone skills <a href="#downloads">available for download</a> on this site since skills work on your personal accounts and explained the different invocation prompts you need to use for each. Sorry for any confusion that causes.</em></p>
           <p class="slide-source"><a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt">OpenAI guide to Skills</a></p>
         </div>
       </article>
@@ -637,10 +654,10 @@ body.presenting.on-deck #deck:not(.manual-view) > .slide-group > .slide {
         <h2 id="build-a-skill-title" tabindex="-1">Build a Skill or Plugin</h2>
         <div class="slide-content">
           <ol>
-            <li>If your ChatGPT Edu workspace has Skills enabled, open <strong>Plugins → Skills → Add → Create with chat</strong>. If not, you can follow the same procedure to build a new Plugin.</li>
+            <li>If your ChatGPT workspace has skills enabled, open <strong>Plugins → Skills → Add → Create with chat</strong>. If not, you can follow a similar procedure to build a new plugin.</li>
             <li>Describe a recurring task and the rules you want ChatGPT to follow.</li>
-            <li>It's okay if it doesn't work out the first time. You can fold repeated corrections back into the skill for continuous improvement.</li>
           </ol>
+          <p><em>It's okay if it doesn't work out the first time. You can fold repeated corrections back into the skill for continuous improvement.</em></p>
         </div>
       </article>
       <article class="slide" id="install-a-skill" aria-labelledby="install-a-skill-title" hidden>
@@ -651,7 +668,6 @@ body.presenting.on-deck #deck:not(.manual-view) > .slide-group > .slide {
             <li>In the <strong>KFUPM ChatGPT Edu workspace</strong>, open <strong>Plugins → Add → Upload plugin archive</strong>.</li>
             <li>Select the ZIP and choose <strong>Add plugin</strong>. On the plugin page, select <strong>Connect</strong>.</li>
           </ol>
-          <p>If <strong>Upload plugin archive</strong> is missing, ask the workspace admin about plugin upload access.</p>
           <p><em>If your ChatGPT account allows skill uploads, download the relevant ZIP from <a href="#standalone-skills">Standalone Skills</a> and upload it via <strong>Plugins → Skills → Add → Upload from your computer</strong>.</em></p>
           <figure class="media-demo screenshot-slot" id="demo-install" aria-label="Installation demo">
             <button class="media-trigger video-trigger" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Play installation recording">
@@ -685,12 +701,12 @@ body.presenting.on-deck #deck:not(.manual-view) > .slide-group > .slide {
             <video src="assets/plugin-invoke.mp4" controls playsinline preload="metadata" aria-label="Select PEP Teaching Tools from the @ menu"></video>
           </template>
           </figure>
-          <p><em>If you are using the standalone skills, type @ followed by E-F-L for EFL Item Writer, or @ followed by W-E-B for the Website Builder, and select the skill from the menu. For example: “Use ✏️ EFL Item Writer and generate 40 vocab MCQs from…”</em></p>
+          <p><em>If you are using the standalone skills, type @ followed by E-F-L for EFL Item Writer or W-E-B for the Website Builder, then select the skill from the menu. For example: “Use ✏️ EFL Item Writer and generate 40 vocab MCQs from…”</em></p>
         </div>
       </article>
       <article class="slide section-title-slide" data-section-start id="efl-item-writer" aria-labelledby="efl-item-writer-section-heading" hidden><h2 id="efl-item-writer-section-heading" tabindex="-1">EFL Item Writer</h2></article>
       <article class="slide section-body-first" id="efl-item-writer-content" aria-labelledby="efl-item-writer-title" hidden>
-        <h2 id="efl-item-writer-title" tabindex="-1">What the EFL Item Writer does</h2>
+        <h2 id="efl-item-writer-title" tabindex="-1">What the EFL Item Writer does:</h2>
         <div class="slide-content">
 <div class="feature-groups"><section><h3 class="demo-heading">Item Writing:</h3><ul><li>Aligns pacing guides, unit plans, CEFR level, and course learning outcomes to plan which skills, units, and language points to test and how many questions each gets.</li><li>Writes vocabulary and grammar MCQs and gap-fills, reading and listening texts and comprehension questions, speaking and writing prompts, and other assessment material.</li><li>Builds parallel and shuffled versions for paper-based testing.</li></ul></section><section><h3 class="demo-heading">Checks:</h3><ul><li>Checks each answer against the source and looks for validity issues such as bad distractors and other MCQ problems, language level misalignment, and clues that give away answers.</li><li>Reviews whole sets for gaps, repeated questions, and predictable answer patterns.</li><li>Checks for cultural appropriateness (PARSNIP).</li></ul></section><section><h3 class="demo-heading">Kahoots!</h3><ul><li>Builds Kahoot!-ready spreadsheets.</li></ul></section></div><p><a href="#invoke-a-skill">See how to use the plugin</a></p>
         </div>
@@ -717,9 +733,9 @@ body.presenting.on-deck #deck:not(.manual-view) > .slide-group > .slide {
               <span class="demo-prompt-send">↑</span>
             </span>
           </blockquote>
-          <figure class="media-demo screenshot-slot" id="demo-build-output" aria-label="Earlier sample reading and questions (120-word prompt)">
+          <figure class="media-demo screenshot-slot" id="demo-build-output" aria-label="Sample reading and questions">
             <button class="media-trigger" type="button" data-expand-demo aria-haspopup="dialog" aria-controls="demo-dialog" aria-label="Expand sample reading and questions">
-              <img src="assets/build-a-question-set.png" width="1394" height="1402" alt="Earlier 120-word sample: part of the reading about a college lunch counter, followed by the first three multiple-choice questions." loading="lazy">
+              <img src="assets/build-a-question-set.png" width="1394" height="1402" alt="Sample reading about a college lunch counter, followed by the first three multiple-choice questions." loading="lazy">
             </button>
             
           </figure>
@@ -908,7 +924,7 @@ body.presenting.on-deck #deck:not(.manual-view) > .slide-group > .slide {
         <article class="slide" id="tesol-course-templates" aria-labelledby="tesol-course-templates-title" hidden>
           <h3 id="tesol-course-templates-title" tabindex="-1">Match the course template</h3>
           <div class="slide-content">
-            <p>Applies the 010, 020, or 021 theme, with a consistent color scheme, visual language, and KFUPM branding. The layout adjusts to phones and computers.</p>
+            <p>Applies the 010, 020, or 021 theme, with a consistent color scheme and visual language, and KFUPM branding. The layout adjusts to phones and computers.</p>
             <p>See the layouts for <a href="https://010-supplements.kfupm-pep.workers.dev/">ENGL 010 (teal)</a>, <a href="https://020-final-exam-practice-test.kfupm-pep.workers.dev/">ENGL 020 (purple)</a>, and <a href="https://021-final-exam-practice-test.kfupm-pep.workers.dev/">ENGL 021 (warm orange)</a>.</p>
             <div class="theme-stack">
               <figure class="demo-slot screenshot-slot tesol-capture" id="demo-tesol-010-theme">
@@ -1302,7 +1318,7 @@ body.presenting.on-deck #deck:not(.manual-view) > .slide-group > .slide {
       robotDelay = setTimeout(() => {
         robotSeen = true;
         robotWrap.classList.add('robot-active');
-        robotHide = setTimeout(() => robotWrap.classList.remove('robot-active'), 8000);
+        robotHide = setTimeout(() => robotWrap.classList.remove('robot-active'), 5000);
       }, 800);
     }
     function showSection() {
@@ -1374,7 +1390,10 @@ body.presenting.on-deck #deck:not(.manual-view) > .slide-group > .slide {
         }
         return;
       }
-      if (onSlides) activeSlide.querySelector('h2, h3').focus({ preventScroll: true });
+      if (onSlides) {
+        document.querySelector('main').scrollTop = 0;
+        activeSlide.querySelector('h2, h3').focus({ preventScroll: true });
+      }
       else if (target === 'share') showWebsiteQr();
       else if (onStandaloneSkills) {
         document.querySelector('#standalone-skills-title').focus();
