@@ -1371,7 +1371,16 @@ body.on-deck:not(.presenting):not(:has(.manual-view)) #deck .slide-step[hidden] 
       viewMode.href = inManual ? '#' + (activeSlide || slides[0]).id : '#manual/' + slideId;
       present.hidden = inManual;
       setDestination(previous, onSlides && slides[sectionIndex - 1]);
+      const atSectionEnd = onSlides && (sectionIndex + 1 === (nextSectionStart ?? slides.length));
       setDestination(next, onSlides && slides[sectionIndex + 1]);
+      if (atSectionEnd) {
+        next.hidden = false;
+        next.href = '#home';
+      }
+      const nextLabel = atSectionEnd ? 'Back to home' : 'Next';
+      next.querySelector('.slide-nav-label').textContent = nextLabel;
+      next.setAttribute('aria-label', nextLabel);
+      next.title = nextLabel;
 
       if (!onSlides) {
         document.body.classList.remove('presenting');
